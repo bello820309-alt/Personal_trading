@@ -1,8 +1,13 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-11-27T21:34:51.616Z",
+ "fetchedAt": "2026-11-28T20:55:02.677Z",
  "videos": [
+  {
+   "id": "MNuNpDbFXjI",
+   "title": "Ethereum: Dubious Speculation",
+   "published": "2026-11-28T16:27:42.000Z"
+  },
   {
    "id": "Ta3ZE0k3XgA",
    "title": "Bitcoin: Dubious Speculation",
