@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-11-30T12:56:00+08:00",
+  "updatedAt": "2026-11-30T12:58:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -500,16 +500,22 @@
           "how": "read"
         },
         {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "選舉前後比特幣通常比較弱，過去最後一跌都在選後；12 月、1 月動能可能回來",
+          "how": "read"
+        },
+        {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "第四季的下跌來了",
+          "note": "回頭看今年會清楚看到 2 月、夏天、第四季三個低點；過去每次最後一跌都在選後",
           "how": "read"
         },
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "以前選前持平、選後大跌；這次選前就連四週收黑，可能提早結束",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -748,14 +754,14 @@
         {
           "videoId": "F5RZjBsFJ_g",
           "date": "2026-10-29",
-          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "標普選前持平、選後最後再跌一段，2027 年初反彈",
+          "how": "read"
         },
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "美股在期中選舉年第四季轉弱",
+          "how": "read"
         },
         {
           "videoId": "BBgxp2SvLuU",
@@ -865,7 +871,7 @@
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "第一次升息之後都先撐一個半月左右才開始跌",
+          "note": "2015 年第一次升息時低點已出現，但從升息那天還是跌了 20%；2022 年 3 月低點還沒出現",
           "how": "read"
         },
         {
@@ -1048,14 +1054,14 @@
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "期中選舉年 9 月升息後，比特幣通常撐約一個半月才跌，現在進入時間窗",
+          "how": "read"
         },
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "期中選舉年 9 月升息後，比特幣通常持平一個半月再跌",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -1176,8 +1182,8 @@
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "比特幣在 2014 年 9 月、2018 年 11 月、2022 年 6 月都跌破過實現價格",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -1295,8 +1301,8 @@
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「風險指標、MVRV Z 分數、大戶」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "大戶活動分數很低，和以前的大底不像",
+          "how": "read"
         },
         {
           "videoId": "7XTLBzDzOHA",
@@ -1371,8 +1377,8 @@
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「投降和成交量」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "以前的大底都有爆量，這次還沒有",
+          "how": "read"
         },
         {
           "videoId": "szWg0zCAbF0",
@@ -1421,8 +1427,8 @@
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「空頭跌幅遞減」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "報酬遞減、跌幅也遞減，這次應該不會像上一輪跌 77% 那麼多",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
@@ -1473,6 +1479,18 @@
           "videoId": "bWdXPK3Hlok",
           "date": "2026-10-25",
           "note": "2014 年那次空頭約 59 週，不是 52 週",
+          "how": "read"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "從高點算第 389 天，2014～2015 年在第 406 天見底",
+          "how": "read"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "從上一個循環低點算現在第 1,439 天（前兩次 1,432、1,436 天見底）",
           "how": "read"
         },
         {
@@ -1645,6 +1663,18 @@
           "videoId": "21mBnslOLd0",
           "date": "2026-10-29",
           "note": "2018 年 9 月升、選舉前後的會議不升、12 月再升；10 年期 10 月底見低後漲進選舉",
+          "how": "read"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "2018 年 9 月升、11 月停、12 月升；12 月預估 2019 年升兩次，結果都沒升",
+          "how": "read"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "2018 年 2 月的低點到 11 月中才被跌破",
           "how": "read"
         },
         {
@@ -1932,16 +1962,10 @@
           "how": "read"
         },
         {
-          "videoId": "bekghgecip8",
-          "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
-          "how": "keyword"
-        },
-        {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "金屬通常比美股早見底，在殖利率見頂時",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -2111,14 +2135,14 @@
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "期中選舉年第四季，美股轉弱常和比特幣下跌同時發生",
+          "how": "read"
         },
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "比特幣的修正常是美股修正帶起來的；Google、亞馬遜、英特爾都大跌",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -2351,14 +2375,8 @@
         {
           "videoId": "F5RZjBsFJ_g",
           "date": "2026-10-29",
-          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
-          "how": "keyword"
-        },
-        {
-          "videoId": "bekghgecip8",
-          "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "12 月還是會升息，因為油價的影響有時間差",
+          "how": "read"
         },
         {
           "videoId": "aYrDQOrtY3A",
@@ -2629,20 +2647,20 @@
         {
           "videoId": "F5RZjBsFJ_g",
           "date": "2026-10-29",
-          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "比特幣的走法很像 SpaceX 上市前 30 天；Anthropic 大概 11/19 上市",
+          "how": "read"
         },
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "比特幣的走法很像 SpaceX 上市前；Anthropic 他猜 11/19 上市",
+          "how": "read"
         },
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "比特幣的走法很像 SpaceX 上市前 30 天",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -2873,6 +2891,12 @@
           "how": "read"
         },
         {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "USDT＋USDC 市占在往上，短期大概會繼續",
+          "how": "read"
+        },
+        {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
           "note": "穩定幣總市值已經跌破 2 月和 7 月的低點",
@@ -3083,8 +3107,8 @@
         {
           "videoId": "F5RZjBsFJ_g",
           "date": "2026-10-29",
-          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "10 年期 10 月 27～29 日見低後漲進選舉，選後因美股修正回落",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -3140,12 +3164,6 @@
         "bullish divergence"
       ],
       "sources": [
-        {
-          "videoId": "bekghgecip8",
-          "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
-          "how": "keyword"
-        },
         {
           "videoId": "VWU9sgbvnzw",
           "date": "2026-11-01",
@@ -3225,8 +3243,8 @@
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「價格決定故事」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "價格決定故事：7～9 月壞消息不理，現在下跌就怪駭客事件",
+          "how": "read"
         },
         {
           "videoId": "mPDwkBYWJo8",
@@ -3321,14 +3339,14 @@
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "2020 年跌回前高之下後直接跌到支撐帶、反彈、再最後一跌",
+          "note": "其他市場上週都在牛市支撐帶，比特幣現在也去了；2015、2020 年都是到 21 週 EMA 反彈後再最後一跌",
           "how": "read"
         },
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "比特幣正好在 21 週 EMA（約 76,612）；要嘛跌破一口氣跌完，要嘛撐一週後選後最後一跌",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -3451,12 +3469,6 @@
           "date": "2026-10-16",
           "note": "黃金交叉、交叉後修正、守在 50 日均線上，是多方的理由",
           "how": "read"
-        },
-        {
-          "videoId": "bekghgecip8",
-          "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
-          "how": "keyword"
         },
         {
           "videoId": "FoneKiojzzg",
@@ -3595,22 +3607,16 @@
           "how": "read"
         },
         {
-          "videoId": "F5RZjBsFJ_g",
-          "date": "2026-10-29",
-          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
-          "how": "keyword"
-        },
-        {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "兩次週收盤跌破 83,000 之後，大跌就來了",
+          "how": "read"
         },
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "兩次週收盤跌破前高後，下一週大跌就開始，這是 2015 年的例子",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -3787,8 +3793,8 @@
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "這次下跌時比特幣市占守在 60%",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -3917,16 +3923,10 @@
           "how": "read"
         },
         {
-          "videoId": "F5RZjBsFJ_g",
-          "date": "2026-10-29",
-          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
-          "how": "keyword"
-        },
-        {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "冷漠頂部之後的空頭比較容易出現兩個方向的假突破",
+          "how": "read"
         },
         {
           "videoId": "VWU9sgbvnzw",
@@ -4095,22 +4095,16 @@
           "how": "read"
         },
         {
-          "videoId": "F5RZjBsFJ_g",
-          "date": "2026-10-29",
-          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
-          "how": "keyword"
-        },
-        {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "期中選舉年定期定額最不容易被洗，但要留一些到年底",
+          "how": "read"
         },
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "期中選舉年下半年定期定額；以前就是第四季買、減半後一年的第四季賣",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
@@ -4245,8 +4239,8 @@
         {
           "videoId": "g2MQiby7_qY",
           "date": "2026-10-30",
-          "note": "關鍵字比對：這支影片提到「美元指數」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "美元年底前還會強一點，直到 12 月升息",
+          "how": "read"
         },
         {
           "videoId": "HNuV6mayKmk",
@@ -5048,6 +5042,18 @@
       "date": "2026-11-30",
       "type": "rule",
       "what": "整理 2 支較早的影片筆記（2026-10-27～2026-10-29），方法庫裡這些影片的出處從「關鍵字比對」改成「讀過整理」，刪掉 10 筆誤判。",
+      "why": "Kirby 補抓的舊影片逐支整理。"
+    },
+    {
+      "date": "2026-11-30",
+      "type": "rule",
+      "what": "整理 2 支較早的影片筆記（2026-10-29～2026-10-30），方法庫裡這些影片的出處從「關鍵字比對」改成「讀過整理」，刪掉 7 筆誤判。",
+      "why": "Kirby 補抓的舊影片逐支整理。"
+    },
+    {
+      "date": "2026-11-30",
+      "type": "rule",
+      "what": "整理 1 支較早的影片筆記（2026-10-30～2026-10-30），方法庫裡這些影片的出處從「關鍵字比對」改成「讀過整理」。",
       "why": "Kirby 補抓的舊影片逐支整理。"
     }
   ]
