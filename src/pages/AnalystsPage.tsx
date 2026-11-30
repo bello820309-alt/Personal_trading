@@ -35,7 +35,7 @@ function taipeiText(iso: string, year: number): string {
   return `${dayText(t.date, year)} ${t.hm}`;
 }
 
-const noteDay = (n: AnalystNote, year: number) => dayText(taipeiDate(Date.parse(n.published)), year);
+const noteDay = (n: AnalystNote, year: number) => dayText(n.publishedDateOnly ? n.published.slice(0, 10) : taipeiDate(Date.parse(n.published)), year);
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -270,7 +270,8 @@ function NoteBody({ note, year }: { note: AnalystNote; year: number }) {
         </div>
       )}
       <p className="text-xs leading-relaxed text-muted">
-        <ExternalLink href={ytUrl(note.videoId)}>看原影片</ExternalLink> · 上傳時間 {taipeiText(note.published, year)}（台灣時間）· 整理於{' '}
+        <ExternalLink href={ytUrl(note.videoId)}>看原影片</ExternalLink> ·{' '}
+        {note.publishedDateOnly ? `上傳日 ${dayText(note.published.slice(0, 10), year)}（YouTube 標示的日期，確切時間不明）` : `上傳時間 ${taipeiText(note.published, year)}（台灣時間）`} · 整理於{' '}
         {taipeiText(note.addedAt, year)}
       </p>
     </div>

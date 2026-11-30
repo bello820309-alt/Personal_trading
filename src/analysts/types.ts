@@ -95,6 +95,11 @@ export interface AnalystNote {
   videoId: string;
   /** 上傳時間（ISO 8601；價格預測從這之後的下一根日 K 開始算） */
   published: string;
+  /**
+   * 只知道上傳日（UTC 日期）、不知道幾點：published 寫成那天 23:59:59Z（最保守：價格預測從隔天才開始算），
+   * 畫面上只顯示日期。Kirby 補抓的舊影片是這樣（RSS 只有最近 15 支的確切時間）。
+   */
+  publishedDateOnly?: boolean;
   title: string;
   titleZh: string;
   /** 一句話總結 */
