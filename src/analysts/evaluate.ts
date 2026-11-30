@@ -117,6 +117,15 @@ export function evaluateNotes(
   return notes.flatMap((note) => note.calls.map((call) => ({ call, note, result: evaluateCall(call, note.published, candles, today) })));
 }
 
+/** 筆記比影片晚超過這麼多天才整理，就算「事後補整理」（整理時可能已經知道之後的走勢） */
+export const HINDSIGHT_DAYS = 3;
+
+/** 這支筆記是不是影片上傳很久之後才補整理的（用台灣日期比，只看日期） */
+export function isHindsight(note: Pick<AnalystNote, 'published' | 'addedAt'>): boolean {
+  const day = (iso: string) => Date.parse(new Date(Date.parse(iso) + 8 * 3600e3).toISOString().slice(0, 10));
+  return (day(note.addedAt) - day(note.published)) / 86400e3 > HINDSIGHT_DAYS;
+}
+
 export interface TrackRecord {
   hit: number;
   miss: number;

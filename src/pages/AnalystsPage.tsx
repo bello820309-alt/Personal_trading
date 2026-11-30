@@ -1,6 +1,6 @@
 import { AnalystModel } from '../components/AnalystModel';
 import { useMemo, type ReactNode } from 'react';
-import { evaluateNotes, STATUS_LABELS, trackRecord, type CallStatus, type EvaluatedCall, type TrackRecord } from '../analysts/evaluate';
+import { evaluateNotes, HINDSIGHT_DAYS, isHindsight, STATUS_LABELS, trackRecord, type CallStatus, type EvaluatedCall, type TrackRecord } from '../analysts/evaluate';
 import { ASSET_NAMES, dayText, progressText, ruleText, STANCE_LABELS } from '../analysts/format';
 import { useAnalysts, type AnalystData, type AnalystEntry } from '../analysts/load';
 import type { AnalystNote, AnalystVideo, AnalystView, Stance } from '../analysts/types';
@@ -110,6 +110,8 @@ function AnalystSection({ entry, data, today, year }: { entry: AnalystEntry; dat
   const done = new Set(notes.map((n) => n.videoId));
   const waiting = (entry.videos?.videos ?? []).filter((v) => !v.short && !done.has(v.id));
   const views = latestViews(notes);
+  const liveCalls = calls.filter((c) => !isHindsight(c.note));
+  const oldest = notes.length > 0 ? notes[notes.length - 1] : undefined;
   return (
     <section className="space-y-5">
       <Card>
@@ -121,9 +123,11 @@ function AnalystSection({ entry, data, today, year }: { entry: AnalystEntry; dat
         </div>
         <p className="mt-2 text-sm leading-relaxed text-fg">{profile.intro}</p>
         <p className="mt-2 text-xs text-muted">
-          {dayText(profile.since, year)}開始追蹤 · 整理了 {notes.length} 支影片 · 記下 {calls.length} 個預測
+          {dayText(profile.since, year)}開始追蹤
+          {oldest && oldest.published.slice(0, 10) < profile.since && `（另外補整理了${noteDay(oldest, year)}起的舊影片）`}
+          {' '}· 整理了 {notes.length} 支影片 · 記下 {calls.length} 個預測
         </p>
-        <Record rec={trackRecord(calls)} />
+        <Record rec={trackRecord(calls)} live={trackRecord(liveCalls)} hindsight={calls.length - liveCalls.length} />
       </Card>
 
       {views.length > 0 && (
@@ -172,7 +176,7 @@ function AnalystSection({ entry, data, today, year }: { entry: AnalystEntry; dat
   );
 }
 
-function Record({ rec }: { rec: TrackRecord }) {
+function Record({ rec, live, hindsight }: { rec: TrackRecord; live: TrackRecord; hindsight: number }) {
   const decided = rec.hit + rec.miss;
   return (
     <div className="mt-3 rounded-lg bg-surface-2 px-3 py-2.5 text-sm">
@@ -188,6 +192,11 @@ function Record({ rec }: { rec: TrackRecord }) {
           : `有結果的 ${decided} 個預測裡，說對 ${rec.hit} 個（${fmtPct(rec.hit / decided, 0, false)}）。`}
         準不準要累積很多次才看得出來，只有幾個預測時，說對或說錯都可能只是運氣。
       </p>
+      {hindsight > 0 && (
+        <p className="mt-1 text-xs leading-relaxed text-muted">
+          其中 {hindsight} 個預測來自影片上傳 {HINDSIGHT_DAYS} 天以上才補整理的筆記，整理時已經知道之後的走勢；我們只記他說得很明確、能對照的話，但挑選時還是可能有偏差。只看即時整理的：說對 {live.hit}、說錯 {live.miss}、條件沒發生 {live.void}、等待結果 {live.pending}。
+        </p>
+      )}
     </div>
   );
 }

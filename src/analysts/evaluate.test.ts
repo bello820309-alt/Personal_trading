@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Candle } from '../data/types';
-import { distanceToTarget, evaluateEventCall, evaluatePriceCall, trackRecord, type EvaluatedCall } from './evaluate';
+import { distanceToTarget, evaluateEventCall, evaluatePriceCall, isHindsight, trackRecord, type EvaluatedCall } from './evaluate';
 import type { EventCall, PriceCall } from './types';
 
 /** 簡化的日 K：[日期, 最高, 最低, 收盤] */
@@ -126,5 +126,18 @@ describe('事件預測（人工標記）', () => {
 
   it('標記之後照標記的結果', () => {
     expect(evaluateEventCall({ ...fed, result: 'hit' }, '2026-12-11').status).toBe('hit');
+  });
+});
+
+describe('isHindsight', () => {
+  it('隔天整理的不算事後補整理', () => {
+    expect(isHindsight({ published: '2026-11-06T14:00:00.000Z', addedAt: '2026-11-07T09:00:00+08:00' })).toBe(false);
+  });
+  it('影片上傳 3 天以上才整理的算事後補整理', () => {
+    expect(isHindsight({ published: '2026-10-08T23:59:59.000Z', addedAt: '2026-11-30T12:00:00+08:00' })).toBe(true);
+    expect(isHindsight({ published: '2026-11-16T23:59:59.000Z', addedAt: '2026-11-26T10:00:00+08:00' })).toBe(true);
+  });
+  it('剛好 3 天還不算', () => {
+    expect(isHindsight({ published: '2026-11-20T02:00:00.000Z', addedAt: '2026-11-23T20:00:00+08:00' })).toBe(false);
   });
 });
