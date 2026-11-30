@@ -19,7 +19,8 @@
     "cards": "tsx scripts/print-cards.ts",
     "icons": "node scripts/generate-icons.mjs",
     "lab": "tsx scripts/lab/cli.ts",
-    "lab:browse": "node scripts/lab/browse.cjs"
+    "lab:browse": "node scripts/lab/browse.cjs",
+    "model": "tsx scripts/model.ts"
   },
   "dependencies": {
     "lightweight-charts": "5.2.1",

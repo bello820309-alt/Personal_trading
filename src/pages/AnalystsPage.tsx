@@ -1,3 +1,4 @@
+import { AnalystModel } from '../components/AnalystModel';
 import { useMemo, type ReactNode } from 'react';
 import { evaluateNotes, STATUS_LABELS, trackRecord, type CallStatus, type EvaluatedCall, type TrackRecord } from '../analysts/evaluate';
 import { ASSET_NAMES, dayText, progressText, ruleText, STANCE_LABELS } from '../analysts/format';
@@ -68,6 +69,7 @@ function Content({ data }: { data: AnalystData }) {
       {data.analysts.map((a) => (
         <AnalystSection key={a.profile.id} entry={a} data={data} today={today} year={year} />
       ))}
+      {data.analysts.some((a) => a.profile.id === 'benjamin-cowen') && <AnalystModel data={data} />}
       <div className="space-y-3">
         <Fold title="怎麼判斷說對還是說錯？" sub="從影片上傳之後才開盤的第一根 K 棒開始，用每天的最高價、最低價對照">
           <Rules />
