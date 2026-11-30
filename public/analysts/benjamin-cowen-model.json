@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-11-30T12:35:00+08:00",
+  "updatedAt": "2026-11-30T12:37:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -1820,8 +1820,8 @@
         {
           "videoId": "33Q5XZuyKUU",
           "date": "2026-09-15",
-          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "1974 年黃金比標普 500 早見底",
+          "how": "read"
         },
         {
           "videoId": "gc93viz0-7c",
@@ -2189,8 +2189,8 @@
         {
           "videoId": "3BL-YrZxTZI",
           "date": "2026-09-11",
-          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "聯準會不升息是錯的，應該在 9 月升息",
+          "how": "read"
         },
         {
           "videoId": "F888T3SIBhU",
@@ -2381,8 +2381,8 @@
         {
           "videoId": "RD1IMRMH6JU",
           "date": "2026-09-21",
-          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "比特幣站上 50 週均線",
+          "how": "read"
         },
         {
           "videoId": "D-4VuOnWGmE",
@@ -2813,8 +2813,8 @@
         {
           "videoId": "3BL-YrZxTZI",
           "date": "2026-09-11",
-          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "2 年期殖利率往上、聯準會不跟，長天期殖利率只能往上，壓著風險資產",
+          "how": "read"
         },
         {
           "videoId": "33Q5XZuyKUU",
@@ -3118,7 +3118,7 @@
         "BTC",
         "VOO"
       ],
-      "status": "unverified",
+      "status": "active",
       "noCheckReason": "看法上的原則，不能用價格資料驗證",
       "keywords": [
         "narratives? follows? price",
@@ -3126,6 +3126,12 @@
         "good news.{0,40}bear market"
       ],
       "sources": [
+        {
+          "videoId": "gc93viz0-7c",
+          "date": "2026-09-16",
+          "note": "ISM 上升不代表比特幣會漲，2014 年就是反例",
+          "how": "read"
+        },
         {
           "videoId": "bekghgecip8",
           "date": "2026-10-30",
@@ -3189,14 +3195,14 @@
         {
           "videoId": "33Q5XZuyKUU",
           "date": "2026-09-15",
-          "note": "黃金的牛市支撐帶用月線，金價差一點碰到就反彈",
+          "note": "黃金的牛市支撐帶（月線）差一點碰到就反彈",
           "how": "read"
         },
         {
           "videoId": "gc93viz0-7c",
           "date": "2026-09-16",
-          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "2019、2023 年都是突破牛市支撐帶之後才起漲",
+          "how": "read"
         },
         {
           "videoId": "aEd5onhPxUs",
@@ -3323,8 +3329,8 @@
         {
           "videoId": "gc93viz0-7c",
           "date": "2026-09-16",
-          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
-          "how": "keyword"
+          "note": "黃金交叉之後不管低點出現沒有，都會先跌 10%～15%",
+          "how": "read"
         },
         {
           "videoId": "iWBLplyqhl4",
@@ -4107,7 +4113,13 @@
         {
           "videoId": "sQHlGfz7A24",
           "date": "2026-09-14",
-          "note": "美元會往上",
+          "note": "聯準會升息後美元往上，回到約 104～105；黃金在反映美元上漲",
+          "how": "read"
+        },
+        {
+          "videoId": "33Q5XZuyKUU",
+          "date": "2026-09-15",
+          "note": "美元即將上漲，所以黃金偏弱",
           "how": "read"
         },
         {
@@ -4193,6 +4205,18 @@
           "how": "read"
         },
         {
+          "videoId": "sQHlGfz7A24",
+          "date": "2026-09-14",
+          "note": "川普兩任的美元走法幾乎一樣（第一任第 608 天開始漲）",
+          "how": "read"
+        },
+        {
+          "videoId": "33Q5XZuyKUU",
+          "date": "2026-09-15",
+          "note": "川普第一任這個時間點美元先回落再上漲",
+          "how": "read"
+        },
+        {
           "videoId": "-eKtrrN5P48",
           "date": "2026-10-12",
           "note": "關鍵字比對：這支影片提到「總統任期對照」（還沒有逐字整理）",
@@ -4262,6 +4286,18 @@
           "videoId": "xFxtbyNM3RI",
           "date": "2026-09-04",
           "note": "油價推高通膨，不升息長天期殖利率會更高",
+          "how": "read"
+        },
+        {
+          "videoId": "3BL-YrZxTZI",
+          "date": "2026-09-11",
+          "note": "油價推高通膨，聯準會不升息，長天期殖利率往上",
+          "how": "read"
+        },
+        {
+          "videoId": "RD1IMRMH6JU",
+          "date": "2026-09-21",
+          "note": "他原本認為比特幣漲不過 5 月高點，這一天承認看錯",
           "how": "read"
         },
         {
@@ -4802,6 +4838,12 @@
       "date": "2026-11-30",
       "type": "rule",
       "what": "整理 3 支較早的影片筆記（2026-09-04～2026-09-08），方法庫裡這些影片的出處從「關鍵字比對」改成「讀過整理」。",
+      "why": "Kirby 補抓的舊影片逐支整理。"
+    },
+    {
+      "date": "2026-11-30",
+      "type": "rule",
+      "what": "整理 5 支較早的影片筆記（2026-09-11～2026-09-21），方法庫裡這些影片的出處從「關鍵字比對」改成「讀過整理」。",
       "why": "Kirby 補抓的舊影片逐支整理。"
     }
   ]
