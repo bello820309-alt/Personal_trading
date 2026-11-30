@@ -46,11 +46,16 @@ cd /home/user/Personal_trading && bash scripts/lab/prep.sh
 
 如果比特幣不是昨天，或平日的 0050 不是今天：
 
-1. 用 `mcp__github__actions_run_trigger` 觸發更新：
-   - owner `bello820309-alt`，repo `Personal_trading`
-   - workflow `update-and-deploy.yml`，ref `ccr-34fbc3aa-8mup3g`
-   - inputs `{"only_if_changed": "true"}`
-2. 等它跑完（大約 3 分鐘，用 `mcp__github__actions_list` 查），再 `git pull --rebase`。
+1. 用 `gh api` 觸發更新（內建的 GitHub MCP 工具已經停用，2026/11/30 起改用 `gh api`，只有 REST 能用）：
+   ```bash
+   gh api -X POST repos/bello820309-alt/Personal_trading/actions/workflows/update-and-deploy.yml/dispatches \
+     -f ref=ccr-34fbc3aa-8mup3g -f 'inputs[only_if_changed]=true'
+   ```
+2. 等它跑完（大約 3 分鐘），用下面的指令查狀態，再 `git pull --rebase`：
+   ```bash
+   gh api 'repos/bello820309-alt/Personal_trading/actions/workflows/update-and-deploy.yml/runs?per_page=3' \
+     --jq '.workflow_runs[] | "\(.created_at) \(.event) \(.status) \(.conclusion)"'
+   ```
 3. 等不到也照樣繼續：成交會延到下一次。
 
 ## 3. 成交結算
