@@ -132,7 +132,7 @@ describe('最近的爆量', () => {
     const p = { ma1: 5, ma2: 20 };
     const d = volumeIndicator.describe!(c, volumeIndicator.compute(c, p), p)!;
     expect(d.headline).toContain('量縮');
-    expect(summaryText(d)).toMatch(/和放量之前比，\d+\/\d+ 是 1\.05 倍，在平常的範圍裡/);
+    expect(summaryText(d)).toMatch(/和放量之前比，\d+\/\d+ 是 1\.05 倍，單看這一天在平常的範圍裡/);
     expect(summaryText(d)).not.toContain('上漲但量縮，追價意願不強');
     expect(summaryText(d)).toContain('不一定是追價意願不強');
   });
@@ -207,5 +207,17 @@ describe('寫最後一根 K 棒的日期，不寫「今天」', () => {
     const d = volumeIndicator.describe!(c, volumeIndicator.compute(c, p), p)!;
     expect(d.detail).toMatch(/^10\/31 的成交量/);
     expect(summaryText(d)).not.toContain('今天');
+  });
+});
+
+describe('美股提早收盤的日子', () => {
+  it('感恩節隔天、平日的 12/24', async () => {
+    const { usEarlyClose } = await import('./volume');
+    expect(usEarlyClose('2026-11-27')).toBe('感恩節隔天');
+    expect(usEarlyClose('2025-11-28')).toBe('感恩節隔天');
+    expect(usEarlyClose('2024-11-29')).toBe('感恩節隔天');
+    expect(usEarlyClose('2026-12-24')).toBe('聖誕夜（12/24）');
+    expect(usEarlyClose('2022-12-24')).toBeNull(); // 星期六
+    expect(usEarlyClose('2026-11-26')).toBeNull();
   });
 });

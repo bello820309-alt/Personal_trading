@@ -3,13 +3,14 @@ import { getIndicator } from '../indicators/registry';
 import { CATEGORY_LABELS } from '../indicators/types';
 import { Link } from '../router';
 import { Sheet } from './ui';
+import { nameWithShortText } from '../indicators/displayName';
 
 /** 圖表頁點 ⓘ 時跳出的精簡解說 */
 export function ExplainSheet({ id, onClose }: { id: string | null; onClose: () => void }) {
   const def = getIndicator(id);
   const c = getContent(id);
   return (
-    <Sheet open={!!def} onClose={onClose} title={def ? `${def.name}（${def.shortName}）` : ''}>
+    <Sheet open={!!def} onClose={onClose} title={def ? nameWithShortText(def) : ''}>
       {def && (
         <div className="space-y-4 text-sm leading-relaxed text-fg">
           <p className="text-xs text-muted">

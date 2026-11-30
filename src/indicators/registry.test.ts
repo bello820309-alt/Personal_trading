@@ -11,7 +11,7 @@ describe('每個有回測規則的指標，都寫出最近一次訊號', () => {
     const candles: Candle[] = closes.map((close, i) => ({ time: day(i), open: close, high: close + 1, low: close - 1, close, volume: 1 }));
     const d = describeOf(computeIndicator(getIndicator('macd')!, candles, 'us', null), candles)!;
     const note = d.notes!.find((x) => x.title === '最近一次回測訊號')!;
-    expect(note.text).toMatch(/^\d+\/\d+ 出現買進訊號（MACD 黃金交叉），算到今天是第 \d+ 根 K 棒（訊號那天算第 1 根）。/);
+    expect(note.text).toMatch(/^\d+\/\d+ 出現買進訊號（MACD 黃金交叉），算到最後一根 K 棒是第 \d+ 根（訊號那天算第 1 根）。/);
     expect(note.text).toContain('這一筆現在還沒賣出');
   });
 });

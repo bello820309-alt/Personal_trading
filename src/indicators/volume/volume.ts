@@ -11,6 +11,22 @@ const md = (time: string) => `${Number(time.slice(5, 7))}/${Number(time.slice(8,
  * 爆量那幾天會把最近的均量拉高，所以「量有沒有縮回來」要和放量之前的均量比。
  * lookback：只看最近幾根（太久以前的爆量就不提了）。
  */
+/**
+ * 美股固定提早收盤（下午 1 點）的日子：感恩節（11 月第四個星期四）隔天，以及平日的 12/24。
+ * 其他偶爾提早收盤的日子（例如有些年的 7/3）本站沒有列。
+ */
+export function usEarlyClose(date: string): string | null {
+  const [y, m, d] = date.slice(0, 10).split('-').map(Number) as [number, number, number];
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  if (m === 11) {
+    const first = new Date(Date.UTC(y, 10, 1)).getUTCDay();
+    const thanksgiving = 1 + ((4 - first + 7) % 7) + 21;
+    if (d === thanksgiving + 1) return '感恩節隔天';
+  }
+  if (m === 12 && d === 24 && dow >= 1 && dow <= 5) return '聖誕夜（12/24）';
+  return null;
+}
+
 /** 放量之後「回到平常」：連續 2 天都在放量之前均量的 1.3 倍以內 */
 export const CALM_RATIO = 1.3;
 export const CALM_DAYS = 2;
@@ -123,7 +139,7 @@ export const volumeIndicator: IndicatorDef<VolumeParams> = {
       lines.push({ key: 'ma1', label: `均量 ${p.ma1}`, values: sma(vol, p.ma1), kind: 'line', color: 's0', width: 1, unit: 'volume' });
     }
     lines.push({ key: 'ma2', label: `均量 ${p.ma2}`, values: sma(vol, p.ma2), kind: 'line', color: 's1', width: 1, unit: 'volume' });
-    return ctx?.volume ? { lines, volumeUnit: ctx.volume } : { lines };
+    return { lines, ...(ctx?.volume ? { volumeUnit: ctx.volume } : {}), ...(ctx?.market ? { market: ctx.market } : {}) };
   },
   describe(candles, r, p) {
     const n = candles.length;
@@ -183,8 +199,15 @@ export const volumeIndicator: IndicatorDef<VolumeParams> = {
       comment = up ? '上漲但量縮，追價意願不強。' : down ? '下跌但量縮，賣壓可能正在減輕。' : '交易清淡，市場在觀望。';
       // 爆量之後的「量縮」：只是和被拉高的均量比；和放量之前比已經回到平常，就不要說成追價意願不強
       if (spike && v / spike.base >= 0.7) {
-        comment = `這裡的「量縮」是和被爆量拉高的均量比；和放量之前比，${day} 是 ${fmtNum(v / spike.base, 2)} 倍，在平常的範圍裡。`;
-        shrink = `最近 ${p.ma2} 天的均量包含爆量那幾天，所以 ${day} 看起來是量縮。爆量之後量縮回平常、價格又沒有再創新低，比較像賣壓出清${up ? '，所以這時的「上漲但量縮」不一定是追價意願不強' : ''}。`;
+        const rb = v / spike.base;
+        // 和「觀察到現在的結果」用同一個門檻：放量之前均量的 1.3 倍以內才算平常
+        if (rb <= CALM_RATIO) {
+          comment = `這裡的「量縮」是和被爆量拉高的均量比；和放量之前比，${day} 是 ${fmtNum(rb, 2)} 倍，單看這一天在平常的範圍裡（${CALM_RATIO} 倍以內；本站要連續 2 天都這樣才算縮回平常）。`;
+          shrink = `最近 ${p.ma2} 天的均量包含爆量那幾天，所以 ${day} 看起來是量縮。爆量之後量縮回平常、價格又沒有再創新低，比較像賣壓出清${up ? '，所以這時的「上漲但量縮」不一定是追價意願不強' : ''}。`;
+        } else {
+          comment = `這裡的「量縮」是和被爆量拉高的均量比；和放量之前比，${day} 還是 ${fmtNum(rb, 2)} 倍，超過 ${CALM_RATIO} 倍，量還沒縮回平常。`;
+          shrink = `最近 ${p.ma2} 天的均量包含爆量那幾天，所以 ${day} 和均量比看起來是量縮；但和放量之前比還是 ${fmtNum(rb, 2)} 倍，本站要連續 2 天在 ${CALM_RATIO} 倍以內才算縮回平常。`;
+        }
       }
     }
     // 一價到底（開高低收都一樣）而且漲跌將近 10%：台股整天鎖在漲停（跌停）價，量少是因為沒人肯賣（買）
@@ -212,6 +235,22 @@ export const volumeIndicator: IndicatorDef<VolumeParams> = {
         : `${day} 開盤、最高、最低、收盤都是 ${fmtNum(last.close)}，跌了 ${fmtNum(Math.abs(chg) * 100, 2)}%：台股一天最多漲跌 10%，這是整天鎖在跌停價（叫「一字跌停」），想賣的人很多、幾乎沒人肯買，所以成交很少。這時的量少不代表賣壓減輕。`;
       shrink = '';
     }
+    // 美股提早收盤（只開到下午 1 點）的日子：量少可能只是交易時間短。用這份資料裡過去同樣的日子對照
+    let earlyClose = '';
+    const early = r.market === 'us' ? usEarlyClose(candles[n - 1]!.time) : null;
+    if (early) {
+      const ma2 = getLine(r, 'ma2');
+      const past = candles
+        .map((c, i) => ({ i, e: i < n - 1 ? usEarlyClose(c.time) : null }))
+        .filter((x) => x.e && ma2[x.i - 1] != null && ma2[x.i - 1]! > 0)
+        .map((x) => candles[x.i]!.volume / ma2[x.i - 1]!);
+      const avgPast = past.length ? past.reduce((a, b) => a + b, 0) / past.length : null;
+      earlyClose =
+        `${day} 是${early}，美股只開到下午 1 點（一般是 4 點），交易時間大約少了一半，量少可能只是因為時間短，不一定代表大家不想買賣。` +
+        (avgPast != null && past.length >= 3
+          ? `這份資料裡過去 ${past.length} 次這種日子，成交量平均是前一天 ${p.ma2} 日均量的 ${fmtNum(avgPast, 2)} 倍。`
+          : '');
+    }
     // 漲跌是和前一天收盤比，K 棒的紅綠是和當天開盤比：兩個可能不一樣
     const colorNote =
       !locked && ((up && last.close < last.open) || (down && last.close > last.open))
@@ -226,7 +265,7 @@ export const volumeIndicator: IndicatorDef<VolumeParams> = {
         ? `放量之前（${before} 為止）的 ${p.ma2} 日均量是 ${amount(spike.base)}，${day} 是 ${amount(v)}，是它的 ${fmtNum(x, 2)} 倍。`
         : `${day} 的量是放量之前（${before} 為止）${p.ma2} 日均量的 ${fmtNum(x, 2)} 倍。`;
       const calmRule = `（本站的算法：連續 ${CALM_DAYS} 天都在放量之前均量的 ${CALM_RATIO} 倍以內，就算回到平常）`;
-      twoRatios = `前面的 ${fmtNum(ratio, 2)} 倍是和最近 ${p.ma2} 天的均量比，但這 ${p.ma2} 天包含爆量那幾天、均量被拉高了；${fmtNum(x, 2)} 倍是和放量之前比，比較看得出 ${day} 的量到底有多大。之後看量有沒有縮回來，就看後面這個數字：降到 1 倍左右，才算回到爆量之前的水準。`;
+      twoRatios = `前面的 ${fmtNum(ratio, 2)} 倍是和最近 ${p.ma2} 天的均量比，但這 ${p.ma2} 天包含爆量那幾天、均量被拉高了；${fmtNum(x, 2)} 倍是和放量之前比，比較看得出 ${day} 的量到底有多大。之後看量有沒有縮回來，就看後面這個數字：連續 2 天降到 ${CALM_RATIO} 倍以內，本站才算回到平常。`;
       if (spike.again != null) {
         wave = `上一波放量從 ${md(candles[spike.start]!.time)} 開始，${md(candles[spike.calm!]!.time)} 起量就回到平常${calmRule}；${md(candles[spike.again]!.time)} 又放大到放量之前的 ${CALM_RATIO} 倍以上，算是新的一波，「再觀察 3～5 個交易日」要從 ${md(candles[spike.again]!.time)} 重新算。現在的 ${p.ma2} 日均量還包含上一波爆量的那幾天，所以還是和上一波放量之前比：${vsBase}`;
       } else if (spike.calm != null) {
@@ -293,6 +332,7 @@ export const volumeIndicator: IndicatorDef<VolumeParams> = {
         ['爆量之後的量縮怎麼看', shrink],
         ['兩個倍數差在哪裡', twoRatios],
         ['週末的量', weekend],
+        ['美股提早收盤的日子', earlyClose],
         ['ETF 的成交量', ratio >= 1.3 && !alwaysOpen && '0050、VOO 這類 ETF 有造市商（負責隨時報價買賣的券商），成交量不完全代表投資人的買賣意願，量的訊號只能參考。'],
       ),
     };

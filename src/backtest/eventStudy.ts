@@ -143,6 +143,8 @@ export interface RegimeRow {
   wins: number;
   winRate: number | null;
   avgReturn: number | null;
+  /** 平均每筆抱幾根 K 棒（買進到賣出） */
+  avgBars: number | null;
 }
 
 export interface RegimeRanking {
@@ -167,14 +169,15 @@ export function rankByRegime(prep: Prepared, cfg: BacktestConfig): RegimeRanking
   const last = c.length - 1;
   if (last < 1) return [];
   const regimes = c.map((x) => regimeAt(x.time));
-  const tally = new Map<Regime, Map<string, { def: IndicatorDef; rets: number[] }>>(REGIMES.map((r) => [r, new Map()]));
+  const tally = new Map<Regime, Map<string, { def: IndicatorDef; rets: number[]; bars: number[] }>>(REGIMES.map((r) => [r, new Map()]));
   for (const { def, signals } of prep.strategies) {
     const res = runBacktest(c, signals, 0, last, cfg, prep.ppy);
     for (const t of res.trades) {
       if (t.open) continue;
       const m = tally.get(regimes[t.entryIndex]!)!;
-      const e = m.get(def.id) ?? { def, rets: [] };
+      const e = m.get(def.id) ?? { def, rets: [], bars: [] };
       e.rets.push(t.returnPct);
+      e.bars.push(t.exitIndex! - t.entryIndex);
       m.set(def.id, e);
     }
   }
@@ -186,7 +189,7 @@ export function rankByRegime(prep: Prepared, cfg: BacktestConfig): RegimeRanking
       bars++;
       growth *= c[i]!.close / c[i - 1]!.close;
     }
-    const rows = [...tally.get(regime)!.values()].map(({ def, rets }) => {
+    const rows = [...tally.get(regime)!.values()].map(({ def, rets, bars: held }) => {
       const wins = rets.filter((r) => r > 0).length;
       return {
         def,
@@ -194,6 +197,7 @@ export function rankByRegime(prep: Prepared, cfg: BacktestConfig): RegimeRanking
         wins,
         winRate: rets.length ? wins / rets.length : null,
         avgReturn: rets.length ? rets.reduce((a, b) => a + b, 0) / rets.length : null,
+        avgBars: held.length ? held.reduce((a, b) => a + b, 0) / held.length : null,
       };
     });
     rows.sort(

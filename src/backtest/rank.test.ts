@@ -229,6 +229,17 @@ describe('summarizeRanking（白話結論）', () => {
     expect(lines[1]).toContain('總報酬最高的是「MACD」');
     expect(lines[1]).toContain('交易不到 5 筆的「KD」（+22.00%，3 筆）總報酬更高');
   });
+  it('沒有完成交易、但有一筆還沒賣出的，不算「一筆都沒買」', () => {
+    const row = (id: string, totalReturn: number, trades: number, holding: boolean) =>
+      ({ def: { id, name: id, category: 'trend' }, totalReturn, trades, holding, wins: 0, winRate: null }) as unknown as RankRow;
+    const fake = {
+      start: 0,
+      end: 400,
+      benchmark: { totalReturn: -0.33, years: 1 },
+      rows: [row('MVRV', 0, 0, false), row('資金費率', -0.15, 0, true), row('黃金交叉', -0.23, 0, true), row('KD', -0.4, 8, false)],
+    } as unknown as RankResult;
+    expect(beatHoldHeadline(fake)).toContain('其中 3 個交易不到 5 筆（1 個一筆都沒買，等於一直拿著現金；2 個只有一筆買了還沒賣出（報酬就是這一筆現在的漲跌））');
+  });
   it('期間太短、沒有策略夠格時，直接說明排名沒有參考價值', () => {
     const text = summarizeRanking(runRanking(prep, 0, 19, free), threeYears, btc).join('\n');
     expect(text).toContain('排名沒有參考價值');

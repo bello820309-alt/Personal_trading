@@ -20,6 +20,7 @@ import { CATEGORY_LABELS, type IndicatorDef, type StateSummary } from '../indica
 import { Link, withQuery } from '../router';
 import { useResolvedTheme, useSettings } from '../store/settings';
 import { getChartTheme } from '../theme';
+import { nameWithShort } from '../indicators/displayName';
 
 export function Dashboard() {
   const states = useAssets(ASSETS.map((a) => a.id));
@@ -147,9 +148,9 @@ function StateItem({ def, d }: { def: IndicatorDef; d: StateSummary | null }) {
       <div className="flex items-center gap-2">
         {d ? <ToneBadge tone={d.tone} stale={d.stale} /> : <span className="text-xs text-muted">—</span>}
         <Link to={`/learn/${def.id}`} className="font-medium text-fg hover:text-accent">
-          {def.name}
-          {/* 名稱裡已經有簡稱的（例如「趨向指標（DMI／ADX）」）就不再加括號 */}
-          {!def.name.includes(def.shortName) && <span className="ml-1 font-normal text-muted">（{def.shortName}）</span>}
+          {/* 名稱裡已經有簡稱的不再加；名稱以括號結尾的把簡稱併進同一個括號 */}
+          {nameWithShort(def).base}
+          {nameWithShort(def).suffix && <span className="font-normal text-muted">{nameWithShort(def).suffix}</span>}
         </Link>
       </div>
       {v && (
@@ -177,7 +178,7 @@ function IndicatorStates({ asset, series }: { asset: AssetConfig; series: AssetS
     () =>
       indicatorsByCategory(asset.id).map((g) => ({
         category: g.category,
-        items: g.items.map((def) => ({ def, d: describeOf(computeIndicator(def, candles, asset.market, null, { extra, volume: asset.volume }), candles) })),
+        items: g.items.map((def) => ({ def, d: describeOf(computeIndicator(def, candles, asset.market, null, { extra, volume: asset.volume, market: asset.market }), candles) })),
       })),
     [candles, asset.market, asset.id, extra],
   );
@@ -347,6 +348,9 @@ function StateGuide() {
     <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-fg">
       <li>
         <strong className="font-semibold">偏多、偏空</strong>：這個指標看到「漲的力量」或「跌的力量」比較強。這是在描述現在的狀態，不是買賣建議。
+      </li>
+      <li>
+        <strong className="font-semibold">每個指標標「偏多」的標準不一樣</strong>：各張卡片用各自指標的看法。例如 KD 只要 K 在 D 之上就標偏多；MACD 要 DIF 在訊號線之上、而且也在 0 軸之上才標偏多，DIF 在訊號線之上但還在 0 軸之下時標「中性」（跌勢可能趨緩、還沒轉多頭）。所以同樣是短線轉強，KD 可能已經標偏多、MACD 還是中性，不是巧合，是兩個指標的標準不同；每張卡片點開「還有 N 點說明」會寫它用的條件。
       </li>
       <li>
         <strong className="font-semibold">過熱、過冷</strong>：短期漲（跌）得太多、太快。過冷不代表馬上會漲：跌勢裡可能一直過冷，越跌越冷；過熱也不代表馬上會跌。

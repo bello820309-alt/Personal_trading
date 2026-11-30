@@ -170,7 +170,8 @@ function longTermCheck(prep: Parameters<typeof runRanking>[0], cfg: Parameters<t
   if (best) picks.push({ row: best, why: '總報酬第一' });
   const champ = winRateChampion(result.rows);
   if (champ && champ.def.id !== best?.def.id) picks.push({ row: champ, why: '勝率第一' });
-  const beatAll = result.rows.filter((x) => x.totalReturn > result.benchmark.totalReturn && x.trades > 0);
+  // 有完成的交易、或有一筆還沒賣出的才算；一直拿現金的不算
+  const beatAll = result.rows.filter((x) => x.totalReturn > result.benchmark.totalReturn && (x.trades > 0 || x.holding));
   const beat = beatAll
     .filter((x) => !picks.some((p) => p.row.def.id === x.def.id))
     .sort((a, b) => b.totalReturn - a.totalReturn)

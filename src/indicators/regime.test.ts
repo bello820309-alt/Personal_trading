@@ -10,7 +10,7 @@ describe('總覽的綜合判斷', () => {
   it('ADX 25 以上：趨勢盤，統計趨勢指標，點名和趨勢方向相反的擺盪指標', () => {
     const s = regimeSummary([...trend, o('KD', 'bullish'), o('RSI', 'cold'), o('CCI', 'hot'), o('W%R', 'neutral')], 37.4)!;
     expect(s).toBe(
-      'ADX 37.4 → 趨勢盤，以趨勢指標為主：5/6 個趨勢指標偏空（偏空：MA、MACD、DMI、SuperTrend、雲；偏多：SAR）。KD 偏多、RSI 過冷和趨勢方向不一致，在趨勢盤中要打折看。',
+      'ADX 37.4 → 趨勢盤，以趨勢指標為主：5/6 個趨勢指標偏空（偏空：MA、MACD、DMI、SuperTrend、雲；偏多：SAR）。擺盪指標：KD 偏多、RSI 過冷和趨勢方向不一致，在趨勢盤中要打折看；和趨勢方向一致的是 CCI 過熱（下跌趨勢裡的「過熱」是反彈到高檔，偏向賣，所以算一致）；中性的是 W%R。',
     );
   });
 
@@ -19,7 +19,19 @@ describe('總覽的綜合判斷', () => {
     const s = regimeSummary([...up, o('RSI', 'cold'), o('KD', 'hot')], 30)!;
     expect(s).toContain('6/6 個趨勢指標偏多');
     expect(s).toContain('KD 過熱和趨勢方向不一致');
-    expect(s).not.toContain('RSI 過冷');
+    expect(s).not.toContain('RSI 過冷和');
+    expect(s).toContain('和趨勢方向一致的是 RSI 過冷（上升趨勢裡的「過冷」是回檔');
+  });
+
+  it('沒有過半數的趨勢指標同方向，就不算有方向（4/9 偏空不算）', () => {
+    const nine = [
+      t('MA', 'bearish'), t('MACD', 'neutral'), t('DMI', 'bearish'), t('SAR', 'bullish'), t('SuperTrend', 'bearish'),
+      t('雲', 'bearish'), t('均線交叉', 'neutral'), t('唐奇安', 'bullish'), t('肯特納', 'neutral'),
+    ];
+    const s = regimeSummary([...nine, o('KD', 'bullish')], 36.1)!;
+    expect(s).toContain('9 個趨勢指標裡偏多 2 個、偏空 4 個、中性 3 個，沒有過半數同一個方向');
+    expect(s).toContain('方向還不明確');
+    expect(s).not.toContain('和趨勢方向不一致');
   });
 
   it('ADX 20 以下：盤整，以擺盪指標為主', () => {

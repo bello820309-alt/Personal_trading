@@ -211,7 +211,7 @@ function LiveChart({ def, asset, series }: { def: IndicatorDef; asset: AssetConf
   const update = useSettings((s) => s.update);
   const candles = series.candles;
   const extra = useExtra(asset.id);
-  const ci = useMemo(() => computeIndicator(def, candles, asset.market, null, { extra, volume: asset.volume }), [def, candles, asset.market, asset.volume, extra]);
+  const ci = useMemo(() => computeIndicator(def, candles, asset.market, null, { extra, volume: asset.volume, market: asset.market }), [def, candles, asset.market, asset.volume, extra]);
   const sources = (def.requires ?? []).flatMap((k) => {
     const s = extra?.series[k];
     return s ? [`${s.label}：${s.source}，資料到 ${fmtDate(lastDate(s))}`] : [];
@@ -225,7 +225,7 @@ function LiveChart({ def, asset, series }: { def: IndicatorDef; asset: AssetConf
   // 「現在怎麼說」只用已收盤的 K 棒（比特幣盤中的 K 棒成交量只累積到當下）
   const done = useMemo(() => completedCandles(series), [series]);
   const ciDone = useMemo(
-    () => (done === candles ? ci : computeIndicator(def, done, asset.market, null, { extra, volume: asset.volume })),
+    () => (done === candles ? ci : computeIndicator(def, done, asset.market, null, { extra, volume: asset.volume, market: asset.market })),
     [done, candles, ci, def, asset.market, asset.volume, extra],
   );
   const d = describeOf(ciDone, done);

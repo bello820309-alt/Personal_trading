@@ -166,10 +166,17 @@ function withLastSignal(notes: StateSummary['notes'], ci: ComputedIndicator, can
     first && first !== last
       ? `回測在 ${fmd(first.index)} 的買進訊號之後就一直持有（之後沒有賣出訊號），所以回測表裡「還沒賣出」的那一筆，是 ${fmd(first.index)} 訊號、隔天開盤買的；${md} 這次是持有中又出現的買進訊號，回測不會再買一次。`
       : '這是最近一次訊號，之後還沒有賣出訊號，所以照回測的規則，這一筆現在還沒賣出（回測表裡的「還沒賣出」就是它）。';
+  // 訊號出在最後一根 K 棒：照規則要等下一根 K 棒開盤才買賣，所以回測表、排行榜還沒反映
+  const pendingNote =
+    last.side === 'buy'
+      ? first === last
+        ? `訊號出在最後一根 K 棒，照回測的規則要等下一根 K 棒開盤才買進，所以回測表和排行榜要等下一根 K 棒出來，才會多出這一筆。`
+        : holding
+      : `照回測的規則，賣出要等下一根 K 棒開盤才做；所以下一根 K 棒出來之前，回測表和排行榜都還把這一筆算成「還沒賣出（期末仍持有）」，之後才會變成沒有持有。`;
   const text =
-    `${ago === 0 ? `今天（${md}）` : `${md} `}出現${last.side === 'buy' ? '買進' : '賣出'}訊號（${last.label}）${ago === 0 ? '' : `，算到今天是第 ${nth} 根 K 棒（訊號那天算第 1 根）`}。` +
-    (last.side === 'buy' ? holding : '這是最近一次訊號，照回測的規則現在沒有持有。') +
-    '照規則是訊號那天收盤後，隔天開盤買賣。';
+    `${ago === 0 ? `最後一根 K 棒（${md}）` : `${md} `}出現${last.side === 'buy' ? '買進' : '賣出'}訊號（${last.label}）${ago === 0 ? '' : `，算到最後一根 K 棒是第 ${nth} 根（訊號那天算第 1 根）`}。` +
+    (ago === 0 ? pendingNote : last.side === 'buy' ? holding : `這是最近一次訊號，照回測的規則已經在 ${fmd(last.index + 1)} 開盤賣出，現在沒有持有。`) +
+    (ago === 0 ? '' : '照規則是訊號那天收盤後，隔天開盤買賣。');
   return [...(notes ?? []), { title: '最近一次回測訊號', text }];
 }
 

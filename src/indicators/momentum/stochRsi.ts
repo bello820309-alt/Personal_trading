@@ -75,7 +75,18 @@ export const stochRsiIndicator: IndicatorDef<StochRsiParams> = {
     const k = getLine(r, 'k')[n - 1];
     const d = getLine(r, 'd')[n - 1];
     if (k == null || d == null) return null;
-    const head = `%K ${fmtNum(k, 1)}／%D ${fmtNum(d, 1)}`;
+    // %K、%D 四捨五入後一樣時多顯示兩位小數：差一點點就決定在上面還是下面（交叉訊號）
+    const dg = fmtNum(k, 1) === fmtNum(d, 1) ? 2 : 1;
+    const head = `%K ${fmtNum(k, dg)}／%D ${fmtNum(d, dg)}`;
+    const side = k > d ? `%K 在 %D 之上（差 ${fmtNum(k - d, dg)}）` : k < d ? `%K 在 %D 之下（差 ${fmtNum(d - k, dg)}）` : '%K 和 %D 一樣';
+    // StochRSI 是 RSI 在自己最近區間裡的位置，不是 RSI 本身：把 RSI 寫出來，避免和 RSI 卡片的「過冷」「過熱」搞混
+    const rsiLine = rsiSeries(closes(candles), p.rsiPeriod);
+    const rsiNow = rsiLine[n - 1];
+    const rsiWin = rsiLine.slice(Math.max(0, n - p.stochPeriod), n).filter((x): x is number => x != null);
+    const rsiNote =
+      rsiNow != null && rsiWin.length
+        ? `StochRSI 是拿 ${p.rsiPeriod} 天的 RSI 算的：本站三檔都用常見的 14／14／3／3；總覽的 RSI 卡片照各市場的習慣（台股 0050 用 6 天），所以兩邊的 RSI 不一定是同一條。看的是 RSI 在最近 ${p.stochPeriod} 天裡的位置：現在 RSI(${p.rsiPeriod}) 是 ${fmtNum(rsiNow, 1)}，最近 ${p.stochPeriod} 天的範圍是 ${fmtNum(Math.min(...rsiWin), 1)}～${fmtNum(Math.max(...rsiWin), 1)}。所以 RSI 本身還在${rsiNow <= 30 ? ' 30 以下的超賣區' : rsiNow >= 70 ? ' 70 以上的超買區' : '中間'}時，StochRSI 也可能是「超買」：只代表 RSI 從最近的低點回升到這段期間的高檔。`
+        : '';
     // StochRSI 進出超買、超賣區有多頻繁：用最近一年的資料數
     const kLine = getLine(r, 'k');
     let intoHigh = 0;
@@ -92,21 +103,21 @@ export const stochRsiIndicator: IndicatorDef<StochRsiParams> = {
       return {
         tone: 'hot',
         headline: `${head}，超買區`,
-        detail: 'RSI 正處在它自己最近區間的高檔。',
-        notes: notesOf(['它多常進到超買、超賣區', busy], ['過去到超買區之後', zoneNote(candles, kLine, (x) => x >= p.overbought, `%K 在 ${p.overbought} 以上`, 'down')]),
+        detail: `RSI 正處在它自己最近區間的高檔；${side}。`,
+        notes: notesOf(['和 RSI 本身的差別', rsiNote], ['它多常進到超買、超賣區', busy], ['過去到超買區之後', zoneNote(candles, kLine, (x) => x >= p.overbought, `%K 在 ${p.overbought} 以上`, 'down')]),
       };
     }
     if (k <= p.oversold) {
       return {
         tone: 'cold',
         headline: `${head}，超賣區`,
-        detail: 'RSI 正處在它自己最近區間的低檔。',
-        notes: notesOf(['它多常進到超買、超賣區', busy], ['過去到超賣區之後', zoneNote(candles, kLine, (x) => x <= p.oversold, `%K 在 ${p.oversold} 以下`, 'up')]),
+        detail: `RSI 正處在它自己最近區間的低檔；${side}。`,
+        notes: notesOf(['和 RSI 本身的差別', rsiNote], ['它多常進到超買、超賣區', busy], ['過去到超賣區之後', zoneNote(candles, kLine, (x) => x <= p.oversold, `%K 在 ${p.oversold} 以下`, 'up')]),
       };
     }
     return k > d
-      ? { tone: 'bullish', headline: `${head}，%K 在 %D 之上`, detail: '短線動能偏多。' }
-      : { tone: 'bearish', headline: `${head}，%K 在 %D 之下`, detail: '短線動能偏空。' };
+      ? { tone: 'bullish', headline: `${head}，%K 在 %D 之上`, detail: '短線動能偏多。', notes: notesOf(['和 RSI 本身的差別', rsiNote]) }
+      : { tone: 'bearish', headline: `${head}，%K 在 %D 之下`, detail: '短線動能偏空。', notes: notesOf(['和 RSI 本身的差別', rsiNote]) };
   },
   strategy: {
     name: 'StochRSI 低檔黃金交叉買、高檔死亡交叉賣',

@@ -40,9 +40,15 @@ export function beatHoldHeadline(result: RankResult): string {
   const names = beaters.length > 0 && beaters.length <= 3 ? `：${beaters.map((r) => `${strategyName(r)}（${fmtPct(r.totalReturn)}）`).join('、')}` : '';
   // 交易太少的也算在裡面（下跌的期間，一筆都沒買就是拿著現金，也會贏）：說清楚有幾個沒列入排名
   const low = beaters.filter((r) => r.trades < MIN_TRADES);
-  const none = low.filter((r) => r.trades === 0).length;
+  // 「一筆都沒買」只算真的一直拿現金的；沒有完成的交易、但有一筆買了還沒賣出的分開寫（它的報酬是那一筆的漲跌）
+  const none = low.filter((r) => r.trades === 0 && !r.holding).length;
+  const openOnly = low.filter((r) => r.trades === 0 && r.holding).length;
+  const detail = [
+    none ? `${none} 個一筆都沒買，等於一直拿著現金` : '',
+    openOnly ? `${openOnly} 個只有一筆買了還沒賣出（報酬就是這一筆現在的漲跌）` : '',
+  ].filter(Boolean).join('；');
   const lowNote = low.length
-    ? `其中 ${low.length} 個交易不到 ${MIN_TRADES} 筆${none ? `（${none} 個一筆都沒買，等於一直拿著現金）` : ''}，沒有列入下面的排名。`
+    ? `其中 ${low.length} 個交易不到 ${MIN_TRADES} 筆${detail ? `（${detail}）` : ''}，沒有列入下面的排名。`
     : '';
   return `${all.length} 個策略裡有 ${beaters.length} 個的總報酬贏過「買了一直抱著」（${fmtPct(hold)}）${names}。${lowNote}`;
 }
@@ -120,6 +126,15 @@ export function summarizeAdjacent(check: AdjacentCheck, candles: Candle[]): stri
     out.push(
       `勝率變成 ${fmtPct(o.winRate, 0, false)}，在 ${check.otherRankedCount} 個策略裡排第 ${check.otherRank} 名；` +
         `總報酬 ${fmtPct(o.totalReturn)}（同期間一直抱著 ${fmtPct(check.other.benchmark.totalReturn)}）。`,
+    );
+  }
+  const rc = check.returnCheck;
+  if (rc) {
+    out.push(
+      `排行榜預設照總報酬排，所以也看${check.direction === 'next' ? '這段期間' : '上一段期間'}的總報酬第一${strategyName(rc.champion)}（${fmtPct(rc.champion.totalReturn)}）：` +
+        (rc.otherRank === null
+          ? `到了${check.direction === 'next' ? '下一段期間' : '這段期間'}只完成 ${rc.otherRow.trades} 筆交易，不到 ${MIN_TRADES} 筆，沒有排名（總報酬 ${fmtPct(rc.otherRow.totalReturn)}）。`
+          : `到了${check.direction === 'next' ? '下一段期間' : '這段期間'}總報酬 ${fmtPct(rc.otherRow.totalReturn)}，在 ${rc.otherRankedCount} 個策略裡排第 ${rc.otherRank} 名。`),
     );
   }
   const kept = check.otherRank !== null && check.otherRank <= 3;

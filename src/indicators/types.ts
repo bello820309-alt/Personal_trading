@@ -33,6 +33,8 @@ export interface IndicatorContext {
   extra?: ExtraDataFile | null;
   /** 成交量怎麼顯示（台股以「張」為單位要除以 1000），給成交量的白話說明用 */
   volume?: { divisor: number; unit: string };
+  /** 哪個市場（成交量說明用：美股提早收盤的日子） */
+  market?: 'tw' | 'us' | 'crypto';
 }
 
 export type ParamValue = number | string | number[];
@@ -124,6 +126,8 @@ export interface IndicatorResult {
   dataEnd?: string | null;
   /** 成交量的顯示單位（計算時有帶入才有） */
   volumeUnit?: { divisor: number; unit: string };
+  /** 計算時傳進來的市場（成交量說明用） */
+  market?: 'tw' | 'us' | 'crypto';
 }
 
 export type Tone = 'bullish' | 'bearish' | 'hot' | 'cold' | 'neutral';

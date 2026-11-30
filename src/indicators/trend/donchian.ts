@@ -106,11 +106,21 @@ export const donchianIndicator: IndicatorDef<DonchianParams> = {
         notes: notesOf(['出場線和下軌疊在一起', overlap]),
       };
     }
+    // 位置只是「在區間的哪裡」：中間 40%～60% 算中性，避免 51% 也被標成偏多
+    const tone = pos >= 60 ? 'bullish' : pos <= 40 ? 'bearish' : 'neutral';
     return {
-      tone: pos >= 50 ? 'bullish' : 'bearish',
+      tone,
       headline: `位於通道的 ${fmtNum(pos, 0)}% 位置`,
-      detail: `通道範圍 ${fmtNum(l)}～${fmtNum(u)}（0% = 下軌、100% = 上軌）。`,
-      notes: notesOf(['出場線和下軌疊在一起', overlap]),
+      detail: `通道範圍 ${fmtNum(l)}～${fmtNum(u)}（0% = 下軌、100% = 上軌）。${
+        tone === 'neutral' ? '在區間中間附近。' : tone === 'bullish' ? '在區間的上半部。' : '在區間的下半部。'
+      }`,
+      notes: notesOf(
+        [
+          '偏多、偏空怎麼分',
+          `本站的分法：在通道 60% 以上標「偏多」、40% 以下標「偏空」、中間標「中性」，現在是 ${fmtNum(pos, 0)}%。這只是價格在最近 ${p.period} 天高低區間裡的位置，不是買賣訊號：海龜法則要收盤突破上軌才買、跌破出場線才賣。`,
+        ],
+        ['出場線和下軌疊在一起', overlap],
+      ),
     };
   },
   strategy: {

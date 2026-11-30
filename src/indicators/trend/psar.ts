@@ -107,20 +107,29 @@ export const psarIndicator: IndicatorDef<PsarParams> = {
       const AFTER = 10;
       let total = 0;
       let back = 0;
+      // 對照：所有同方向的翻轉（不管 DMI）有幾次很快翻回去
+      let allTotal = 0;
+      let allBack = 0;
       for (let i = 1; i + AFTER < n; i++) {
-        if (tr[i] == null || tr[i - 1] == null || tr[i] === tr[i - 1] || tr[i] !== t || !against(i, t)) continue;
-        total++;
+        if (tr[i] == null || tr[i - 1] == null || tr[i] === tr[i - 1] || tr[i] !== t) continue;
+        let flipped = false;
         for (let j = i + 1; j <= i + AFTER; j++) {
           if (tr[j] !== t) {
-            back++;
+            flipped = true;
             break;
           }
         }
+        allTotal++;
+        if (flipped) allBack++;
+        if (!against(i, t)) continue;
+        total++;
+        if (flipped) back++;
       }
+      const gap = Math.abs(s / close - 1);
       conflict =
-        `現在 ADX 是 ${fmtNum(adx[n - 1]!, 1)}（25 以上，趨勢明確），DMI 是${t > 0 ? '−DI 大於 +DI（下跌力道比較大）' : '+DI 大於 −DI（上漲力道比較大）'}，和 SAR 的方向相反。SAR 翻轉之後，加速因子從 0.02 重新開始、點離價格很近，很容易被碰到又翻回去。` +
+        `現在 ADX 是 ${fmtNum(adx[n - 1]!, 1)}（25 以上，趨勢明確），DMI 是${t > 0 ? '−DI 大於 +DI（下跌力道比較大）' : '+DI 大於 −DI（上漲力道比較大）'}，和 SAR 的方向相反。SAR 翻轉那天，新的點是從上一段的${t > 0 ? '最低價' : '最高價'}開始，加速因子從 0.02 重新算、之後每天只往價格靠近一點；所以翻轉後點離價格多遠，要看上一段${t > 0 ? '跌' : '漲'}得多深。現在 SAR 離收盤 ${fmtNum(gap * 100, 1)}%${gap >= 0.05 ? `，算是離得遠：盤中要${t > 0 ? '跌破' : '漲過'} ${fmtNum(s)} 才會翻回去（之後 SAR 每天會往價格靠近一點）` : `，離得很近，價格小小${t > 0 ? '回落' : '反彈'}就可能翻回去`}。` +
         (total >= 5
-          ? `這份資料裡，像這樣在趨勢明確、方向和 DMI 相反時翻${t > 0 ? '多' : '空'}的有 ${total} 次，其中 ${back} 次在 ${AFTER} 根 K 棒內又翻回去。`
+          ? `這份資料裡，像這樣在趨勢明確、方向和 DMI 相反時翻${t > 0 ? '多' : '空'}的有 ${total} 次，其中 ${back} 次在 ${AFTER} 根 K 棒內又翻回去（${fmtPct(back / total, 0, false)}）；所有翻${t > 0 ? '多' : '空'}的 ${allTotal} 次裡，${AFTER} 根內翻回去的有 ${allBack} 次（${fmtPct(allBack / allTotal, 0, false)}），拿來對照。`
           : '') +
         '照總覽「意見不一致時」的說法，趨勢指標彼此方向相反，代表方向還不明確。';
     }

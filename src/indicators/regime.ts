@@ -43,7 +43,8 @@ export function regimeSummary(items: RegimeItem[], adx: number | null): string |
   if (adx == null || trend.length === 0) return null;
   const up = count(trend, (t) => trendSide(t) === 'up');
   const down = count(trend, (t) => trendSide(t) === 'down');
-  const major: 'up' | 'down' | null = up > down ? 'up' : down > up ? 'down' : null;
+  // 要「過半數」的趨勢指標同一個方向才算有方向（4/9 偏空、2 偏多、3 中性不算）
+  const major: 'up' | 'down' | null = up > trend.length / 2 ? 'up' : down > trend.length / 2 ? 'down' : null;
   // 列出是哪幾個，新手才能自己對照下面的清單（偏多／偏空／中性各是誰）
   const names = (side: Side) => trend.filter((x) => trendSide(x.tone) === side).map((x) => x.name).join('、');
   const who = (['down', 'up', 'none'] as Side[])
@@ -52,7 +53,7 @@ export function regimeSummary(items: RegimeItem[], adx: number | null): string |
     .join('；');
   const trendText = major
     ? `${major === 'up' ? up : down}/${trend.length} 個趨勢指標${major === 'up' ? '偏多' : '偏空'}（${who}）`
-    : `趨勢指標多空各半（${who}）`;
+    : `${trend.length} 個趨勢指標裡偏多 ${up} 個、偏空 ${down} 個、中性 ${trend.length - up - down} 個，沒有過半數同一個方向（${who}）`;
   const oscCounts = (['cold', 'bearish', 'bullish', 'hot'] as Tone[])
     .map((t) => [t, count(osc, (x) => x === t)] as const)
     .filter(([, c]) => c > 0)
@@ -62,13 +63,23 @@ export function regimeSummary(items: RegimeItem[], adx: number | null): string |
   const head = `ADX ${fmtNum(adx, 1)}`;
 
   if (adx >= 25) {
-    if (!major) return `${head} → 趨勢盤，以趨勢指標為主：但${trendText}，方向還不明確，先觀望。`;
-    const against = osc.filter((x) => agrees(x.tone, major) === false);
+    if (!major) return `${head} → 趨勢盤，以趨勢指標為主：但 ${trendText}，方向還不明確，先觀望。`;
     // 英文名字和中文之間空一格（「KD 偏多」），中文名字直接接（「心理線過冷」）
-    const names = against.map((x) => `${x.name}${/[A-Za-z0-9%)]$/.test(x.name) ? ' ' : ''}${TONE_WORDS[x.tone]}`).join('、');
-    return `${head} → 趨勢盤，以趨勢指標為主：${trendText}。${
-      names ? `${names}和趨勢方向不一致，在趨勢盤中要打折看。` : osc.length ? '擺盪指標沒有和趨勢方向相反的。' : ''
-    }`;
+    const label = (x: RegimeItem) => `${x.name}${/[A-Za-z0-9%)]$/.test(x.name) ? ' ' : ''}${TONE_WORDS[x.tone]}`;
+    const against = osc.filter((x) => agrees(x.tone, major) === false).map(label).join('、');
+    const alongItems = osc.filter((x) => agrees(x.tone, major) === true);
+    const along =
+      alongItems.map(label).join('、') +
+      (alongItems.some((x) => x.tone === 'hot' || x.tone === 'cold')
+        ? major === 'down'
+          ? '（下跌趨勢裡的「過熱」是反彈到高檔，偏向賣，所以算一致）'
+          : '（上升趨勢裡的「過冷」是回檔到低檔，偏向買，所以算一致）'
+        : '');
+    const flat = osc.filter((x) => agrees(x.tone, major) === null).map((x) => x.name).join('、');
+    const oscList = osc.length
+      ? `擺盪指標：${against ? `${against}和趨勢方向不一致，在趨勢盤中要打折看` : '沒有和趨勢方向相反的'}${along ? `；和趨勢方向一致的是 ${along}` : ''}${flat ? `；中性的是 ${flat}` : ''}。`
+      : '';
+    return `${head} → 趨勢盤，以趨勢指標為主：${trendText}。${oscList}`;
   }
   if (adx < 20) {
     return `${head} → 盤整，以擺盪指標為主：${oscText || '沒有擺盪指標'}；趨勢指標（${trendText}）在盤整時要打折看。`;

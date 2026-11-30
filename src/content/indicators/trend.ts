@@ -49,8 +49,9 @@ export const TREND_CONTENT: IndicatorContent[] = [
     kind: { timing: '落後指標', bestFor: '趨勢明顯的行情' },
     combineWith: ['均線交叉（黃金交叉／死亡交叉）', '乖離率：看價格離均線多遠', '成交量：突破均線時有沒有放量'],
     lineGuide: {
-      '*': '{label}：最近 {n} 天收盤價的平均。天數越少的線越貼近價格、轉彎越快；比較粗的那條是用來產生買賣訊號的均線。',
+      '*': '{label}：最近 {n} 天收盤價的平均。天數越少的線越貼近價格、轉彎越快。',
     },
+    chartNote: '同時畫好幾條均線時，只有線條比較粗的那一條是「訊號用的均線」（參數裡選的那條），圖上的買賣訊號和回測都只看它。',
   },
   {
     id: 'ema',
@@ -89,8 +90,9 @@ export const TREND_CONTENT: IndicatorContent[] = [
     kind: { timing: '落後指標（比 SMA 快一些）', bestFor: '趨勢行情、短線操作' },
     combineWith: ['MACD', 'SMA：一快一慢比較', 'ADX：先確認有趨勢再用均線'],
     lineGuide: {
-      '*': '{label}：最近 {n} 天的指數移動平均，越近的價格占的比重越大，所以比同天數的 MA 更早轉彎。比較粗的那條用來產生訊號。',
+      '*': '{label}：最近 {n} 天的指數移動平均，越近的價格占的比重越大，所以比同天數的 MA 更早轉彎。',
     },
+    chartNote: '同時畫好幾條 EMA 時，只有線條比較粗的那一條是「訊號用的均線」（參數裡選的那條），圖上的買賣訊號和回測都只看它。',
   },
   {
     id: 'ma-cross',

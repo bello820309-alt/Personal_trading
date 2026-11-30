@@ -93,7 +93,9 @@ export const kdIndicator: IndicatorDef<KdParams> = {
     let lowRun = 0;
     for (let i = n - 1; i >= 0 && (k[i] ?? 0) > p.overbought; i--) highRun++;
     for (let i = n - 1; i >= 0 && (k[i] ?? 100) < p.oversold; i--) lowRun++;
-    const head = `K ${fmtNum(kv, 1)}／D ${fmtNum(dv, 1)}`;
+    // K、D 四捨五入後一樣時多顯示兩位小數，才看得出誰在上面
+    const kdg = fmtNum(kv, 1) === fmtNum(dv, 1) ? 2 : 1;
+    const head = `K ${fmtNum(kv, kdg)}／D ${fmtNum(dv, kdg)}`;
     const md = (i: number) => fmtMd(candles[i]!.time, candles[candles.length - 1]!.time);
     const pull = p.kSmooth > 1 ? `K 每天只往 RSV 靠近 1/${p.kSmooth}` : 'K 就等於 RSV';
     /** 第 i 天收盤在最近 N 天高低範圍裡的位置（RSV），用實際的價格寫出來 */

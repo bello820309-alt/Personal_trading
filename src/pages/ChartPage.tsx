@@ -25,6 +25,7 @@ import { computeIndicator, describeOf, getIndicator, signalsOf, supportsAsset, t
 import type { Signal } from '../indicators/types';
 import { Link, navigate, withQuery } from '../router';
 import { RANGE_LABELS, useSettings, type RangeKey } from '../store/settings';
+import { findIslands } from '../data/islands';
 
 export function ChartPage({ assetId }: { assetId?: string }) {
   const lastAsset = useSettings((s) => s.lastAsset);
@@ -56,7 +57,7 @@ function ChartView({ asset, series }: { asset: AssetConfig; series: AssetSeries 
 
   // 比特幣的額外資料（情緒、合約、鏈上）；比特幣專屬的指標換到股票時不顯示
   const extra = useExtra(asset.id);
-  const ctx = useMemo(() => ({ extra, volume: asset.volume }), [extra, asset.volume]);
+  const ctx = useMemo(() => ({ extra, volume: asset.volume, market: asset.market }), [extra, asset.volume, asset.market]);
   const computed = useMemo<ComputedIndicator[]>(
     () =>
       s.chartIndicators.flatMap((ci) => {
@@ -298,8 +299,9 @@ function ChartView({ asset, series }: { asset: AssetConfig; series: AssetSeries 
 function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetConfig; unit: string }) {
   const rows = candles.slice(-11);
   if (rows.length < 2) return null;
+  const islands = findIslands(rows);
   return (
-    <Fold title={`最近 10 根${unit} 的數字`} sub="開盤、最高、最低、收盤、漲跌和成交量。漲跌是和前一根的收盤比；有沒有跳空，看今天的最低是不是比前一根的最高還高（或最高比前一根的最低還低）。前後都有缺口的 K 棒，就是基礎觀念裡說的「島狀」，但島狀反轉通常是指一段走勢的高點或低點，只看一兩根不能確定。">
+    <Fold title={`最近 10 根${unit} 的數字`} sub="開盤、最高、最低、收盤、漲跌和成交量。漲跌是和前一根的收盤比；有沒有跳空，看今天的最低是不是比前一根的最高還高（或最高比前一根的最低還低）。一根或連續幾根（本站最多看 5 根）K 棒前後都有缺口，就是基礎觀念裡說的「島狀」，表上會標在第一根；但島狀反轉通常是指一段走勢的高點或低點，只看這幾根不能確定，一字漲停（跌停）造成的缺口也要打折看。">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[34rem] text-right text-sm tabular-nums">
           <thead className="text-xs text-muted">
@@ -319,12 +321,16 @@ function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetC
               .map((c, k) => {
                 const prev = rows[k]!;
                 const chg = c.close / prev.close - 1;
-                const next = rows[k + 2];
                 const gapUp = c.low > prev.high;
                 const gapDown = c.high < prev.low;
-                // 前後都有缺口（今天和前一根、後一根的價格範圍都沒有重疊）：像一座孤島
-                const island = next && ((gapUp && next.high < c.low) || (gapDown && next.low > c.high));
-                const gap = island ? `${gapUp ? '跳空向上' : '跳空向下'}，隔天又反向跳空：前後都有缺口` : gapUp ? '跳空向上' : gapDown ? '跳空向下' : '';
+                // 前後都有缺口（一根或連續幾根被兩個缺口隔開）：像一座孤島
+                const isl = islands.find((x) => x.from === k + 1);
+                const islText = isl
+                  ? isl.from === isl.to
+                    ? `，隔天又反向跳空：前後都有缺口（孤島在${isl.side === 'top' ? '上' : '下'}面）`
+                    : `：這根到 ${fmtBarDate(rows[isl.to]!.time, rows[isl.to]!.endTime)} 共 ${isl.to - isl.from + 1} 根，之後又反向跳空，一起被兩個缺口隔開（孤島在${isl.side === 'top' ? '上' : '下'}面）`
+                  : '';
+                const gap = gapUp ? `跳空向上${islText}` : gapDown ? `跳空向下${islText}` : '';
                 return (
                   <tr key={c.time} className="border-t border-line">
                     <td className="py-1 text-left">

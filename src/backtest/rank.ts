@@ -143,6 +143,16 @@ export interface AdjacentCheck {
   otherRow: RankRow;
   otherRank: number | null;
   otherRankedCount: number;
+  /** 排行榜預設照總報酬排，所以也檢驗「總報酬第一」；和勝率冠軍是同一個時是 null */
+  returnCheck: { champion: RankRow; otherRow: RankRow; otherRank: number | null; otherRankedCount: number } | null;
+}
+
+/** 某個策略在一份結果裡的總報酬名次（只排交易次數夠的；1 起算） */
+export function returnRank(result: RankResult, id: string): { row: RankRow; rank: number | null; rankedCount: number } {
+  const ranked = sortRows(splitBySample(result.rows).ranked, 'return');
+  const row = result.rows.find((r) => r.def.id === id)!;
+  const i = ranked.findIndex((r) => r.def.id === id);
+  return { row, rank: i >= 0 ? i + 1 : null, rankedCount: ranked.length };
 }
 
 /**
@@ -171,7 +181,18 @@ export function adjacentCheck(prep: Prepared, start: number, end: number, cfg: B
   const champion = winRateChampion(base.rows);
   if (!champion) return null;
   const r = winRateRank(other, champion.def.id);
-  return { direction, champion, base, other, otherRow: r.row, otherRank: r.rank, otherRankedCount: r.rankedCount };
+  const best = sortRows(splitBySample(base.rows).ranked, 'return')[0];
+  const rr = best && best.def.id !== champion.def.id ? returnRank(other, best.def.id) : null;
+  return {
+    direction,
+    champion,
+    base,
+    other,
+    otherRow: r.row,
+    otherRank: r.rank,
+    otherRankedCount: r.rankedCount,
+    returnCheck: best && rr ? { champion: best, otherRow: rr.row, otherRank: rr.rank, otherRankedCount: rr.rankedCount } : null,
+  };
 }
 
 export interface YearChampion {
