@@ -19,8 +19,8 @@ export const RULE_STATUS_LABELS: Record<RuleStatus, string> = {
   superseded: '已被取代',
 };
 
-/** 出現在幾支影片以上才算「使用中」，少於這個數字先標「待驗證」 */
-export const MIN_OCCURRENCES = 3;
+/** 出現在幾支影片以上才算「使用中」，少於這個數字先標「待驗證」（2026/11/30 影片從 13 支補到 70 支後，從 3 支提高到 5 支） */
+export const MIN_OCCURRENCES = 5;
 
 export interface RuleSource {
   videoId: string;
@@ -28,6 +28,18 @@ export interface RuleSource {
   date: string;
   /** 他在這支影片裡怎麼用這條規則（我們的中文摘要） */
   note: string;
+  /** read：讀過逐字稿整理的；keyword：用關鍵字比對找到（還沒逐字整理） */
+  how?: 'read' | 'keyword';
+}
+
+/** 方法庫讀過的影片（出處都要在這裡） */
+export interface ModelVideo {
+  videoId: string;
+  /** 上傳日（UTC） */
+  date: string;
+  title: string;
+  /** 沒有算進方法庫的原因（例如研討會大多是其他講者） */
+  excluded?: string;
 }
 
 export interface ModelRule {
@@ -45,6 +57,10 @@ export interface ModelRule {
   status: RuleStatus;
   /** 被哪一條規則取代（status = superseded 時） */
   supersededBy?: string;
+  /** 哪一天被取代、為什麼（例如他本人說這個推論錯了） */
+  supersededNote?: string;
+  /** 在逐字稿裡找這條規則用的關鍵字（英文正規表示式，不分大小寫） */
+  keywords?: string[];
   /** 本站能不能用歷史資料驗證；能的話是 checks.ts 裡的檢查代號 */
   check?: string;
   /** 不能驗證的原因（例如本站沒有黃金的資料） */
@@ -73,6 +89,8 @@ export interface PricePrediction extends PredictionBase {
   direction: 'down' | 'up';
   target: number;
   trigger?: number;
+  /** touch（預設）：預測會碰到；no-touch：預測期限內不會碰到 */
+  expect?: 'touch' | 'no-touch';
   /** 期限（該市場當地日期，含這一天） */
   by: string;
 }
@@ -161,6 +179,7 @@ export interface ModelFile {
   updatedAt: string;
   /** 給人看的說明：這份模型是什麼、怎麼用 */
   about: string;
+  videos: ModelVideo[];
   rules: ModelRule[];
   snapshots: ModelSnapshot[];
   comparisons: ModelComparison[];

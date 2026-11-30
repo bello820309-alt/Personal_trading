@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { runChecks } from '../analysts/model/checks';
 import { evaluateModel, ruleStats, STATUS_WORD, updateRows, type PredictionResult } from '../analysts/model/evaluate';
-import { CONFIDENCE_LABELS, RULE_STATUS_LABELS, type ModelFile, type RuleStatus } from '../analysts/model/types';
+import { CONFIDENCE_LABELS, MIN_OCCURRENCES, RULE_STATUS_LABELS, type ModelFile, type RuleStatus } from '../analysts/model/types';
 import type { AnalystData } from '../analysts/load';
 import { eventsFor } from '../data/events';
 import { getJson, useExtra } from '../data/load';
@@ -52,6 +52,7 @@ export function AnalystModel({ data }: { data: AnalystData }) {
   if (!model) return null;
   const latest = model.snapshots[model.snapshots.length - 1]!;
   const ruleName = new Map(model.rules.map((r) => [r.id, r.name]));
+  const videoTitle = new Map(model.videos.map((v) => [v.videoId, v.title]));
   const rows = updateRows(model, results);
   const stats = ruleStats(model, checks, results, (s) => RULE_STATUS_LABELS[s as RuleStatus]).sort(
     (a, b) => (b.historyRate ?? -1) - (a.historyRate ?? -1) || b.occurrences - a.occurrences,
@@ -64,7 +65,7 @@ export function AnalystModel({ data }: { data: AnalystData }) {
         <h2 className="text-lg font-semibold text-fg">用他的方法推論（方法模型）</h2>
         <p className="mt-2 text-sm leading-relaxed text-fg">{model.about}</p>
         <p className="mt-2 text-xs leading-relaxed text-muted">
-          方法庫 {model.rules.length} 條（使用中 {count('active')}、待驗證 {count('unverified')}、已被取代 {count('superseded')}）・推論快照 {model.snapshots.length} 份・新影片對照{' '}
+          方法庫從 {model.videos.filter((v) => !v.excluded).length} 支影片（{md(model.videos[0]!.date)}～{md(model.videos[model.videos.length - 1]!.date)}）萃取，{model.rules.length} 條（使用中 {count('active')}、待驗證 {count('unverified')}、已被取代 {count('superseded')}）・推論快照 {model.snapshots.length} 份・新影片對照{' '}
           {model.comparisons.length} 次。「他說的和我們推的一不一致」和「市場實際怎麼走」分開評：實際走勢用本站的收盤資料自動判斷。
         </p>
         <h3 className="mt-4 text-sm font-semibold text-fg">
@@ -144,7 +145,10 @@ export function AnalystModel({ data }: { data: AnalystData }) {
         </div>
       </Fold>
 
-      <Fold title={`方法庫（${model.rules.length} 條規則）`} sub="從影片萃取的工具和判斷規則，每條都有出處；出現不到 3 支影片的先標「待驗證」">
+      <Fold
+        title={`方法庫（${model.rules.length} 條規則）`}
+        sub={`從影片萃取的工具和判斷規則，每條都有出處；出現不到 ${MIN_OCCURRENCES} 支影片的先標「待驗證」。出處分兩種：讀過逐字稿整理的，和用關鍵字比對找到的（可能有誤判，逐字整理時會修正）`}
+      >
         <div className="space-y-3">
           {model.rules.map((r) => {
             const c = r.check ? checks[r.check] : undefined;
@@ -152,6 +156,11 @@ export function AnalystModel({ data }: { data: AnalystData }) {
               <Fold key={r.id} title={`${r.name}（${RULE_STATUS_LABELS[r.status]}，${new Set(r.sources.map((s) => s.videoId)).size} 支）`} sub={r.indicators.join('、')}>
                 <div className="space-y-2 text-sm leading-relaxed">
                   <p className="text-fg">{r.statement}</p>
+                  {r.status === 'superseded' && (
+                    <p className="rounded-md bg-warn/10 px-2 py-1 text-warn">
+                      已被「{ruleName.get(r.supersededBy ?? '') ?? r.supersededBy}」取代：{r.supersededNote}
+                    </p>
+                  )}
                   <p className="text-muted">什麼時候用：{r.trigger}</p>
                   {c ? (
                     <div>
@@ -171,14 +180,30 @@ export function AnalystModel({ data }: { data: AnalystData }) {
                     <p className="text-muted">歷史驗證：無法驗證（{r.noCheckReason}）</p>
                   )}
                   <div>
-                    <p className="font-medium text-fg">出處</p>
+                    <p className="font-medium text-fg">出處（讀過整理的 {r.sources.filter((s) => s.how !== 'keyword').length} 支）</p>
                     <ul className="mt-1 space-y-0.5 text-muted">
-                      {r.sources.map((s) => (
-                        <li key={s.videoId}>
-                          {md(s.date)}：{s.note}
-                        </li>
-                      ))}
+                      {r.sources
+                        .filter((s) => s.how !== 'keyword')
+                        .map((s) => (
+                          <li key={s.videoId}>
+                            {md(s.date)}「{videoTitle.get(s.videoId) ?? s.videoId}」：{s.note}
+                          </li>
+                        ))}
                     </ul>
+                    {r.sources.some((s) => s.how === 'keyword') && (
+                      <details className="mt-1">
+                        <summary className="cursor-pointer text-xs text-accent">另外 {r.sources.filter((s) => s.how === 'keyword').length} 支用關鍵字比對找到</summary>
+                        <ul className="mt-1 space-y-0.5 text-xs text-muted">
+                          {r.sources
+                            .filter((s) => s.how === 'keyword')
+                            .map((s) => (
+                              <li key={s.videoId}>
+                                {md(s.date)}「{videoTitle.get(s.videoId) ?? s.videoId}」
+                              </li>
+                            ))}
+                        </ul>
+                      </details>
+                    )}
                   </div>
                 </div>
               </Fold>

@@ -3,6 +3,7 @@
  *   預設：最新快照的預測狀態、每次更新的對照表、方法庫命中率表
  *   --checks：列出每條規則的歷史驗證細節
  *   --lock：印出每份快照的指紋（新增快照後，把新的那一行加進 scripts/lib/model-snapshots.lock.json）
+ *   --scan <逐字稿檔案>：列出這支影片的關鍵字比中哪些規則
  */
 import { readFileSync } from 'node:fs';
 import { runChecks } from '../src/analysts/model/checks.ts';
@@ -13,6 +14,19 @@ import { snapshotHash } from './lib/modelLock.ts';
 
 const model = JSON.parse(readFileSync('public/analysts/benjamin-cowen-model.json', 'utf8')) as ModelFile;
 const args = process.argv.slice(2);
+
+// --scan <逐字稿檔案>：列出這支影片的關鍵字比中哪些規則（新影片整理時參考，還是要讀過才寫「讀過」的出處）
+const scanAt = args.indexOf('--scan');
+if (scanAt >= 0) {
+  const file = args[scanAt + 1];
+  if (!file) throw new Error('用法：npm run -s model -- --scan <逐字稿檔案>');
+  const text = readFileSync(file, 'utf8');
+  for (const r of model.rules) {
+    const hits = (r.keywords ?? []).flatMap((k) => text.match(new RegExp(k, 'gi')) ?? []);
+    if (hits.length) console.log(`- ${r.id}（${r.name}，${RULE_STATUS_LABELS[r.status]}）：${hits.length} 次，例如「${hits[0]}」`);
+  }
+  process.exit(0);
+}
 
 if (args.includes('--lock')) {
   for (const s of model.snapshots) console.log(`"${s.id}": "${snapshotHash(s)}"`);

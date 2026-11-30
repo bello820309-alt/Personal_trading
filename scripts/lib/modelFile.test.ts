@@ -12,6 +12,7 @@ const model = JSON.parse(readFileSync('public/analysts/benjamin-cowen-model.json
 const notes = JSON.parse(readFileSync('public/analysts/benjamin-cowen.json', 'utf8')).notes as { videoId: string; published: string }[];
 const lock = JSON.parse(readFileSync('scripts/lib/model-snapshots.lock.json', 'utf8')) as Record<string, string>;
 const published = new Map(notes.map((n) => [n.videoId, n.published.slice(0, 10)]));
+const videoIndex = new Map(model.videos.map((v) => [v.videoId, v]));
 const load = (s: string) => {
   const b = JSON.parse(readFileSync(`public/data/${s}.json`, 'utf8')).bars;
   return b.t.map((t: string, i: number) => ({ time: t, open: b.o[i], high: b.h[i], low: b.l[i], close: b.c[i], volume: b.v[i] }));
@@ -26,15 +27,27 @@ const checks = runChecks({ btc, voo, mvrv: extra.series.mvrv, fomc });
 const ruleIds = new Set(model.rules.map((r) => r.id));
 
 describe('方法庫', () => {
-  it('規則代號不重複；每條都有出處，出處的影片和日期對得上已整理的影片', () => {
+  it('影片清單：代號不重複；已整理進分析師頁的影片，日期要一致', () => {
+    expect(videoIndex.size).toBe(model.videos.length);
+    for (const v of model.videos) if (published.has(v.videoId)) expect(v.date, v.videoId).toBe(published.get(v.videoId));
+  });
+
+  it('規則代號不重複；每條都有出處，出處的影片在影片清單裡（不能是沒算進來的研討會）、日期對得上', () => {
     expect(ruleIds.size).toBe(model.rules.length);
     for (const r of model.rules) {
       expect(r.sources.length, r.id).toBeGreaterThan(0);
+      expect(new Set(r.sources.map((s) => s.videoId)).size, `${r.id} 有重複的出處`).toBe(r.sources.length);
       for (const s of r.sources) {
-        expect(published.has(s.videoId), `${r.id}：${s.videoId}`).toBe(true);
-        expect(s.date, `${r.id}：${s.videoId}`).toBe(published.get(s.videoId));
+        const v = videoIndex.get(s.videoId);
+        expect(v, `${r.id}：${s.videoId}`).toBeTruthy();
+        expect(v!.excluded, `${r.id}：${s.videoId}`).toBeUndefined();
+        expect(s.date, `${r.id}：${s.videoId}`).toBe(v!.date);
       }
     }
+  });
+
+  it('關鍵字都是合法的正規表示式', () => {
+    for (const r of model.rules) for (const k of r.keywords ?? []) expect(() => new RegExp(k, 'i'), `${r.id}：${k}`).not.toThrow();
   });
 
   it(`出現在 ${MIN_OCCURRENCES} 支影片以上才算「使用中」，少於就是「待驗證」；被取代的要寫被誰取代`, () => {
@@ -88,7 +101,7 @@ describe('新影片對照和修正紀錄', () => {
     for (const c of model.comparisons) {
       const s = model.snapshots.find((x) => x.id === c.snapshot);
       expect(s, c.id).toBeTruthy();
-      expect(published.has(c.videoId), c.id).toBe(true);
+      expect(videoIndex.has(c.videoId), c.id).toBe(true);
       for (const r of c.rulesUsed) expect(ruleIds.has(r), `${c.id}：${r}`).toBe(true);
       for (const it of c.items) {
         expect(s!.predictions.some((p) => p.id === it.predictionId), `${c.id}：${it.predictionId}`).toBe(true);
@@ -113,5 +126,17 @@ describe('歷史驗證', () => {
   });
   it('第一次升息只算 2015/12、2022/03 這兩次已經結束的（2026/9 這次還在進行）', () => {
     expect(checks['first-hike-drop']!.cases.map((c) => c.label)).toEqual(['2015-12', '2022-03']);
+  });
+});
+
+describe('預測「不會碰到」', () => {
+  it('期限內碰到就是說錯，到期都沒碰到就是說對', async () => {
+    const { evaluatePrediction } = await import('../../src/analysts/model/evaluate');
+    const snap = { id: 't', version: 1, createdAt: '2026-01-01T00:00:00Z', basedOnVideos: [], dataAsOf: {}, reason: '', summary: '', predictions: [] };
+    const p = { id: 'x', kind: 'price' as const, asset: 'BTC' as const, direction: 'up' as const, target: 100, expect: 'no-touch' as const, by: '2026-01-03', text: '', rules: [], confidence: 'low' as const, basis: '' };
+    const bar = (time: string, high: number) => ({ time, open: 90, high, low: 80, close: 90, volume: 1 });
+    expect(evaluatePrediction(p, snap, [bar('2026-01-02', 95), bar('2026-01-03', 99)]).status).toBe('hit');
+    expect(evaluatePrediction(p, snap, [bar('2026-01-02', 101)]).status).toBe('miss');
+    expect(evaluatePrediction(p, snap, [bar('2026-01-02', 95)]).status).toBe('pending');
   });
 });

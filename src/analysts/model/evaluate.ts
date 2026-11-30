@@ -29,12 +29,21 @@ export function evaluatePrediction(p: ModelPrediction, snap: ModelSnapshot, cand
   if (!candles?.length) return { ...base, status: 'pending', detail: '還沒有價格資料' };
   if (p.kind === 'price') {
     const call: PriceCall = { id: p.id, kind: 'price', asset: p.asset, text: p.text, direction: p.direction, target: p.target, trigger: p.trigger, by: p.by, basis: p.basis };
-    const r = evaluatePriceCall(call, snap.createdAt, candles);
+    const r0 = evaluatePriceCall(call, snap.createdAt, candles);
+    // 預測「不會碰到」：碰到就是說錯，到期都沒碰到就是說對
+    const noTouch = p.expect === 'no-touch';
+    const r = noTouch ? { ...r0, status: (r0.status === 'hit' ? 'miss' : r0.status === 'miss' ? 'hit' : r0.status) as CallStatus } : r0;
     const word = p.direction === 'down' ? '最低' : '最高';
     const far = r.extreme ? `快照之後${word}到 ${px(r.extreme.price)}（${md(r.extreme.date)}）` : '快照之後還沒有新的收盤資料';
-    const detail =
-      r.status === 'hit'
-        ? `${ymd(r.hitOn!)} ${p.direction === 'down' ? '跌到' : '漲到'} ${px(p.target)}，說對了`
+    const reach = p.direction === 'down' ? '跌到' : '漲到';
+    const detail = noTouch
+      ? r0.status === 'hit'
+        ? `${ymd(r0.hitOn!)} ${reach} ${px(p.target)}，說錯了`
+        : r0.status === 'miss'
+          ? `到期前${far.replace('快照之後', '')}，沒有${reach} ${px(p.target)}，說對了`
+          : `${far}；到 ${ymd(p.by)} 前都沒有${reach} ${px(p.target)} 才算說對`
+      : r.status === 'hit'
+        ? `${ymd(r.hitOn!)} ${reach} ${px(p.target)}，說對了`
         : r.status === 'miss'
           ? `到期前${far.replace('快照之後', '')}，沒有到 ${px(p.target)}，說錯了`
           : r.status === 'void'
@@ -112,7 +121,10 @@ export function ruleStats(model: ModelFile, checks: Record<string, CheckResult>,
   return model.rules.map((r) => {
     const c = r.check ? checks[r.check] : undefined;
     const forward = { hit: 0, miss: 0, pending: 0 };
-    for (const x of results) {
+    // 同一個預測在新的快照裡沿用時只算一次（用最新那一份）
+    const latestById = new Map<string, PredictionResult>();
+    for (const x of results) latestById.set(x.prediction.id, x);
+    for (const x of latestById.values()) {
       if (!x.prediction.rules.includes(r.id)) continue;
       if (x.status === 'hit') forward.hit++;
       else if (x.status === 'miss') forward.miss++;

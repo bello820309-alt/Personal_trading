@@ -348,5 +348,111 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
     }),
   );
 
+  // 13. 週線跌破牛市支撐帶（20 週 SMA、21 週 EMA）：之前在帶子上面 8 週以上，跌破之後 26 週內再跌 20% 以上
+  const weekly = toWeekly(btc);
+  const wc = weekly.map((w) => w.close);
+  const sma20 = wc.map((_, i) => (i >= 19 ? wc.slice(i - 19, i + 1).reduce((a, b) => a + b, 0) / 20 : null));
+  const ema21: (number | null)[] = [];
+  wc.forEach((c, i) => ema21.push(i === 0 ? c : ema21[i - 1]! + (2 / 22) * (c - ema21[i - 1]!)));
+  const bmsbCases: CheckCase[] = [];
+  let above = 0;
+  for (let i = 21; i < weekly.length; i++) {
+    const lo = Math.min(sma20[i]!, ema21[i]!);
+    const hi = Math.max(sma20[i]!, ema21[i]!);
+    const w = weekly[i]!;
+    if (w.close > hi) {
+      above++;
+      continue;
+    }
+    if (w.close < lo && above >= 8) {
+      const endTime = addDays(w.time, 26 * 7);
+      const after = between(btc, addDays(w.time, 1), endTime);
+      const low = minBy(after, (x) => x.low);
+      if (low) {
+        const ch = low.low / w.close - 1;
+        bmsbCases.push(
+          endTime <= last
+            ? { label: md(w.time), ok: ch <= -0.2, detail: `週收盤 ${fmtNum(w.close)} 跌破支撐帶，之後 26 週最低 ${fmtNum(low.low)}（${pct(ch)}）` }
+            : { label: md(w.time), ok: null, detail: `週收盤 ${fmtNum(w.close)} 跌破支撐帶，還沒滿 26 週（到目前最低 ${pct(ch)}）` },
+        );
+      }
+    }
+    if (w.close < lo) above = 0;
+  }
+  out['bmsb-loss'] = result('bmsb-loss', '比特幣在牛市支撐帶上面待了 8 週以上、週收盤跌破之後，26 週內再跌 20% 以上', bmsbCases);
+
+  // 14. 黃金交叉（50 日均線往上穿過 200 日均線）之後 30 天內，比特幣收盤先跌 5% 以上
+  const closes = btc.map((x) => x.close);
+  const smaN = (i: number, n: number) => (i + 1 >= n ? closes.slice(i + 1 - n, i + 1).reduce((a, b) => a + b, 0) / n : null);
+  const gcCases: CheckCase[] = [];
+  let lastCross = -999;
+  for (let i = 200; i < btc.length; i++) {
+    const a0 = smaN(i - 1, 50), b0 = smaN(i - 1, 200), a1 = smaN(i, 50), b1 = smaN(i, 200);
+    if (a0 == null || b0 == null || a1 == null || b1 == null || !(a0 <= b0 && a1 > b1) || i - lastCross < 60) continue;
+    lastCross = i;
+    const x = btc[i]!;
+    const after = btc.slice(i + 1, i + 31);
+    const low = minBy(after, (c) => c.close);
+    if (!low || after.length < 30) {
+      gcCases.push({ label: md(x.time), ok: null, detail: '還沒滿 30 天' });
+      continue;
+    }
+    const ch = low.close / x.close - 1;
+    gcCases.push({ label: md(x.time), ok: ch <= -0.05, detail: `交叉那天收盤 ${fmtNum(x.close)}，之後 30 天最低收盤 ${fmtNum(low.close)}（${pct(ch)}）` });
+  }
+  out['golden-cross-dip'] = result('golden-cross-dip', '比特幣出現黃金交叉之後 30 天內，收盤先跌 5% 以上', gcCases);
+
+  // 15. 總統任期對照：川普第二任（2025/1/20 起）的 VOO，和第一任（2017/1/20 起）同一天數的走勢
+  if (voo) {
+    const termPath = (start: string, n: number) => {
+      const base = onOrAfter(voo, start);
+      if (!base) return null;
+      const pts: number[] = [];
+      for (let k = 0; k <= n; k += 7) {
+        const x = onOrAfter(voo, addDays(start, k));
+        if (x) pts.push(x.close / base.close - 1);
+      }
+      return pts;
+    };
+    const n = days('2025-01-20', lastTime(voo));
+    const a = termPath('2017-01-20', n);
+    const b = termPath('2025-01-20', n);
+    if (a && b) {
+      const k = Math.min(a.length, b.length);
+      const ma = a.slice(0, k).reduce((s2, x) => s2 + x, 0) / k;
+      const mb = b.slice(0, k).reduce((s2, x) => s2 + x, 0) / k;
+      let sab = 0, saa = 0, sbb = 0;
+      for (let i = 0; i < k; i++) (sab += (a[i]! - ma) * (b[i]! - mb)), (saa += (a[i]! - ma) ** 2), (sbb += (b[i]! - mb) ** 2);
+      const r = sab / Math.sqrt(saa * sbb);
+      out['presidential-term'] = result(
+        'presidential-term',
+        '川普第二任的美股（VOO）走勢和第一任同一段時間相關係數 0.5 以上',
+        [{ label: `就職後 ${n} 天`, ok: r >= 0.5, detail: `相關係數 ${fmtNum(r, 2)}；第一任同一天數漲跌 ${pct(a[k - 1]!)}、第二任 ${pct(b[k - 1]!)}` }],
+        (() => {
+          const same = onOrAfter(voo, addDays('2017-01-20', n));
+          const low = same ? minBy(between(voo, addDays(same.time, 1), addDays(same.time, 60)), (x) => x.low) : undefined;
+          return same && low ? `第一任同一天數是 ${md(same.time)}，之後 60 天內最低到 ${md(low.time)}（${pct(low.low / same.close - 1)}）` : undefined;
+        })(),
+      );
+    }
+  }
+
+  return out;
+}
+
+/** 日 K → 週 K（週一開始；比特幣每天都有 K 棒） */
+function toWeekly(c: Candle[]): { time: string; close: number }[] {
+  const out: { time: string; close: number }[] = [];
+  let key = '';
+  for (const x of c) {
+    const d = new Date(ms(x.time));
+    const monday = new Date(ms(x.time) - ((d.getUTCDay() + 6) % 7) * DAY).toISOString().slice(0, 10);
+    if (monday !== key) {
+      out.push({ time: x.time, close: x.close });
+      key = monday;
+    } else {
+      out[out.length - 1] = { time: x.time, close: x.close };
+    }
+  }
   return out;
 }

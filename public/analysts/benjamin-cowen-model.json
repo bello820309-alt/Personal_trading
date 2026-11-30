@@ -1,8 +1,372 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-11-30T09:00:00+08:00",
+  "updatedAt": "2026-11-30T11:25:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
+  "videos": [
+    {
+      "videoId": "xCF8xZQcVfc",
+      "date": "2026-08-30",
+      "title": "Bitcoin Stalls at the 50 Week Moving Average"
+    },
+    {
+      "videoId": "PZyIdKwJmog",
+      "date": "2026-09-01",
+      "title": "Gold: The Next Big Move"
+    },
+    {
+      "videoId": "nDp00KRoosU",
+      "date": "2026-09-02",
+      "title": "Bitcoin: The Liquidity Paradox"
+    },
+    {
+      "videoId": "xFxtbyNM3RI",
+      "date": "2026-09-04",
+      "title": "Labor Market Remains Hot"
+    },
+    {
+      "videoId": "WQ8ZGnoWbiU",
+      "date": "2026-09-07",
+      "title": "Bitcoin Closes at the 50 Week Moving Average"
+    },
+    {
+      "videoId": "YHsAbpRoB-A",
+      "date": "2026-09-08",
+      "title": "Bitcoin Golden Cross"
+    },
+    {
+      "videoId": "v-36sjL7KSs",
+      "date": "2026-09-09",
+      "title": "Bitcoin: Bull Case Vs. Bear Case"
+    },
+    {
+      "videoId": "3BL-YrZxTZI",
+      "date": "2026-09-11",
+      "title": "Has the Fed Been Making A Mistake?"
+    },
+    {
+      "videoId": "sQHlGfz7A24",
+      "date": "2026-09-14",
+      "title": "DXY to Move Higher?"
+    },
+    {
+      "videoId": "33Q5XZuyKUU",
+      "date": "2026-09-15",
+      "title": "Gold: Seeking a Low"
+    },
+    {
+      "videoId": "gc93viz0-7c",
+      "date": "2026-09-16",
+      "title": "Bitcoin Dubious Speculation"
+    },
+    {
+      "videoId": "RD1IMRMH6JU",
+      "date": "2026-09-21",
+      "title": "Bitcoin Breaks the May High (I Was Wrong)"
+    },
+    {
+      "videoId": "iWBLplyqhl4",
+      "date": "2026-09-23",
+      "title": "Bitcoin: Where I Went Wrong"
+    },
+    {
+      "videoId": "D-4VuOnWGmE",
+      "date": "2026-09-24",
+      "title": "NFA Live! What is Bitcoin Doing?"
+    },
+    {
+      "videoId": "orda-VyV2rU",
+      "date": "2026-09-24",
+      "title": "Bitcoin: The Upside Down"
+    },
+    {
+      "videoId": "F888T3SIBhU",
+      "date": "2026-09-25",
+      "title": "Bond Vigilantes Revolt"
+    },
+    {
+      "videoId": "gvvMvW7AGE4",
+      "date": "2026-09-26",
+      "title": "Bitcoin: A Critical Moment"
+    },
+    {
+      "videoId": "2C70_Ms3V9A",
+      "date": "2026-09-28",
+      "title": "Bitcoin Holds Slightly Above the May High"
+    },
+    {
+      "videoId": "ZH5ivfBD-KQ",
+      "date": "2026-09-29",
+      "title": "Gold: Dubious Speculation"
+    },
+    {
+      "videoId": "-Mb-s09YdL0",
+      "date": "2026-10-01",
+      "title": "NFA Live! Bitcoin in 2026"
+    },
+    {
+      "videoId": "OuNjnmsqg4M",
+      "date": "2026-10-01",
+      "title": "Bitcoin: Dubious Speculation"
+    },
+    {
+      "videoId": "kDJcse482Eo",
+      "date": "2026-10-02",
+      "title": "Payrolls Come in Weak, Unemployment Ticks Higher"
+    },
+    {
+      "videoId": "vMz4H9OK_fs",
+      "date": "2026-10-02",
+      "title": "Bitcoin: The Beauty of Mathematics (Part 73)"
+    },
+    {
+      "videoId": "FVcHFIPVI40",
+      "date": "2026-10-05",
+      "title": "When Will Interest Rates Drop?"
+    },
+    {
+      "videoId": "s4U8s754p9w",
+      "date": "2026-10-06",
+      "title": "Silver: Dubious Speculation"
+    },
+    {
+      "videoId": "aEd5onhPxUs",
+      "date": "2026-10-07",
+      "title": "Bitcoin: The Line in the Sand"
+    },
+    {
+      "videoId": "7lBaoC08nEQ",
+      "date": "2026-10-08",
+      "title": "NFA Live! Bond Yields Surge, Crypto Stalls, & is AI Overhyped?"
+    },
+    {
+      "videoId": "se6UlLbDTEo",
+      "date": "2026-10-08",
+      "title": "Bitcoin: Q4 2026"
+    },
+    {
+      "videoId": "-eKtrrN5P48",
+      "date": "2026-10-12",
+      "title": "Bitcoin Dominance"
+    },
+    {
+      "videoId": "qWXGEl-ojx4",
+      "date": "2026-10-14",
+      "title": "Inflation Comes in Hot"
+    },
+    {
+      "videoId": "U6sxotkGqPw",
+      "date": "2026-10-15",
+      "title": "NFA Live! Bitcoin, Rates, SPX"
+    },
+    {
+      "videoId": "H_JhpNaRPl8",
+      "date": "2026-10-16",
+      "title": "Bitcoin Extreme Uncertainty"
+    },
+    {
+      "videoId": "VA_Qr4-s994",
+      "date": "2026-10-18",
+      "title": "Has the Q4 Equity Correction Finally Arrived?"
+    },
+    {
+      "videoId": "WAMu9tSOyyY",
+      "date": "2026-10-19",
+      "title": "What will the Federal Reserve Do Next?"
+    },
+    {
+      "videoId": "oYPawyUxnnE",
+      "date": "2026-10-21",
+      "title": "Bitcoin Hovers Above $83k"
+    },
+    {
+      "videoId": "KZ1Jro92t48",
+      "date": "2026-10-22",
+      "title": "Bitcoin Bull Market Support Band"
+    },
+    {
+      "videoId": "dBcJ4VJeFA8",
+      "date": "2026-10-22",
+      "title": "NFA LIVE: Bitcoin Breaks $82K Support as Everything Sells Off."
+    },
+    {
+      "videoId": "eN6dpreDIk4",
+      "date": "2026-10-24",
+      "title": "Bitcoin: A Precarious Position"
+    },
+    {
+      "videoId": "bWdXPK3Hlok",
+      "date": "2026-10-25",
+      "title": "Bitcoin: Bears Regaining Control"
+    },
+    {
+      "videoId": "4oHSuPTr8H0",
+      "date": "2026-10-27",
+      "title": "Gold: Dubious Speculation"
+    },
+    {
+      "videoId": "21mBnslOLd0",
+      "date": "2026-10-29",
+      "title": "Bitcoin: Post-FOMC"
+    },
+    {
+      "videoId": "F5RZjBsFJ_g",
+      "date": "2026-10-29",
+      "title": "NFA Live! Bitcoin Losing Momentum? Fed Fallout & Midterm Market Risks"
+    },
+    {
+      "videoId": "bekghgecip8",
+      "date": "2026-10-30",
+      "title": "Bitcoin: The Q4 Dump is Here"
+    },
+    {
+      "videoId": "g2MQiby7_qY",
+      "date": "2026-10-30",
+      "title": "Bitcoin Q4 Dump (Live Show!)"
+    },
+    {
+      "videoId": "VWU9sgbvnzw",
+      "date": "2026-11-01",
+      "title": "Bitcoin: Dooobious Spookulation"
+    },
+    {
+      "videoId": "BBgxp2SvLuU",
+      "date": "2026-11-02",
+      "title": "Stock Market Correction: Q4 2026"
+    },
+    {
+      "videoId": "FoneKiojzzg",
+      "date": "2026-11-02",
+      "title": "Bitcoin: The Beauty of Mathematics (Part 74)"
+    },
+    {
+      "videoId": "krNe11F52PI",
+      "date": "2026-11-03",
+      "title": "The United States Midterms and Markets"
+    },
+    {
+      "videoId": "aYrDQOrtY3A",
+      "date": "2026-11-05",
+      "title": "The Stock Market Faces Reality"
+    },
+    {
+      "videoId": "szWg0zCAbF0",
+      "date": "2026-11-06",
+      "title": "Bitcoin: The Bears Strike Back"
+    },
+    {
+      "videoId": "0AGXzdZNwq0",
+      "date": "2026-11-09",
+      "title": "Bitcoin Falls to the Bull Market Support Band"
+    },
+    {
+      "videoId": "5ngeTxfAGOM",
+      "date": "2026-11-10",
+      "title": "Gold: Dubious Speculation"
+    },
+    {
+      "videoId": "cpjk4LSO6dg",
+      "date": "2026-11-10",
+      "title": "Investing Through the Cycles Conference (A Preview): Live with the Speakers",
+      "excluded": "研討會預告直播，大多是其他講者，沒有算進方法庫"
+    },
+    {
+      "videoId": "QQ_Cy-gwwQ0",
+      "date": "2026-11-11",
+      "title": "Investing Through the Cycles Conference (A Preview): Live with the Speakers (Part 2)",
+      "excluded": "研討會預告直播（第二段），大多是其他講者，沒有算進方法庫"
+    },
+    {
+      "videoId": "j-JVi02_C88",
+      "date": "2026-11-11",
+      "title": "Bitcoin Falls Below the 50W Moving Average"
+    },
+    {
+      "videoId": "QcJlPjcOZjw",
+      "date": "2026-11-12",
+      "title": "Bitcoin Q4 Dump Came Just the Same"
+    },
+    {
+      "videoId": "7XTLBzDzOHA",
+      "date": "2026-11-13",
+      "title": "Bitcoin Drops Below $70k"
+    },
+    {
+      "videoId": "hj5ySVDYASI",
+      "date": "2026-11-14",
+      "title": "Bitcoin: The Capitulation Spiral"
+    },
+    {
+      "videoId": "HcruM-mYz5E",
+      "date": "2026-11-16",
+      "title": "Bitcoin: Dubious Speculation"
+    },
+    {
+      "videoId": "G71pimAYMm4",
+      "date": "2026-11-17",
+      "title": "Stock Market: The Breakdown Continues"
+    },
+    {
+      "videoId": "HNuV6mayKmk",
+      "date": "2026-11-18",
+      "title": "Bitcoin: The Bull's Dilemma"
+    },
+    {
+      "videoId": "ixMSi_KX89s",
+      "date": "2026-11-19",
+      "title": "The Anthropic IPO"
+    },
+    {
+      "videoId": "6EpZVnKKrOE",
+      "date": "2026-11-20",
+      "title": "Bitcoin Drops Below $60k"
+    },
+    {
+      "videoId": "ZNy4XdW59dc",
+      "date": "2026-11-21",
+      "title": "Bitcoin: The Lower Low"
+    },
+    {
+      "videoId": "L62dFZxfjEk",
+      "date": "2026-11-24",
+      "title": "Bitcoin: The Weight of History"
+    },
+    {
+      "videoId": "mPDwkBYWJo8",
+      "date": "2026-11-25",
+      "title": "Bitcoin and the Realized Price"
+    },
+    {
+      "videoId": "o33qsiVAT1U",
+      "date": "2026-11-26",
+      "title": "The Stock Market's Q4 Reckoning"
+    },
+    {
+      "videoId": "q0KSyXCVBr8",
+      "date": "2026-11-26",
+      "title": "A Bitcoin Thanksgiving"
+    },
+    {
+      "videoId": "Ta3ZE0k3XgA",
+      "date": "2026-11-27",
+      "title": "Bitcoin: Dubious Speculation"
+    },
+    {
+      "videoId": "MNuNpDbFXjI",
+      "date": "2026-11-28",
+      "title": "Ethereum: Dubious Speculation"
+    },
+    {
+      "videoId": "1hKTd6hW33g",
+      "date": "2026-11-29",
+      "title": "DXY to Head Higher"
+    },
+    {
+      "videoId": "81PqhlATQSo",
+      "date": "2026-11-29",
+      "title": "Gold: Dubious Speculation"
+    }
+  ],
   "rules": [
     {
       "id": "midterm-lows",
@@ -17,55 +381,215 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "check": "midterm-q4-low",
+      "keywords": [
+        "(Q4|fourth quarter) (low|dump)",
+        "summer low",
+        "February low",
+        "Q1 low",
+        "four[- ]year cycle low"
+      ],
       "sources": [
+        {
+          "videoId": "xCF8xZQcVfc",
+          "date": "2026-08-30",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "WQ8ZGnoWbiU",
+          "date": "2026-09-07",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZH5ivfBD-KQ",
+          "date": "2026-09-29",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "s4U8s754p9w",
+          "date": "2026-10-06",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "se6UlLbDTEo",
+          "date": "2026-10-08",
+          "note": "比特幣的第四季（2026）",
+          "how": "read"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "第四季的下跌來了",
+          "how": "read"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "BBgxp2SvLuU",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aYrDQOrtY3A",
+          "date": "2026-11-05",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "2014、2018、2022 年的低點都在第一季、夏天、第四季；今年在找第四季的低點，可能拖到 1 月"
+          "note": "2014、2018、2022 年的低點都在第一季、夏天、第四季；今年在找第四季的低點，可能拖到 1 月",
+          "how": "read"
+        },
+        {
+          "videoId": "0AGXzdZNwq0",
+          "date": "2026-11-09",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "第四季的下跌照樣來了",
+          "how": "read"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "hj5ySVDYASI",
           "date": "2026-11-14",
-          "note": "最後的投降都在選舉之後"
+          "note": "最後的投降都在選舉之後",
+          "how": "read"
         },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "接下來一兩個月比較弱；到 1 月中都沒有新低就比較不可能"
+          "note": "接下來一兩個月比較弱；到 1 月中都沒有新低就比較不可能",
+          "how": "read"
+        },
+        {
+          "videoId": "G71pimAYMm4",
+          "date": "2026-11-17",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "第四季比較弱；7～8 週內沒有新低，短期就比較不可能"
+          "note": "第四季比較弱；7～8 週內沒有新低，短期就比較不可能",
+          "how": "read"
         },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "年內低點大多在 2 月、夏天、第四季，前後差一個月"
+          "note": "年內低點大多在 2 月、夏天、第四季，前後差一個月",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "第四季的投降；低點可能在 7 週內（最晚 1 月中）"
+          "note": "第四季的投降；低點可能在 7 週內（最晚 1 月中）",
+          "how": "read"
         },
         {
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
-          "note": "第四季跌出新低，過去每一次都這樣"
+          "note": "第四季跌出新低，過去每一次都這樣",
+          "how": "read"
         },
         {
           "videoId": "q0KSyXCVBr8",
           "date": "2026-11-26",
-          "note": "2 月、夏天、第四季各一個低點；2014 年拖到 2015 年初"
+          "note": "2 月、夏天、第四季各一個低點；2014 年拖到 2015 年初",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "正往第四季的低點走；要再跌大概在 1 月中以前，過了要再等 8～10 個月"
+          "note": "正往第四季的低點走；要再跌大概在 1 月中以前，過了要再等 8～10 個月",
+          "how": "read"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「第四季／夏天／2 月的低點、四年循環低點」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "post-thanksgiving",
@@ -79,20 +603,25 @@
       "assets": [
         "BTC"
       ],
+      "status": "unverified",
       "check": "post-thanksgiving",
+      "keywords": [
+        "Thanksgiving"
+      ],
       "sources": [
         {
           "videoId": "q0KSyXCVBr8",
           "date": "2026-11-26",
-          "note": "感恩節前 60 天到後 90 天疊圖；平均第 48 天、第 22 天各一個低點"
+          "note": "感恩節前 60 天到後 90 天疊圖；平均第 48 天、第 22 天各一個低點",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "過去三次有兩次感恩節後繼續跌"
+          "note": "過去三次有兩次感恩節後繼續跌",
+          "how": "read"
         }
-      ],
-      "status": "unverified"
+      ]
     },
     {
       "id": "midterm-stocks",
@@ -107,25 +636,122 @@
       "assets": [
         "VOO"
       ],
+      "status": "active",
       "check": "midterm-stock-two-drops",
+      "keywords": [
+        "mid-?term.{0,80}(correction|S&P|stock market|equit)",
+        "(correction|S&P|stock market|equit).{0,80}mid-?term"
+      ],
       "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZH5ivfBD-KQ",
+          "date": "2026-09-29",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "KZ1Jro92t48",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "dBcJ4VJeFA8",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "BBgxp2SvLuU",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aYrDQOrtY3A",
+          "date": "2026-11-05",
+          "note": "關鍵字比對：這支影片提到「期中選舉年美股修正」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "預期這波跌 10%～20%"
+          "note": "預期這波跌 10%～20%",
+          "how": "read"
         },
         {
           "videoId": "G71pimAYMm4",
           "date": "2026-11-17",
-          "note": "期中選舉年年初和年底各修正一次"
+          "note": "期中選舉年年初和年底各修正一次",
+          "how": "read"
         },
         {
           "videoId": "o33qsiVAT1U",
           "date": "2026-11-26",
-          "note": "2014 年約 10%，2018、2022 年約 20%；跌 20% 約 6,000 點"
+          "note": "2014 年約 10%，2018、2022 年約 20%；跌 20% 約 6,000 點",
+          "how": "read"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "first-hike",
@@ -139,45 +765,170 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "check": "first-hike-drop",
+      "keywords": [
+        "first (rate )?hike",
+        "rate hiking cycle"
+      ],
       "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "sQHlGfz7A24",
+          "date": "2026-09-14",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "承認看錯後改看第一次升息之後的歷史：比特幣頭一個半月撐住，之後才跌",
+          "how": "read"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "OuNjnmsqg4M",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "第一次升息之後都先撐一個半月左右才開始跌",
+          "how": "read"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "和 2018、2022 年升息後很像：盤整一個半月、小漲後跌到低點"
+          "note": "和 2018、2022 年升息後很像：盤整一個半月、小漲後跌到低點",
+          "how": "read"
+        },
+        {
+          "videoId": "0AGXzdZNwq0",
+          "date": "2026-11-09",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "5ngeTxfAGOM",
+          "date": "2026-11-10",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "hj5ySVDYASI",
           "date": "2026-11-14",
-          "note": "和 2022 年 3 月第一次升息後幾乎一樣"
+          "note": "和 2022 年 3 月第一次升息後幾乎一樣",
+          "how": "read"
         },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "先反彈、下跌、再反彈、最後一跌"
+          "note": "先反彈、下跌、再反彈、最後一跌",
+          "how": "read"
+        },
+        {
+          "videoId": "G71pimAYMm4",
+          "date": "2026-11-17",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "和 2022 年 3 月第一次升息後的頭 90 天幾乎一樣"
+          "note": "和 2022 年 3 月第一次升息後的頭 90 天幾乎一樣",
+          "how": "read"
         },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "平均在這個時間點是 0.82 倍，最後到 0.68 倍"
+          "note": "平均在這個時間點是 0.82 倍，最後到 0.68 倍",
+          "how": "read"
+        },
+        {
+          "videoId": "ZNy4XdW59dc",
+          "date": "2026-11-21",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
-          "note": "和兩次第一次升息後的平均很像"
+          "note": "和兩次第一次升息後的平均很像",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "平均從升息那天跌約 32%，這次跌了約 22%"
+          "note": "平均從升息那天跌約 32%，這次跌了約 22%",
+          "how": "read"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "1hKTd6hW33g",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「第一次升息、升息循環」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "sept-hike-day",
@@ -191,25 +942,164 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "check": "sept-hike-bottom-day",
+      "keywords": [
+        "September (rate )?hike",
+        "hike in September"
+      ],
       "sources": [
+        {
+          "videoId": "xFxtbyNM3RI",
+          "date": "2026-09-04",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "3BL-YrZxTZI",
+          "date": "2026-09-11",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "OuNjnmsqg4M",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "se6UlLbDTEo",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "WAMu9tSOyyY",
+          "date": "2026-10-19",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "szWg0zCAbF0",
+          "date": "2026-11-06",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "hj5ySVDYASI",
+          "date": "2026-11-14",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "9 月升息的期中選舉年，走法幾乎和平均一樣"
+          "note": "9 月升息的期中選舉年，走法幾乎和平均一樣",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "2022 年第 49 天、2018 年約第 80 天，現在第 66 天"
+          "note": "2022 年第 49 天、2018 年約第 80 天，現在第 66 天",
+          "how": "read"
+        },
+        {
+          "videoId": "L62dFZxfjEk",
+          "date": "2026-11-24",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "平均約第 80～81 天見底，現在第 72 天"
+          "note": "平均約第 80～81 天見底，現在第 72 天",
+          "how": "read"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「9 月升息」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "realized-price",
@@ -223,50 +1113,121 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "check": "realized-price-bear",
+      "keywords": [
+        "realized price"
+      ],
       "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "hj5ySVDYASI",
           "date": "2026-11-14",
-          "note": "實現價格、MVRV Z 分數都在往下「重置」"
+          "note": "實現價格、MVRV Z 分數都在往下「重置」",
+          "how": "read"
         },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "再跌 17% 就到實現價格（約 54,000）"
+          "note": "再跌 17% 就到實現價格（約 54,000）",
+          "how": "read"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "實現價格約 54,000 還沒跌破"
+          "note": "實現價格約 54,000 還沒跌破",
+          "how": "read"
         },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "空頭市場會跌到實現價格嗎？他的答案是會"
+          "note": "空頭市場會跌到實現價格嗎？他的答案是會",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "每一次空頭都跌到過，不去反而是「這次不一樣」"
+          "note": "每一次空頭都跌到過，不去反而是「這次不一樣」",
+          "how": "read"
         },
         {
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
-          "note": "實現價格約 53,000；2018、2014、2022 年都跌破過"
+          "note": "實現價格約 53,000；2018、2014、2022 年都跌破過",
+          "how": "read"
         },
         {
           "videoId": "mPDwkBYWJo8",
           "date": "2026-11-25",
-          "note": "通常不會剛好在實現價格見底；私鑰遺失的說法以前也成立過"
+          "note": "通常不會剛好在實現價格見底；私鑰遺失的說法以前也成立過",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "反駁「這次不一樣」的說法"
+          "note": "反駁「這次不一樣」的說法",
+          "how": "read"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「實現價格」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "onchain-risk",
@@ -281,35 +1242,81 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "這些是他自己的指標，本站沒有資料（本站只有 MVRV）",
+      "keywords": [
+        "risk metric",
+        "MVRV Z",
+        "\\bwhales?\\b"
+      ],
       "sources": [
+        {
+          "videoId": "nDp00KRoosU",
+          "date": "2026-09-02",
+          "note": "關鍵字比對：這支影片提到「風險指標、MVRV Z 分數、大戶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「風險指標、MVRV Z 分數、大戶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "關鍵字比對：這支影片提到「風險指標、MVRV Z 分數、大戶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「風險指標、MVRV Z 分數、大戶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「風險指標、MVRV Z 分數、大戶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "hj5ySVDYASI",
           "date": "2026-11-14",
-          "note": "鏈上風險 0.2 以下，過去低點在 0.1 以下；大戶還沒出現"
+          "note": "鏈上風險 0.2 以下，過去低點在 0.1 以下；大戶還沒出現",
+          "how": "read"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "MVRV Z 分數過去低點在 0 以下；鏈上風險 0.18"
+          "note": "MVRV Z 分數過去低點在 0 以下；鏈上風險 0.18",
+          "how": "read"
         },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "鏈上風險 0.175、MVRV Z 分數 0.27"
+          "note": "鏈上風險 0.175、MVRV Z 分數 0.27",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "鏈上風險 0.149"
+          "note": "鏈上風險 0.149",
+          "how": "read"
         },
         {
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
-          "note": "鏈上風險 0.165；大戶活動只有約 0.1"
+          "note": "鏈上風險 0.165；大戶活動只有約 0.1",
+          "how": "read"
+        },
+        {
+          "videoId": "81PqhlATQSo",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「風險指標、MVRV Z 分數、大戶」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "capitulation-volume",
@@ -323,25 +1330,45 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "check": "capitulation-volume",
+      "keywords": [
+        "capitulation.{0,60}volume",
+        "volume.{0,60}capitulation",
+        "capitulation (candle|wick)"
+      ],
       "sources": [
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「投降和成交量」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "過去的空頭最後都有一次爆量大跌；今年的量一直在減少"
+          "note": "過去的空頭最後都有一次爆量大跌；今年的量一直在減少",
+          "how": "read"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「投降和成交量」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "hj5ySVDYASI",
           "date": "2026-11-14",
-          "note": "投降常是反彈一次再最後跌一段；一週跌 30%～40% 比較可能直接見底"
+          "note": "投降常是反彈一次再最後跌一段；一週跌 30%～40% 比較可能直接見底",
+          "how": "read"
         },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "2015 年一週跌約 40%、2019～2020 年一週跌約 50%"
+          "note": "2015 年一週跌約 40%、2019～2020 年一週跌約 50%",
+          "how": "read"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "bear-drawdown",
@@ -355,15 +1382,31 @@
       "assets": [
         "BTC"
       ],
+      "status": "unverified",
       "check": "bear-drawdown-diminishing",
+      "keywords": [
+        "diminishing (returns|draw ?downs?)"
+      ],
       "sources": [
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「空頭跌幅遞減」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「空頭跌幅遞減」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "94、87、84、77，這次 56；他之前說 67%～74% 比較符合過去"
+          "note": "94、87、84、77，這次 56；他之前說 67%～74% 比較符合過去",
+          "how": "read"
         }
-      ],
-      "status": "unverified"
+      ]
     },
     {
       "id": "bear-duration",
@@ -377,20 +1420,68 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "check": "bear-duration",
+      "keywords": [
+        "bear market.{0,40}(weeks|lasted)",
+        "\\b(52|54|59)[- ]weeks?\\b"
+      ],
       "sources": [
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「空頭長度（週數）」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「空頭長度（週數）」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "KZ1Jro92t48",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「空頭長度（週數）」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「空頭長度（週數）」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「空頭長度（週數）」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「空頭長度（週數）」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「空頭長度（週數）」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "54 週、52 週、37 週、59 週"
+          "note": "54 週、52 週、37 週、59 週",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "這次約 59 週，2013～2015 年也約 59 週"
+          "note": "這次約 59 週，2013～2015 年也約 59 週",
+          "how": "read"
         }
-      ],
-      "status": "unverified"
+      ]
     },
     {
       "id": "analog-2018",
@@ -405,45 +1496,152 @@
         "BTC",
         "VOO"
       ],
+      "status": "active",
       "check": "analog-2018",
+      "keywords": [
+        "(like|similar to|compared? to|just like|same as|versus|vs\\.?) 2018",
+        "2018 (playbook|analog|comparison|fractal)"
+      ],
       "sources": [
+        {
+          "videoId": "xCF8xZQcVfc",
+          "date": "2026-08-30",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "WQ8ZGnoWbiU",
+          "date": "2026-09-07",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZH5ivfBD-KQ",
+          "date": "2026-09-29",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "kDJcse482Eo",
+          "date": "2026-10-02",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "s4U8s754p9w",
+          "date": "2026-10-06",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-eKtrrN5P48",
+          "date": "2026-10-12",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "BBgxp2SvLuU",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "那斯達克高點都在 10 月初；標普選舉隔天先漲再跌回"
+          "note": "那斯達克高點都在 10 月初；標普選舉隔天先漲再跌回",
+          "how": "read"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "HcruM-mYz5E",
+          "date": "2026-11-16",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "G71pimAYMm4",
           "date": "2026-11-17",
-          "note": "今年像「更糟的 2018」"
+          "note": "今年像「更糟的 2018」",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "今年到現在的報酬走勢和 2018 年幾乎一模一樣；實現價格跌破的時間點也一樣"
+          "note": "今年到現在的報酬走勢和 2018 年幾乎一模一樣；實現價格跌破的時間點也一樣",
+          "how": "read"
         },
         {
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
-          "note": "社群熱度低，像 2018、2020 年的下跌"
-        },
-        {
-          "videoId": "q0KSyXCVBr8",
-          "date": "2026-11-26",
-          "note": "夏天到初秋沒動、11 月才投降，和 2018 年很像"
+          "note": "社群熱度低，像 2018、2020 年的下跌",
+          "how": "read"
         },
         {
           "videoId": "o33qsiVAT1U",
           "date": "2026-11-26",
-          "note": "FAANG 對七巨頭、關稅戰、鷹派聯準會"
+          "note": "FAANG 對七巨頭、關稅戰、鷹派聯準會",
+          "how": "read"
+        },
+        {
+          "videoId": "q0KSyXCVBr8",
+          "date": "2026-11-26",
+          "note": "夏天到初秋沒動、11 月才投降，和 2018 年很像",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "低點的時間點最像 2018 年"
+          "note": "低點的時間點最像 2018 年",
+          "how": "read"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "81PqhlATQSo",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「和 2018 年比」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "dec-fomc",
@@ -458,35 +1656,116 @@
         "BTC",
         "VOO"
       ],
+      "status": "active",
       "check": "dec-fomc-bottom",
+      "keywords": [
+        "December.{0,40}(FOMC|Fed)",
+        "(FOMC|Fed).{0,40}December"
+      ],
       "sources": [
+        {
+          "videoId": "kDJcse482Eo",
+          "date": "2026-10-02",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "WAMu9tSOyyY",
+          "date": "2026-10-19",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "反彈的話一兩週後再跌進 12 月聯準會；2018 年 12 月中見底"
+          "note": "反彈的話一兩週後再跌進 12 月聯準會；2018 年 12 月中見底",
+          "how": "read"
         },
         {
           "videoId": "G71pimAYMm4",
           "date": "2026-11-17",
-          "note": "修正延續到 12 月聯準會；2018 年那斯達克 12/25 見底"
+          "note": "修正延續到 12 月聯準會；2018 年那斯達克 12/25 見底",
+          "how": "read"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "ixMSi_KX89s",
           "date": "2026-11-19",
-          "note": "照 SpaceX 上市的走法，換算成這次大約是 12/9"
+          "note": "照 SpaceX 上市的走法，換算成這次大約是 12/9",
+          "how": "read"
+        },
+        {
+          "videoId": "6EpZVnKKrOE",
+          "date": "2026-11-20",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZNy4XdW59dc",
+          "date": "2026-11-21",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "o33qsiVAT1U",
           "date": "2026-11-26",
-          "note": "一路弱到 12/9～10 聯準會開會是一種可能"
+          "note": "一路弱到 12/9～10 聯準會開會是一種可能",
+          "how": "read"
+        },
+        {
+          "videoId": "q0KSyXCVBr8",
+          "date": "2026-11-26",
+          "note": "關鍵字比對：這支影片提到「12 月聯準會」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "會不會在最鷹派的時候見底，大約 12 月中"
+          "note": "會不會在最鷹派的時候見底，大約 12 月中",
+          "how": "read"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "metals-lead",
@@ -501,45 +1780,200 @@
         "BTC",
         "VOO"
       ],
+      "status": "active",
       "noCheckReason": "本站沒有黃金、白銀的資料",
+      "keywords": [
+        "(gold|silver|metals?).{0,80}(bottom|lows?|leads?)\\b",
+        "(bottom|lows?).{0,40}(in|for) (gold|silver|metals)"
+      ],
       "sources": [
+        {
+          "videoId": "PZyIdKwJmog",
+          "date": "2026-09-01",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "YHsAbpRoB-A",
+          "date": "2026-09-08",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "sQHlGfz7A24",
+          "date": "2026-09-14",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "33Q5XZuyKUU",
+          "date": "2026-09-15",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gc93viz0-7c",
+          "date": "2026-09-16",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZH5ivfBD-KQ",
+          "date": "2026-09-29",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "s4U8s754p9w",
+          "date": "2026-10-06",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7lBaoC08nEQ",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "se6UlLbDTEo",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "szWg0zCAbF0",
+          "date": "2026-11-06",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "5ngeTxfAGOM",
+          "date": "2026-11-10",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「金屬先見底」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "G71pimAYMm4",
           "date": "2026-11-17",
-          "note": "美股常在金屬之後見底"
+          "note": "美股常在金屬之後見底",
+          "how": "read"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "黃金通常比比特幣早見底，黃金還在跌就不看多"
+          "note": "黃金通常比比特幣早見底，黃金還在跌就不看多",
+          "how": "read"
         },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "金屬會先告訴你比特幣往哪走"
+          "note": "金屬會先告訴你比特幣往哪走",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "白銀和比特幣的多頭幾乎一樣，白銀先投降"
+          "note": "白銀和比特幣的多頭幾乎一樣，白銀先投降",
+          "how": "read"
         },
         {
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
-          "note": "比特幣通常在金屬之後見底"
+          "note": "比特幣通常在金屬之後見底",
+          "how": "read"
         },
         {
           "videoId": "mPDwkBYWJo8",
           "date": "2026-11-25",
-          "note": "金屬應該先見底，但金屬一直在跌"
+          "note": "金屬應該先見底，但金屬一直在跌",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "黃金、白銀低點反彈一兩週又跌回去"
+          "note": "黃金、白銀低點反彈一兩週又跌回去",
+          "how": "read"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "stocks-lead",
@@ -553,30 +1987,170 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "本站沒有那斯達克的資料；VOO 和比特幣的關係還沒有做檢查",
+      "keywords": [
+        "(NASDAQ|S&P|stock market|equities).{0,80}Bitcoin",
+        "Bitcoin.{0,80}(NASDAQ|S&P|stock market|equities)"
+      ],
       "sources": [
+        {
+          "videoId": "nDp00KRoosU",
+          "date": "2026-09-02",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7lBaoC08nEQ",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "KZ1Jro92t48",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "dBcJ4VJeFA8",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "FoneKiojzzg",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aYrDQOrtY3A",
+          "date": "2026-11-05",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "那斯達克、亞洲股市、金屬今年的低點都在第一季、夏天"
+          "note": "那斯達克、亞洲股市、金屬今年的低點都在第一季、夏天",
+          "how": "read"
+        },
+        {
+          "videoId": "0AGXzdZNwq0",
+          "date": "2026-11-09",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "5ngeTxfAGOM",
+          "date": "2026-11-10",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "hj5ySVDYASI",
+          "date": "2026-11-14",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "那斯達克都能跌破夏天的低點，比特幣為什麼不能"
+          "note": "那斯達克都能跌破夏天的低點，比特幣為什麼不能",
+          "how": "read"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "2018 年比特幣大跌的真正原因是美股；看多比特幣、看空美股說不通"
+          "note": "2018 年比特幣大跌的真正原因是美股；看多比特幣、看空美股說不通",
+          "how": "read"
+        },
+        {
+          "videoId": "L62dFZxfjEk",
+          "date": "2026-11-24",
+          "note": "關鍵字比對：這支影片提到「比特幣跟著美股」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "q0KSyXCVBr8",
           "date": "2026-11-26",
-          "note": "那斯達克 2026 年和 2018 年很像，跌得還更多"
+          "note": "那斯達克 2026 年和 2018 年很像，跌得還更多",
+          "how": "read"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "hawkish-fed",
@@ -591,45 +2165,165 @@
         "BTC",
         "VOO"
       ],
+      "status": "active",
       "noCheckReason": "「升息預期」要用利率期貨的資料，本站沒有",
+      "keywords": [
+        "hawkish",
+        "dot plot",
+        "summary of economic projections",
+        "rate hikes? (next|coming|in 20)"
+      ],
       "sources": [
+        {
+          "videoId": "3BL-YrZxTZI",
+          "date": "2026-09-11",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "U6sxotkGqPw",
+          "date": "2026-10-15",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "WAMu9tSOyyY",
+          "date": "2026-10-19",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aYrDQOrtY3A",
+          "date": "2026-11-05",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "他認為 12 月會再升息，但這一輪不會像 2022 年那麼久"
+          "note": "他認為 12 月會再升息，但這一輪不會像 2022 年那麼久",
+          "how": "read"
+        },
+        {
+          "videoId": "5ngeTxfAGOM",
+          "date": "2026-11-10",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "G71pimAYMm4",
+          "date": "2026-11-17",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "2018 年市場預期 2019 年升息，結果都被拿掉"
+          "note": "2018 年市場預期 2019 年升息，結果都被拿掉",
+          "how": "read"
+        },
+        {
+          "videoId": "6EpZVnKKrOE",
+          "date": "2026-11-20",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "ZNy4XdW59dc",
           "date": "2026-11-21",
-          "note": "美股深度修正會讓之後的升息預期被拿掉"
-        },
-        {
-          "videoId": "q0KSyXCVBr8",
-          "date": "2026-11-26",
-          "note": "下一次聯準會會議可能偏鷹派"
+          "note": "美股深度修正會讓之後的升息預期被拿掉",
+          "how": "read"
         },
         {
           "videoId": "o33qsiVAT1U",
           "date": "2026-11-26",
-          "note": "股市已經跌了，市場還預期再升息兩次"
+          "note": "股市已經跌了，市場還預期再升息兩次",
+          "how": "read"
+        },
+        {
+          "videoId": "q0KSyXCVBr8",
+          "date": "2026-11-26",
+          "note": "下一次聯準會會議可能偏鷹派",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "12/9 很可能升息；會不會在最鷹派的時候見底"
+          "note": "12/9 很可能升息；會不會在最鷹派的時候見底",
+          "how": "read"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "81PqhlATQSo",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「鷹派聯準會、升息預期、就業和通膨」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "ma-50w-200w",
       "name": "50 週、200 週均線",
-      "statement": "站上 50 週均線不算轉強，要像 2019、2023 年那樣再漲 20%～40%；假突破之後的投降常跌到 200 週均線下方約 30%（2015、2020 年）。",
+      "statement": "站上 50 週均線不算轉強：2019、2023 年站上之後兩週內就高出約 40%、而且很久沒有回測；沒有拉開又跌回去就是假突破。假突破之後的投降常跌到 200 週均線下方約 30%（2015、2020 年）。",
       "indicators": [
         "50 週均線",
         "200 週均線",
@@ -639,20 +2333,130 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "check": "ma200w-undercut",
+      "keywords": [
+        "50[- ]?week",
+        "\\b50W\\b",
+        "200[- ]?week",
+        "\\b200W\\b"
+      ],
       "sources": [
+        {
+          "videoId": "xCF8xZQcVfc",
+          "date": "2026-08-30",
+          "note": "比特幣在 50 週均線卡住；2018 年也反彈到 50 週均線",
+          "how": "read"
+        },
+        {
+          "videoId": "WQ8ZGnoWbiU",
+          "date": "2026-09-07",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "YHsAbpRoB-A",
+          "date": "2026-09-08",
+          "note": "跌下來再漲回 50 週均線並創更高的高點，才算熊市低點已經出現",
+          "how": "read"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "RD1IMRMH6JU",
+          "date": "2026-09-21",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "D-4VuOnWGmE",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "2C70_Ms3V9A",
+          "date": "2026-09-28",
+          "note": "2019、2023 年站上 50 週後兩週內就高出 40%，而且很久沒有回測",
+          "how": "read"
+        },
+        {
+          "videoId": "U6sxotkGqPw",
+          "date": "2026-10-15",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "站上 50 週均線只漲了約 10% 就跌回來；200 週均線也有跌破的例子"
+          "note": "站上 50 週均線只漲了約 10% 就跌回來；200 週均線也有跌破的例子",
+          "how": "read"
+        },
+        {
+          "videoId": "0AGXzdZNwq0",
+          "date": "2026-11-09",
+          "note": "週收盤又跌回 50 週均線之下；沒有像 2019、2023 那樣拉開就是假突破",
+          "how": "read"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "比特幣跌破 50 週均線",
+          "how": "read"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「50 週、200 週均線」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "hj5ySVDYASI",
           "date": "2026-11-14",
-          "note": "2015、2020 年的投降跌到 200 週均線下面約 30%"
+          "note": "2015、2020 年的投降跌到 200 週均線下面約 30%",
+          "how": "read"
         }
-      ],
-      "status": "unverified"
+      ]
     },
     {
       "id": "ipo-liquidity",
@@ -666,25 +2470,151 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "過去只有 SpaceX 一次，本站也沒有 ETF 資金流的資料",
+      "keywords": [
+        "\\bIPO\\b"
+      ],
       "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZH5ivfBD-KQ",
+          "date": "2026-09-29",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "kDJcse482Eo",
+          "date": "2026-10-02",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "U6sxotkGqPw",
+          "date": "2026-10-15",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "BBgxp2SvLuU",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "0AGXzdZNwq0",
+          "date": "2026-11-09",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "5ngeTxfAGOM",
+          "date": "2026-11-10",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "hj5ySVDYASI",
+          "date": "2026-11-14",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "比較 SpaceX、Anthropic 上市前後的比特幣走法"
+          "note": "比較 SpaceX、Anthropic 上市前後的比特幣走法",
+          "how": "read"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "ixMSi_KX89s",
           "date": "2026-11-19",
-          "note": "SpaceX 上市後 18～20 天跌出更低的低點，換算成約 12/9"
+          "note": "SpaceX 上市後 18～20 天跌出更低的低點，換算成約 12/9",
+          "how": "read"
         },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "ETF 資金流在上市約 20 天後才見底"
+          "note": "ETF 資金流在上市約 20 天後才見底",
+          "how": "read"
+        },
+        {
+          "videoId": "ZNy4XdW59dc",
+          "date": "2026-11-21",
+          "note": "關鍵字比對：這支影片提到「新股上市」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "monthly-21",
@@ -697,20 +2627,45 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "只有今年下半年的幾次，還沒有做檢查",
+      "keywords": [
+        "21st of (the|every) month",
+        "on the 21st",
+        "around the 21st"
+      ],
       "sources": [
+        {
+          "videoId": "oYPawyUxnnE",
+          "date": "2026-10-21",
+          "note": "關鍵字比對：這支影片提到「每月 21 號」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「每月 21 號」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「每月 21 號」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "局部高點常在 21 號、低點在月中"
+          "note": "局部高點常在 21 號、低點在月中",
+          "how": "read"
         },
         {
           "videoId": "ixMSi_KX89s",
           "date": "2026-11-19",
-          "note": "7/21、9/21、10/21，所以要留意 11/21"
+          "note": "7/21、9/21、10/21，所以要留意 11/21",
+          "how": "read"
         }
-      ],
-      "status": "unverified"
+      ]
     },
     {
       "id": "shutdown",
@@ -723,25 +2678,44 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "本站的事件資料還沒有政府關門的日期",
+      "keywords": [
+        "government shutdown",
+        "\\bshutdown\\b"
+      ],
       "sources": [
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "12/12 前後政府可能關門"
+          "note": "12/12 前後政府可能關門",
+          "how": "read"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "過去 7 次平均跌約 20%，這次跌了約 10%"
+          "note": "過去 7 次平均跌約 20%，這次跌了約 10%",
+          "how": "read"
         },
         {
           "videoId": "ixMSi_KX89s",
           "date": "2026-11-19",
-          "note": "12/12 前沒有預算可能關門"
+          "note": "12/12 前沒有預算可能關門",
+          "how": "read"
+        },
+        {
+          "videoId": "6EpZVnKKrOE",
+          "date": "2026-11-20",
+          "note": "關鍵字比對：這支影片提到「政府關門」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZNy4XdW59dc",
+          "date": "2026-11-21",
+          "note": "關鍵字比對：這支影片提到「政府關門」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "stablecoin",
@@ -754,48 +2728,269 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "本站沒有穩定幣市值的資料",
+      "keywords": [
+        "stable ?coin (market cap|supply)"
+      ],
       "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「穩定幣市值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "szWg0zCAbF0",
           "date": "2026-11-06",
-          "note": "穩定幣總市值已經跌破 2 月和 7 月的低點"
+          "note": "穩定幣總市值已經跌破 2 月和 7 月的低點",
+          "how": "read"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「穩定幣市值」（還沒有逐字整理）",
+          "how": "keyword"
         },
         {
           "videoId": "HNuV6mayKmk",
           "date": "2026-11-18",
-          "note": "2 月、7 月低點約 3,050 億，現在約 2,930 億"
+          "note": "2 月、7 月低點約 3,050 億，現在約 2,930 億",
+          "how": "read"
+        },
+        {
+          "videoId": "6EpZVnKKrOE",
+          "date": "2026-11-20",
+          "note": "關鍵字比對：這支影片提到「穩定幣市值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "L62dFZxfjEk",
+          "date": "2026-11-24",
+          "note": "關鍵字比對：這支影片提到「穩定幣市值」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "unverified"
+      ]
     },
     {
       "id": "yields-dollar",
-      "name": "殖利率和美元",
-      "statement": "長期殖利率上升、美元走強會壓抑風險資產；美股的低點常在殖利率開始往下的時候；他猜美元指數會回到 105～106。",
+      "name": "長天期殖利率和美股",
+      "statement": "長天期殖利率（10 年期公債）上升最傷估值高的科技股；最近幾次美股的低點，常出現在殖利率開始往下的時候。（美元的部分改成另一條「美元在期中選舉年走強」）",
       "indicators": [
-        "10 年期公債殖利率",
-        "美元指數"
+        "10 年期公債殖利率"
       ],
       "trigger": "判斷美股和風險資產",
       "assets": [
         "VOO",
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "本站沒有殖利率、美元指數的資料",
+      "keywords": [
+        "long end",
+        "10[- ]year (yield|treasury)",
+        "bond yields?"
+      ],
       "sources": [
+        {
+          "videoId": "xFxtbyNM3RI",
+          "date": "2026-09-04",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "3BL-YrZxTZI",
+          "date": "2026-09-11",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "33Q5XZuyKUU",
+          "date": "2026-09-15",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "D-4VuOnWGmE",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "2C70_Ms3V9A",
+          "date": "2026-09-28",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZH5ivfBD-KQ",
+          "date": "2026-09-29",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "OuNjnmsqg4M",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "kDJcse482Eo",
+          "date": "2026-10-02",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "FVcHFIPVI40",
+          "date": "2026-10-05",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "s4U8s754p9w",
+          "date": "2026-10-06",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7lBaoC08nEQ",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "se6UlLbDTEo",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "qWXGEl-ojx4",
+          "date": "2026-10-14",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "U6sxotkGqPw",
+          "date": "2026-10-15",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "WAMu9tSOyyY",
+          "date": "2026-10-19",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "oYPawyUxnnE",
+          "date": "2026-10-21",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "BBgxp2SvLuU",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aYrDQOrtY3A",
+          "date": "2026-11-05",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "G71pimAYMm4",
           "date": "2026-11-17",
-          "note": "最近幾次美股的低點，常在殖利率開始往下的時候"
+          "note": "最近幾次美股的低點，常在殖利率開始往下的時候",
+          "how": "read"
         },
         {
-          "videoId": "o33qsiVAT1U",
-          "date": "2026-11-26",
-          "note": "美元可能回到 105～106，之後金屬才可能轉強"
+          "videoId": "ixMSi_KX89s",
+          "date": "2026-11-19",
+          "note": "關鍵字比對：這支影片提到「長天期殖利率」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "unverified"
+      ]
     },
     {
       "id": "no-oscillators",
@@ -810,30 +3005,94 @@
       "assets": [
         "BTC"
       ],
+      "status": "active",
       "noCheckReason": "這是他選工具的原則，不是對價格的判斷",
+      "keywords": [
+        "\\bRSI\\b",
+        "\\bMACD\\b",
+        "head and shoulders",
+        "bullish divergence"
+      ],
       "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "FoneKiojzzg",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "szWg0zCAbF0",
+          "date": "2026-11-06",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "HcruM-mYz5E",
           "date": "2026-11-16",
-          "note": "頭肩型態失敗的次數比成功多，動能比型態可靠"
+          "note": "頭肩型態失敗的次數比成功多，動能比型態可靠",
+          "how": "read"
         },
         {
           "videoId": "ixMSi_KX89s",
           "date": "2026-11-19",
-          "note": "2018 年 11 月 RSI 17 之後又掉到 9"
+          "note": "2018 年 11 月 RSI 17 之後又掉到 9",
+          "how": "read"
         },
         {
           "videoId": "6EpZVnKKrOE",
           "date": "2026-11-20",
-          "note": "背離、頭肩勝率太低；看重動能"
+          "note": "背離、頭肩勝率太低；看重動能",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "過度擬合的型態不比丟銅板好"
+          "note": "過度擬合的型態不比丟銅板好",
+          "how": "read"
+        },
+        {
+          "videoId": "81PqhlATQSo",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「RSI、MACD、頭肩型態」（還沒有逐字整理）",
+          "how": "keyword"
         }
-      ],
-      "status": "active"
+      ]
     },
     {
       "id": "narrative-follows-price",
@@ -847,25 +3106,1266 @@
         "BTC",
         "VOO"
       ],
+      "status": "unverified",
       "noCheckReason": "看法上的原則，不能用價格資料驗證",
+      "keywords": [
+        "narratives? follows? price",
+        "bad news.{0,40}bull market",
+        "good news.{0,40}bear market"
+      ],
       "sources": [
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「價格決定故事」（還沒有逐字整理）",
+          "how": "keyword"
+        },
         {
           "videoId": "mPDwkBYWJo8",
           "date": "2026-11-25",
-          "note": "多頭不管壞消息，空頭不管好消息"
+          "note": "多頭不管壞消息，空頭不管好消息",
+          "how": "read"
         },
         {
           "videoId": "o33qsiVAT1U",
           "date": "2026-11-26",
-          "note": "空頭市場反彈比較大，抓底是傻瓜的差事"
+          "note": "空頭市場反彈比較大，抓底是傻瓜的差事",
+          "how": "read"
         },
         {
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
-          "note": "價格在漲就沒人提 AI 的風險"
+          "note": "價格在漲就沒人提 AI 的風險",
+          "how": "read"
         }
+      ]
+    },
+    {
+      "id": "bmsb",
+      "name": "牛市支撐帶",
+      "statement": "牛市支撐帶是 20 週 SMA 和 21 週 EMA（黃金用 20 個月、21 個月）。漲過前高又跌回來、日收盤跌破 50 日均線時，至少會跌到牛市支撐帶；之後常是「反彈一下、最後再跌一段」（2020 年）。站回並守住支撐帶，才像多頭重新開始（2019、2023 年）。",
+      "indicators": [
+        "20 週 SMA",
+        "21 週 EMA",
+        "50 日均線"
       ],
-      "status": "active"
+      "trigger": "價格在週線支撐帶附近，或假突破之後",
+      "assets": [
+        "BTC",
+        "VOO"
+      ],
+      "status": "active",
+      "check": "bmsb-loss",
+      "keywords": [
+        "bull market support band",
+        "21[- ]week EMA",
+        "20[- ]week SMA"
+      ],
+      "sources": [
+        {
+          "videoId": "PZyIdKwJmog",
+          "date": "2026-09-01",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "33Q5XZuyKUU",
+          "date": "2026-09-15",
+          "note": "黃金的牛市支撐帶用月線，金價差一點碰到就反彈",
+          "how": "read"
+        },
+        {
+          "videoId": "gc93viz0-7c",
+          "date": "2026-09-16",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "KZ1Jro92t48",
+          "date": "2026-10-22",
+          "note": "專門更新比特幣的牛市支撐帶：它總會提醒你它的存在",
+          "how": "read"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "標普、那斯達克、道瓊都跌到牛市支撐帶",
+          "how": "read"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "日收盤跌破 50 日均線，就更像假突破，至少會跌到牛市支撐帶",
+          "how": "read"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "2020 年跌回前高之下後直接跌到支撐帶、反彈、再最後一跌",
+          "how": "read"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "BBgxp2SvLuU",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "FoneKiojzzg",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "0AGXzdZNwq0",
+          "date": "2026-11-09",
+          "note": "比特幣跌到牛市支撐帶",
+          "how": "read"
+        },
+        {
+          "videoId": "5ngeTxfAGOM",
+          "date": "2026-11-10",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "81PqhlATQSo",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「牛市支撐帶」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "golden-cross-dip",
+      "name": "黃金交叉之後先跌",
+      "statement": "比特幣出現黃金交叉（50 日均線穿過 200 日均線）之後，常先跌一段、再漲，接著看高點是更高還是更低。",
+      "indicators": [
+        "50 日均線",
+        "200 日均線"
+      ],
+      "trigger": "出現黃金交叉的時候",
+      "assets": [
+        "BTC"
+      ],
+      "status": "active",
+      "check": "golden-cross-dip",
+      "keywords": [
+        "golden cross"
+      ],
+      "sources": [
+        {
+          "videoId": "YHsAbpRoB-A",
+          "date": "2026-09-08",
+          "note": "剛出現黃金交叉；減半前一年那次交叉最後往下",
+          "how": "read"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "3BL-YrZxTZI",
+          "date": "2026-09-11",
+          "note": "黃金交叉之後比特幣常先跌一段",
+          "how": "read"
+        },
+        {
+          "videoId": "gc93viz0-7c",
+          "date": "2026-09-16",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "黃金交叉後先跌、再漲，之後看高點更高還是更低（這次更高）",
+          "how": "read"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "9 月跌進黃金交叉，照常先跌再反彈",
+          "how": "read"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "FoneKiojzzg",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「黃金交叉」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "fakeout-prior-high",
+      "name": "假突破前高",
+      "statement": "漲過前一個大高點（今年是 5 月高點，約 82,800～83,000）之後，週收盤又跌回高點之下，就是很看空的反轉（假突破），之後通常很快跌回區間的低點。",
+      "indicators": [
+        "前高（5 月高點）",
+        "週收盤"
+      ],
+      "trigger": "價格在前一個大高點附近",
+      "assets": [
+        "BTC"
+      ],
+      "status": "active",
+      "noCheckReason": "「前一個大高點」要人來判斷，還沒有寫成固定的檢查",
+      "keywords": [
+        "May high",
+        "fake ?out",
+        "false breakout"
+      ],
+      "sources": [
+        {
+          "videoId": "RD1IMRMH6JU",
+          "date": "2026-09-21",
+          "note": "承認看錯：比特幣漲過 5 月高點（到 85,815）",
+          "how": "read"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "D-4VuOnWGmE",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "一兩週內週收盤跌回 5 月高點之下，就是很看空的反轉",
+          "how": "read"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "2C70_Ms3V9A",
+          "date": "2026-09-28",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "OuNjnmsqg4M",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "kDJcse482Eo",
+          "date": "2026-10-02",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "se6UlLbDTEo",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "oYPawyUxnnE",
+          "date": "2026-10-21",
+          "note": "83,000 是 5 月高點的位置，要看這裡",
+          "how": "read"
+        },
+        {
+          "videoId": "KZ1Jro92t48",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "dBcJ4VJeFA8",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "漲過 5 月高點又跌回，像假突破",
+          "how": "read"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "FoneKiojzzg",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "szWg0zCAbF0",
+          "date": "2026-11-06",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "0AGXzdZNwq0",
+          "date": "2026-11-09",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "QcJlPjcOZjw",
+          "date": "2026-11-12",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "hj5ySVDYASI",
+          "date": "2026-11-14",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "HcruM-mYz5E",
+          "date": "2026-11-16",
+          "note": "先漲過前高、再跌回來確認，之後通常很快跌回區間低點",
+          "how": "read"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "L62dFZxfjEk",
+          "date": "2026-11-24",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "1hKTd6hW33g",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「5 月高點、假突破」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "btc-dominance",
+      "name": "比特幣市占上升、沒有山寨季",
+      "statement": "這一輪像 2019 年：比特幣市占一路上升，資金沒有在頂部之後轉進山寨幣；他認為比特幣市占還會繼續上升。",
+      "indicators": [
+        "比特幣市占",
+        "山寨幣"
+      ],
+      "trigger": "判斷山寨幣和比特幣的相對強弱",
+      "assets": [
+        "BTC"
+      ],
+      "status": "active",
+      "noCheckReason": "本站沒有比特幣市占的資料",
+      "keywords": [
+        "Bitcoin dominance",
+        "BTC dominance",
+        "rotation into alt"
+      ],
+      "sources": [
+        {
+          "videoId": "nDp00KRoosU",
+          "date": "2026-09-02",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "2019 年那種比特幣市占多頭、沒有資金轉進山寨幣",
+          "how": "read"
+        },
+        {
+          "videoId": "sQHlGfz7A24",
+          "date": "2026-09-14",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "2022～2025 年的上漲是比特幣市占的行情，頂部之後沒有轉進山寨幣",
+          "how": "read"
+        },
+        {
+          "videoId": "-eKtrrN5P48",
+          "date": "2026-10-12",
+          "note": "專門談比特幣市占",
+          "how": "read"
+        },
+        {
+          "videoId": "U6sxotkGqPw",
+          "date": "2026-10-15",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "oYPawyUxnnE",
+          "date": "2026-10-21",
+          "note": "比特幣市占接近 61%，他認為會繼續上升",
+          "how": "read"
+        },
+        {
+          "videoId": "KZ1Jro92t48",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "上一輪喊市占到 60%、66% 都有到，只是花的時間比想的久",
+          "how": "read"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "szWg0zCAbF0",
+          "date": "2026-11-06",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "5ngeTxfAGOM",
+          "date": "2026-11-10",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "mPDwkBYWJo8",
+          "date": "2026-11-25",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「比特幣市占、資金不轉進山寨幣」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "apathetic-top",
+      "name": "冷漠的頂部（2019 型）",
+      "statement": "這一輪的頂部像 2019 年：熱度不高、在量化緊縮結束前約兩個月見頂、那一年降息三次、價格只勉強超過對數回歸的合理價值、沒有山寨季；2019 年之後還是跌破了實現價格。",
+      "indicators": [
+        "量化緊縮（QT）",
+        "降息次數",
+        "對數回歸的合理價值"
+      ],
+      "trigger": "判斷這一輪的頂部和之後的空頭",
+      "assets": [
+        "BTC"
+      ],
+      "status": "active",
+      "noCheckReason": "他的對數回歸從 2010 年開始擬合，本站資料從 2014 年才有，算不出一樣的合理價值",
+      "keywords": [
+        "apathetic",
+        "quantitative tightening ended",
+        "three rate cuts",
+        "fair value"
+      ],
+      "sources": [
+        {
+          "videoId": "WQ8ZGnoWbiU",
+          "date": "2026-09-07",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "和 2019 年比：沒有山寨季、量化緊縮結束前約兩個月見頂",
+          "how": "read"
+        },
+        {
+          "videoId": "vMz4H9OK_fs",
+          "date": "2026-10-02",
+          "note": "比特幣遠低於對數回歸的合理價值",
+          "how": "read"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "量化緊縮結束前一兩個月見頂、那一年降息三次",
+          "how": "read"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "KZ1Jro92t48",
+          "date": "2026-10-22",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "21mBnslOLd0",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "FoneKiojzzg",
+          "date": "2026-11-02",
+          "note": "2024、2025 年只勉強超過合理價值，是冷漠頂部的特徵",
+          "how": "read"
+        },
+        {
+          "videoId": "szWg0zCAbF0",
+          "date": "2026-11-06",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "j-JVi02_C88",
+          "date": "2026-11-11",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7XTLBzDzOHA",
+          "date": "2026-11-13",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "hj5ySVDYASI",
+          "date": "2026-11-14",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "6EpZVnKKrOE",
+          "date": "2026-11-20",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "L62dFZxfjEk",
+          "date": "2026-11-24",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "mPDwkBYWJo8",
+          "date": "2026-11-25",
+          "note": "一樣在量化緊縮結束前約兩個月見頂、那年降息三次，2020 年還是跌破實現價格",
+          "how": "read"
+        },
+        {
+          "videoId": "Ta3ZE0k3XgA",
+          "date": "2026-11-27",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "MNuNpDbFXjI",
+          "date": "2026-11-28",
+          "note": "關鍵字比對：這支影片提到「冷漠的頂部、合理價值」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "risk-dca",
+      "name": "依風險定期定額",
+      "statement": "他自己的做法：期中選舉年下半年一直定期定額，風險指標越低買越多、越高買越少；不去猜最低點。",
+      "indicators": [
+        "定期定額",
+        "風險指標"
+      ],
+      "trigger": "一直都在用（是做法，不是預測）",
+      "assets": [
+        "BTC"
+      ],
+      "status": "active",
+      "noCheckReason": "這是他的操作方法，不是對價格的判斷；本站的「動態定投」可以回測類似的做法",
+      "keywords": [
+        "\\bDCA\\b",
+        "dollar[- ]cost averag",
+        "\\b0\\.\\d+ risk"
+      ],
+      "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "RD1IMRMH6JU",
+          "date": "2026-09-21",
+          "note": "今年的策略是 7 月風險低於 0.3 開始買，但只出現約 5 天",
+          "how": "read"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "D-4VuOnWGmE",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "2C70_Ms3V9A",
+          "date": "2026-09-28",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "風險越低買越多，風險越高買越少",
+          "how": "read"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7lBaoC08nEQ",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "se6UlLbDTEo",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "期中選舉年下半年定期定額是他一貫的做法",
+          "how": "read"
+        },
+        {
+          "videoId": "eN6dpreDIk4",
+          "date": "2026-10-24",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "F5RZjBsFJ_g",
+          "date": "2026-10-29",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bekghgecip8",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「定期定額、風險越低買越多」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "ZNy4XdW59dc",
+          "date": "2026-11-21",
+          "note": "下半年一直定期定額是對的做法",
+          "how": "read"
+        },
+        {
+          "videoId": "L62dFZxfjEk",
+          "date": "2026-11-24",
+          "note": "下半年定期定額，加上風險低的時候多買",
+          "how": "read"
+        }
+      ]
+    },
+    {
+      "id": "dxy-midterm",
+      "name": "美元在期中選舉年走強",
+      "statement": "美元在總統任期第一年下跌、期中選舉年初打底後往上（和川普第一任一樣），他認為會回到 105～106；美元走強壓抑金屬和風險資產。",
+      "indicators": [
+        "美元指數（DXY）",
+        "總統任期"
+      ],
+      "trigger": "判斷美元、黃金和風險資產",
+      "assets": [
+        "BTC",
+        "VOO"
+      ],
+      "status": "active",
+      "noCheckReason": "本站沒有美元指數的資料",
+      "keywords": [
+        "\\bDXY\\b",
+        "\\bDixie\\b"
+      ],
+      "sources": [
+        {
+          "videoId": "PZyIdKwJmog",
+          "date": "2026-09-01",
+          "note": "年底前美元會再衝一次，可能讓黃金回檔",
+          "how": "read"
+        },
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "關鍵字比對：這支影片提到「美元指數」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "sQHlGfz7A24",
+          "date": "2026-09-14",
+          "note": "美元會往上",
+          "how": "read"
+        },
+        {
+          "videoId": "ZH5ivfBD-KQ",
+          "date": "2026-09-29",
+          "note": "關鍵字比對：這支影片提到「美元指數」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "s4U8s754p9w",
+          "date": "2026-10-06",
+          "note": "關鍵字比對：這支影片提到「美元指數」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "-eKtrrN5P48",
+          "date": "2026-10-12",
+          "note": "美元第一年跌、期中選舉年慢慢漲，和 2018 年一樣",
+          "how": "read"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "關鍵字比對：這支影片提到「美元指數」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "g2MQiby7_qY",
+          "date": "2026-10-30",
+          "note": "關鍵字比對：這支影片提到「美元指數」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "照總統任期的走法，美元會漲到 105～106",
+          "how": "read"
+        },
+        {
+          "videoId": "o33qsiVAT1U",
+          "date": "2026-11-26",
+          "note": "美元可能回到 105～106，之後金屬才可能轉強",
+          "how": "read"
+        },
+        {
+          "videoId": "1hKTd6hW33g",
+          "date": "2026-11-29",
+          "note": "美元在選後第一年跌、期中選舉年初打底後往上",
+          "how": "read"
+        },
+        {
+          "videoId": "81PqhlATQSo",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「美元指數」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "presidential-path",
+      "name": "總統任期對照",
+      "statement": "用總統任期對照：川普第二任的標普 500、那斯達克、美元，走法和第一任同一時間點幾乎一樣；照第一任，期中選舉年年底還有一段下跌，之後選前一年轉強。",
+      "indicators": [
+        "總統任期",
+        "標普 500",
+        "美元指數"
+      ],
+      "trigger": "判斷美股和美元接下來的走法",
+      "assets": [
+        "VOO"
+      ],
+      "status": "active",
+      "check": "presidential-term",
+      "keywords": [
+        "presidential (term|cycle)",
+        "term return path"
+      ],
+      "sources": [
+        {
+          "videoId": "PZyIdKwJmog",
+          "date": "2026-09-01",
+          "note": "用總統任期比對美元",
+          "how": "read"
+        },
+        {
+          "videoId": "-eKtrrN5P48",
+          "date": "2026-10-12",
+          "note": "關鍵字比對：這支影片提到「總統任期對照」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "4oHSuPTr8H0",
+          "date": "2026-10-27",
+          "note": "黃金在選前一年平均上漲、期中選舉年平均在 7 月見底",
+          "how": "read"
+        },
+        {
+          "videoId": "BBgxp2SvLuU",
+          "date": "2026-11-02",
+          "note": "關鍵字比對：這支影片提到「總統任期對照」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "krNe11F52PI",
+          "date": "2026-11-03",
+          "note": "標普 500 和川普第一任同一時間點幾乎一樣",
+          "how": "read"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "關鍵字比對：這支影片提到「總統任期對照」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "o33qsiVAT1U",
+          "date": "2026-11-26",
+          "note": "川普第二任的標普和第一任同一時間點漲跌幅幾乎一樣",
+          "how": "read"
+        },
+        {
+          "videoId": "1hKTd6hW33g",
+          "date": "2026-11-29",
+          "note": "關鍵字比對：這支影片提到「總統任期對照」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "energy-dollar-thesis",
+      "name": "能源→殖利率→美元的推論",
+      "statement": "他原本的推論：能源上漲推高長天期殖利率，聯準會 9 月升息，美元走強，所以比特幣漲不過 5 月高點。9/21 比特幣漲過 5 月高點，他承認看錯；9/23 說這個推論「沒有根據資料」，應該看第一次升息之後比特幣過去怎麼走（先撐一個半月才跌）。",
+      "indicators": [
+        "能源價格",
+        "長天期殖利率",
+        "美元指數"
+      ],
+      "trigger": "（已被取代）",
+      "assets": [
+        "BTC"
+      ],
+      "status": "superseded",
+      "supersededBy": "first-hike",
+      "supersededNote": "2026/9/23 他本人說這個推論沒有根據資料，改看第一次升息之後的歷史走法",
+      "noCheckReason": "本站沒有能源、殖利率、美元的資料；他本人已經不用這個推論",
+      "keywords": [
+        "energy prices.{0,80}(long end|yields|dollar)",
+        "long end.{0,60}dollar"
+      ],
+      "sources": [
+        {
+          "videoId": "xFxtbyNM3RI",
+          "date": "2026-09-04",
+          "note": "如果不升息，長天期殖利率會繼續往上",
+          "how": "read"
+        },
+        {
+          "videoId": "iWBLplyqhl4",
+          "date": "2026-09-23",
+          "note": "承認錯在這裡：這個推論沒有根據資料，應該看第一次升息之後比特幣怎麼走",
+          "how": "read"
+        },
+        {
+          "videoId": "orda-VyV2rU",
+          "date": "2026-09-24",
+          "note": "能源推高長天期殖利率，理論上對風險資產不好，但比特幣還是漲了",
+          "how": "read"
+        },
+        {
+          "videoId": "gvvMvW7AGE4",
+          "date": "2026-09-26",
+          "note": "關鍵字比對：這支影片提到「能源、長天期殖利率、美元」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "OuNjnmsqg4M",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「能源、長天期殖利率、美元」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VWU9sgbvnzw",
+          "date": "2026-11-01",
+          "note": "整年都說能源推高長天期殖利率會讓美股跌；現在長天期殖利率往下、比特幣反而在跌",
+          "how": "read"
+        },
+        {
+          "videoId": "G71pimAYMm4",
+          "date": "2026-11-17",
+          "note": "關鍵字比對：這支影片提到「能源、長天期殖利率、美元」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
+    },
+    {
+      "id": "liquidity",
+      "name": "流動性和山寨季",
+      "statement": "比特幣跟著全球淨流動性走；過去的山寨季（2017、2021 年）都在流動性風險指標很低的時候，現在流動性偏緊，所以不期待山寨季。",
+      "indicators": [
+        "全球淨流動性",
+        "流動性風險指標",
+        "穩定幣市值"
+      ],
+      "trigger": "判斷山寨幣和資金面",
+      "assets": [
+        "BTC"
+      ],
+      "status": "active",
+      "noCheckReason": "本站沒有流動性指標的資料",
+      "keywords": [
+        "global net liquidity",
+        "liquidity (risk|conditions)",
+        "alt ?season"
+      ],
+      "sources": [
+        {
+          "videoId": "nDp00KRoosU",
+          "date": "2026-09-02",
+          "note": "流動性的矛盾：比特幣跟著全球淨流動性走",
+          "how": "read"
+        },
+        {
+          "videoId": "F888T3SIBhU",
+          "date": "2026-09-25",
+          "note": "2017、2021 年的山寨季都在流動性風險指標很低的時候；現在偏緊",
+          "how": "read"
+        },
+        {
+          "videoId": "-Mb-s09YdL0",
+          "date": "2026-10-01",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "aEd5onhPxUs",
+          "date": "2026-10-07",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "7lBaoC08nEQ",
+          "date": "2026-10-08",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "H_JhpNaRPl8",
+          "date": "2026-10-16",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "VA_Qr4-s994",
+          "date": "2026-10-18",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "bWdXPK3Hlok",
+          "date": "2026-10-25",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "HNuV6mayKmk",
+          "date": "2026-11-18",
+          "note": "穩定幣市值在流失，代表流動性離開",
+          "how": "read"
+        },
+        {
+          "videoId": "ZNy4XdW59dc",
+          "date": "2026-11-21",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        },
+        {
+          "videoId": "mPDwkBYWJo8",
+          "date": "2026-11-25",
+          "note": "關鍵字比對：這支影片提到「流動性、山寨季」（還沒有逐字整理）",
+          "how": "keyword"
+        }
+      ]
     }
   ],
   "snapshots": [
@@ -1004,6 +4504,222 @@
           "basis": "他說的範圍是 10%～20%，2018、2022 年約 20%；718.47 × 0.8 ≈ 574.78。目前從高點最多跌 12.1%，還要再跌約 9%，所以信心低。"
         }
       ]
+    },
+    {
+      "id": "v2",
+      "version": 2,
+      "createdAt": "2026-11-30T11:25:00+08:00",
+      "basedOnVideos": [
+        "xCF8xZQcVfc",
+        "PZyIdKwJmog",
+        "nDp00KRoosU",
+        "xFxtbyNM3RI",
+        "WQ8ZGnoWbiU",
+        "YHsAbpRoB-A",
+        "v-36sjL7KSs",
+        "3BL-YrZxTZI",
+        "sQHlGfz7A24",
+        "33Q5XZuyKUU",
+        "gc93viz0-7c",
+        "RD1IMRMH6JU",
+        "iWBLplyqhl4",
+        "D-4VuOnWGmE",
+        "orda-VyV2rU",
+        "F888T3SIBhU",
+        "gvvMvW7AGE4",
+        "2C70_Ms3V9A",
+        "ZH5ivfBD-KQ",
+        "-Mb-s09YdL0",
+        "OuNjnmsqg4M",
+        "kDJcse482Eo",
+        "vMz4H9OK_fs",
+        "FVcHFIPVI40",
+        "s4U8s754p9w",
+        "aEd5onhPxUs",
+        "7lBaoC08nEQ",
+        "se6UlLbDTEo",
+        "-eKtrrN5P48",
+        "qWXGEl-ojx4",
+        "U6sxotkGqPw",
+        "H_JhpNaRPl8",
+        "VA_Qr4-s994",
+        "WAMu9tSOyyY",
+        "oYPawyUxnnE",
+        "KZ1Jro92t48",
+        "dBcJ4VJeFA8",
+        "eN6dpreDIk4",
+        "bWdXPK3Hlok",
+        "4oHSuPTr8H0",
+        "21mBnslOLd0",
+        "F5RZjBsFJ_g",
+        "bekghgecip8",
+        "g2MQiby7_qY",
+        "VWU9sgbvnzw",
+        "BBgxp2SvLuU",
+        "FoneKiojzzg",
+        "krNe11F52PI",
+        "aYrDQOrtY3A",
+        "szWg0zCAbF0",
+        "0AGXzdZNwq0",
+        "5ngeTxfAGOM",
+        "j-JVi02_C88",
+        "QcJlPjcOZjw",
+        "7XTLBzDzOHA",
+        "hj5ySVDYASI",
+        "HcruM-mYz5E",
+        "G71pimAYMm4",
+        "HNuV6mayKmk",
+        "ixMSi_KX89s",
+        "6EpZVnKKrOE",
+        "ZNy4XdW59dc",
+        "L62dFZxfjEk",
+        "mPDwkBYWJo8",
+        "o33qsiVAT1U",
+        "q0KSyXCVBr8",
+        "Ta3ZE0k3XgA",
+        "MNuNpDbFXjI",
+        "1hKTd6hW33g",
+        "81PqhlATQSo"
+      ],
+      "dataAsOf": {
+        "BTC": "2026-11-28",
+        "VOO": "2026-11-27"
+      },
+      "reason": "方法庫用 2026/8/30～11/29 的 70 支影片補充後重新推論（v1 只有 13 支）。",
+      "summary": "和 v1 的方向一樣：照他的方法，比特幣很可能在 12 月中（12/9 聯準會前後）到 1 月中之間再跌出更低的低點、跌到實現價格（約 53,000 美元）附近，1/15 前不會漲回 5 月高點（約 82,800）；跌得更深（升息後平均的 0.68 倍、或跌幅到 70%）信心低。美股：加上總統任期對照（和川普第一任相關係數 0.91）後，VOO 年底前跌破 11/20 低點的信心提高到中，跌到從高點 20% 的信心仍低。這是用他的方法推的，不是投資建議。",
+      "predictions": [
+        {
+          "id": "btc-lower-low",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 55100,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌破 11/21 的低點（55,150 美元），再創新低",
+          "rules": [
+            "midterm-lows",
+            "first-hike",
+            "sept-hike-day",
+            "dec-fomc",
+            "analog-2018",
+            "post-thanksgiving",
+            "metals-lead",
+            "fakeout-prior-high",
+            "bmsb"
+          ],
+          "confidence": "medium",
+          "basis": "期中選舉年第四季～隔年 1/15 是全年最低點（歷史 3/3）；9 月升息後第 45～90 天見底（2/2，今天第 75 天左右）；第一次升息後平均跌到 0.59～0.68 倍（現在 0.78 倍）；感恩節後 60 天再低 5% 以上是 2/3；他也一直說金屬還沒見底。另外，比特幣漲過 5 月高點後又跌回來（假突破），也跌破了牛市支撐帶（過去 8 次有 5 次之後 26 週內再跌 20% 以上）。"
+        },
+        {
+          "id": "btc-realized",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 52970,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌到實現價格（11/28 約 52,970 美元）",
+          "rules": [
+            "realized-price",
+            "onchain-risk",
+            "midterm-lows",
+            "apathetic-top"
+          ],
+          "confidence": "medium",
+          "basis": "每一次大空頭都跌到實現價格以下（MVRV 小於 1，歷史 3/3）；11/28 的 MVRV 是 1.12，實現價格 = 收盤 59,321 ÷ 1.12 ≈ 52,970。實現價格每天會變，這裡固定用快照當天的數字。他也說這一輪是像 2019 年的「冷漠頂部」，2019 年之後還是跌破了實現價格。"
+        },
+        {
+          "id": "btc-first-hike-avg",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 51780,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌到 9/16 升息那天收盤的 0.68 倍（約 51,780 美元）",
+          "rules": [
+            "first-hike"
+          ],
+          "confidence": "low",
+          "basis": "他說過去兩次第一次升息後平均跌到 0.68 倍；本站資料算出來兩次是 0.80、0.38 倍（平均 0.59），只有兩次，差很多，所以信心低。9/16 收盤 76,150 × 0.68 ≈ 51,780。"
+        },
+        {
+          "id": "btc-drawdown-70",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 37860,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌到從最高點跌 70%（約 37,860 美元）",
+          "rules": [
+            "bear-drawdown"
+          ],
+          "confidence": "low",
+          "basis": "空頭跌幅遞減（84%→77%，他說 94→87→84→77）照趨勢這次約 67%～74%，取 70%：126,198 × 0.30 ≈ 37,860。這條規則只出現在一支影片、本站資料只能比一次，還是「待驗證」，所以信心低。"
+        },
+        {
+          "id": "btc-low-by-jan",
+          "kind": "low-window",
+          "asset": "BTC",
+          "lowBy": "2027-01-15",
+          "windowEnd": "2027-06-30",
+          "text": "從快照到 2027/6/30 之間比特幣的最低點，出現在 2027/1/15 以前",
+          "rules": [
+            "midterm-lows",
+            "dec-fomc"
+          ],
+          "confidence": "medium",
+          "basis": "期中選舉年的最低點在 10/1～隔年 1/15（歷史 3/3）；他說 1 月中以前沒有新低，之後 8～10 個月就不太會。"
+        },
+        {
+          "id": "btc-below-may-high",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "up",
+          "target": 82800,
+          "expect": "no-touch",
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前不會漲回 5 月高點（約 82,800 美元）",
+          "rules": [
+            "fakeout-prior-high",
+            "bmsb",
+            "ma-50w-200w",
+            "midterm-lows"
+          ],
+          "confidence": "medium",
+          "basis": "漲過 5 月高點後週收盤又跌回去，照他的說法是假突破（看空的反轉）；也跌破了牛市支撐帶和 50 週均線，他說站上 50 週均線要再拉開約 40% 才算轉強。期中選舉年的最低點在 1/15 以前（3/3），所以這段時間不預期漲回前高。比特幣 11/28 收盤 59,321，要漲約 40% 才到 82,800。"
+        },
+        {
+          "id": "voo-lower-low",
+          "kind": "price",
+          "asset": "VOO",
+          "direction": "down",
+          "target": 631.2,
+          "by": "2026-12-31",
+          "text": "VOO 在 2026/12/31 前跌破 11/20 的低點（631.24 美元）",
+          "rules": [
+            "midterm-stocks",
+            "dec-fomc",
+            "hawkish-fed",
+            "presidential-path"
+          ],
+          "confidence": "medium",
+          "basis": "期中選舉年 8～12 月美股都有一次 5% 以上的修正（3/3），2018、2022 年約 20%，這次目前 12.1%。v2 新增總統任期對照：川普第二任的 VOO 和第一任同一段時間相關係數 0.91，第一任在同一個時間點（2018/11/27）之後 60 天內再跌 12.9%；照這個比例，669.79 會到約 583，低於 631.24。所以信心從低提高到中。"
+        },
+        {
+          "id": "voo-20pct",
+          "kind": "price",
+          "asset": "VOO",
+          "direction": "down",
+          "target": 574.78,
+          "by": "2026-12-31",
+          "text": "VOO 在 2026/12/31 前跌到從 10/6 高點 718.47 跌 20%（約 574.78 美元）",
+          "rules": [
+            "midterm-stocks",
+            "presidential-path"
+          ],
+          "confidence": "low",
+          "basis": "他說的範圍是 10%～20%，2018、2022 年約 20%；718.47 × 0.8 ≈ 574.78。目前從高點最多跌 12.1%，還要再跌約 9%，所以信心低。總統任期對照只推到約 583（再跌 12.9%），還不到 574.78，所以信心維持低。"
+        }
+      ]
     }
   ],
   "comparisons": [],
@@ -1014,6 +4730,43 @@
       "what": "建立方法庫 v1（23 條規則，從 2026/11/6～11/27 的 13 支影片萃取；出現 3 支以上的 16 條標「使用中」、其他 7 條標「待驗證」）和推論快照 v1（7 個預測）。",
       "why": "使用者要求用他的分析方法推論後續走勢，之後用新影片對照、修正。",
       "snapshot": "v1"
+    },
+    {
+      "date": "2026-11-30",
+      "type": "a",
+      "what": "方法庫用 2026/8/30～11/29 的 70 支影片補充（另外兩場研討會直播大多是其他講者，沒有算進來）：新增 10 條規則（牛市支撐帶、黃金交叉之後先跌、假突破前高、比特幣市占上升、冷漠的頂部、依風險定期定額、美元在期中選舉年走強、總統任期對照、流動性和山寨季、能源→殖利率→美元的推論）；「殖利率和美元」拆成「長天期殖利率和美股」和「美元在期中選舉年走強」；「50 週、200 週均線」補上 50 週假突破的判斷。出處分成讀過整理的和關鍵字比對找到的；「使用中」的門檻從 3 支提高到 5 支。現在 33 條：使用中 29、待驗證 3、已被取代 1。新增 3 個歷史驗證：牛市支撐帶跌破後再跌 20%（5/8）、黃金交叉之後先跌（5/11，不太成立）、總統任期 VOO 相關係數 0.91。",
+      "why": "Kirby 補齊 8/30 起的 72 支逐字稿；只用 11 月的 13 支，看到的只有他熊市時用的工具。",
+      "rules": [
+        "bmsb",
+        "golden-cross-dip",
+        "fakeout-prior-high",
+        "btc-dominance",
+        "apathetic-top",
+        "risk-dca",
+        "dxy-midterm",
+        "presidential-path",
+        "energy-dollar-thesis",
+        "liquidity",
+        "yields-dollar",
+        "ma-50w-200w"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "type": "c",
+      "what": "記錄他的方法改變：9/21 他承認看錯「比特幣漲不過 5 月高點」，9/23 說「能源上漲→長天期殖利率上升→美元走強」這個推論沒有根據資料，改看第一次升息之後比特幣過去怎麼走（先撐一個半月才跌）。舊規則保留，標成「已被取代」（由「第一次升息之後的走法」取代）。",
+      "why": "他本人改變了看法和方法（歧異類型 c，發生在建立模型之前，補記）。",
+      "rules": [
+        "energy-dollar-thesis",
+        "first-hike"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "type": "a",
+      "what": "出推論快照 v2：沿用 v1 的 7 個預測、補上新規則的依據；VOO 跌破 11/20 低點的信心從低提高到中（總統任期對照）；新增「比特幣 2027/1/15 前不會漲回 5 月高點（約 82,800）」。v1 保留不改。",
+      "why": "方法庫補充後重新推論。",
+      "snapshot": "v2"
     }
   ]
 }
