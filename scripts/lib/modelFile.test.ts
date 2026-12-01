@@ -98,6 +98,9 @@ describe('推論快照', () => {
 
 describe('新影片對照和修正紀錄', () => {
   it('對照的快照、預測、影片、規則都存在；不一致的要寫歧異類型和修正內容', () => {
+    // 每支影片只對照一次（之後補寫分析師頁的筆記時，不要再加一筆）
+    expect(new Set(model.comparisons.map((c) => c.id)).size, '對照代號重複').toBe(model.comparisons.length);
+    expect(new Set(model.comparisons.map((c) => c.videoId)).size, '同一支影片對照了兩次').toBe(model.comparisons.length);
     for (const c of model.comparisons) {
       const s = model.snapshots.find((x) => x.id === c.snapshot);
       expect(s, c.id).toBeTruthy();
