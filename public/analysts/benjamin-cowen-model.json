@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-01T08:16:00+08:00",
+  "updatedAt": "2026-12-01T23:30:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -4960,6 +4960,223 @@
           "basis": "他說的範圍是 10%～20%，2018、2022 年約 20%；718.47 × 0.8 ≈ 574.78。目前從高點最多跌 12.1%，還要再跌約 9%，所以信心低。總統任期對照只推到約 583（再跌 12.9%），還不到 574.78，所以信心維持低。"
         }
       ]
+    },
+    {
+      "id": "v3",
+      "version": 3,
+      "createdAt": "2026-12-01T23:30:00+08:00",
+      "basedOnVideos": [
+        "xCF8xZQcVfc",
+        "PZyIdKwJmog",
+        "nDp00KRoosU",
+        "xFxtbyNM3RI",
+        "WQ8ZGnoWbiU",
+        "YHsAbpRoB-A",
+        "v-36sjL7KSs",
+        "3BL-YrZxTZI",
+        "sQHlGfz7A24",
+        "33Q5XZuyKUU",
+        "gc93viz0-7c",
+        "RD1IMRMH6JU",
+        "iWBLplyqhl4",
+        "D-4VuOnWGmE",
+        "orda-VyV2rU",
+        "F888T3SIBhU",
+        "gvvMvW7AGE4",
+        "2C70_Ms3V9A",
+        "ZH5ivfBD-KQ",
+        "-Mb-s09YdL0",
+        "OuNjnmsqg4M",
+        "kDJcse482Eo",
+        "vMz4H9OK_fs",
+        "FVcHFIPVI40",
+        "s4U8s754p9w",
+        "aEd5onhPxUs",
+        "7lBaoC08nEQ",
+        "se6UlLbDTEo",
+        "-eKtrrN5P48",
+        "qWXGEl-ojx4",
+        "U6sxotkGqPw",
+        "H_JhpNaRPl8",
+        "VA_Qr4-s994",
+        "WAMu9tSOyyY",
+        "oYPawyUxnnE",
+        "KZ1Jro92t48",
+        "dBcJ4VJeFA8",
+        "eN6dpreDIk4",
+        "bWdXPK3Hlok",
+        "4oHSuPTr8H0",
+        "21mBnslOLd0",
+        "F5RZjBsFJ_g",
+        "bekghgecip8",
+        "g2MQiby7_qY",
+        "VWU9sgbvnzw",
+        "BBgxp2SvLuU",
+        "FoneKiojzzg",
+        "krNe11F52PI",
+        "aYrDQOrtY3A",
+        "szWg0zCAbF0",
+        "0AGXzdZNwq0",
+        "5ngeTxfAGOM",
+        "j-JVi02_C88",
+        "QcJlPjcOZjw",
+        "7XTLBzDzOHA",
+        "hj5ySVDYASI",
+        "HcruM-mYz5E",
+        "G71pimAYMm4",
+        "HNuV6mayKmk",
+        "ixMSi_KX89s",
+        "6EpZVnKKrOE",
+        "ZNy4XdW59dc",
+        "L62dFZxfjEk",
+        "mPDwkBYWJo8",
+        "o33qsiVAT1U",
+        "q0KSyXCVBr8",
+        "Ta3ZE0k3XgA",
+        "MNuNpDbFXjI",
+        "1hKTd6hW33g",
+        "81PqhlATQSo",
+        "Kx7sy1Evczk"
+      ],
+      "dataAsOf": {
+        "BTC": "2026-11-28",
+        "VOO": "2026-11-27"
+      },
+      "reason": "修正 v2 的寫法不一致，不是重新推論：(1) 價位統一——比特幣 11/21 低點的文字寫 55,150、目標卻是 55,100，VOO 11/20 低點文字寫 631.24、目標卻是 631.20；改成本站日 K 的實際最低價（55,149.57、631.24），目標設在比低點再低一點（55,149、631.23），碰到才算「跌破、再創新低」。(2) 9 月升息後見底的時間窗統一成方法庫寫的第 49～81 天（v1、v2 的依據寫成第 45～90 天）。其他預測、價位、期限、信心和 v2 一樣；數字沿用 v2 的資料日（比特幣 11/28、VOO 11/27）。v1、v2 保留不改。",
+      "summary": "和 v2 的推論一樣（只修正價位和時間窗的寫法）：照他的方法，比特幣很可能在 12 月中（12/9 聯準會前後）到 1 月中之間再跌出更低的低點、跌到實現價格（約 53,000 美元）附近，1/15 前不會漲回 5 月高點（約 82,800）；跌得更深（升息後平均的 0.68 倍、或跌幅到 70%）信心低。美股：加上總統任期對照（和川普第一任相關係數 0.91）後，VOO 年底前跌破 11/20 低點的信心提高到中，跌到從高點 20% 的信心仍低。這是用他的方法推的，不是投資建議。",
+      "predictions": [
+        {
+          "id": "btc-lower-low",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 55149,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌破 11/21 的低點 55,149.57 美元（跌到 55,149 以下），再創新低",
+          "rules": [
+            "midterm-lows",
+            "first-hike",
+            "sept-hike-day",
+            "dec-fomc",
+            "analog-2018",
+            "post-thanksgiving",
+            "metals-lead",
+            "fakeout-prior-high",
+            "bmsb"
+          ],
+          "confidence": "medium",
+          "basis": "期中選舉年第四季～隔年 1/15 是全年最低點（歷史 3/3）；期中選舉年 9 月升息後第 49～81 天見底（本站收盤資料：2018 年第 80 天、2022 年第 61 天，2/2；他說的是 2022 年第 49 天、2018 年約第 80 天）。9/16 升息，第 81 天是 12/6；到 12/1 是第 76 天，目前最低收盤在第 65 天（11/20），已經在這個時間窗裡。所以這條規則要看 12/6 前會不會再破低：如果到 12/6 都沒有新低，這條規則反而指向 11/20～11/21 已經是低點，和其他規則不一致，到時要再出新快照；第一次升息後平均跌到 0.59～0.68 倍（現在 0.78 倍）；感恩節後 60 天再低 5% 以上是 2/3；他也一直說金屬還沒見底。另外，比特幣漲過 5 月高點後又跌回來（假突破），也跌破了牛市支撐帶（過去 8 次有 5 次之後 26 週內再跌 20% 以上）。目標 55,149 是 11/21 本站日 K 最低價 55,149.57 再低一點，碰到才算跌破。"
+        },
+        {
+          "id": "btc-realized",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 52970,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌到實現價格（11/28 約 52,970 美元）",
+          "rules": [
+            "realized-price",
+            "onchain-risk",
+            "midterm-lows",
+            "apathetic-top"
+          ],
+          "confidence": "medium",
+          "basis": "每一次大空頭都跌到實現價格以下（MVRV 小於 1，歷史 3/3）；11/28 的 MVRV 是 1.12，實現價格 = 收盤 59,321 ÷ 1.12 ≈ 52,970。實現價格每天會變，這裡固定用快照當天的數字。他也說這一輪是像 2019 年的「冷漠頂部」，2019 年之後還是跌破了實現價格。"
+        },
+        {
+          "id": "btc-first-hike-avg",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 51780,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌到 9/16 升息那天收盤的 0.68 倍（約 51,780 美元）",
+          "rules": [
+            "first-hike"
+          ],
+          "confidence": "low",
+          "basis": "他說過去兩次第一次升息後平均跌到 0.68 倍；本站資料算出來兩次是 0.80、0.38 倍（平均 0.59），只有兩次，差很多，所以信心低。9/16 收盤 76,150 × 0.68 ≈ 51,780。"
+        },
+        {
+          "id": "btc-drawdown-70",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "down",
+          "target": 37860,
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前跌到從最高點跌 70%（約 37,860 美元）",
+          "rules": [
+            "bear-drawdown"
+          ],
+          "confidence": "low",
+          "basis": "空頭跌幅遞減（84%→77%，他說 94→87→84→77）照趨勢這次約 67%～74%，取 70%：126,198 × 0.30 ≈ 37,860。這條規則只出現在一支影片、本站資料只能比一次，還是「待驗證」，所以信心低。"
+        },
+        {
+          "id": "btc-low-by-jan",
+          "kind": "low-window",
+          "asset": "BTC",
+          "lowBy": "2027-01-15",
+          "windowEnd": "2027-06-30",
+          "text": "從快照到 2027/6/30 之間比特幣的最低點，出現在 2027/1/15 以前",
+          "rules": [
+            "midterm-lows",
+            "dec-fomc"
+          ],
+          "confidence": "medium",
+          "basis": "期中選舉年的最低點在 10/1～隔年 1/15（歷史 3/3）；他說 1 月中以前沒有新低，之後 8～10 個月就不太會。"
+        },
+        {
+          "id": "btc-below-may-high",
+          "kind": "price",
+          "asset": "BTC",
+          "direction": "up",
+          "target": 82800,
+          "expect": "no-touch",
+          "by": "2027-01-15",
+          "text": "比特幣在 2027/1/15 前不會漲回 5 月高點（約 82,800 美元）",
+          "rules": [
+            "fakeout-prior-high",
+            "bmsb",
+            "ma-50w-200w",
+            "midterm-lows"
+          ],
+          "confidence": "medium",
+          "basis": "漲過 5 月高點後週收盤又跌回去，照他的說法是假突破（看空的反轉）；也跌破了牛市支撐帶和 50 週均線，他說站上 50 週均線要再拉開約 40% 才算轉強。期中選舉年的最低點在 1/15 以前（3/3），所以這段時間不預期漲回前高。比特幣 11/28 收盤 59,321，要漲約 40% 才到 82,800。"
+        },
+        {
+          "id": "voo-lower-low",
+          "kind": "price",
+          "asset": "VOO",
+          "direction": "down",
+          "target": 631.23,
+          "by": "2026-12-31",
+          "text": "VOO 在 2026/12/31 前跌破 11/20 的低點 631.24 美元（跌到 631.23 以下）",
+          "rules": [
+            "midterm-stocks",
+            "dec-fomc",
+            "hawkish-fed",
+            "presidential-path"
+          ],
+          "confidence": "medium",
+          "basis": "期中選舉年 8～12 月美股都有一次 5% 以上的修正（3/3），2018、2022 年約 20%，這次目前 12.1%。v2 新增總統任期對照：川普第二任的 VOO 和第一任同一段時間相關係數 0.91，第一任在同一個時間點（2018/11/27）之後 60 天內再跌 12.9%；照這個比例，669.79 會到約 583，低於 631.24。所以信心從低提高到中。目標 631.23 是 11/20 本站日 K 最低價 631.24 再低一點，碰到才算跌破。"
+        },
+        {
+          "id": "voo-20pct",
+          "kind": "price",
+          "asset": "VOO",
+          "direction": "down",
+          "target": 574.78,
+          "by": "2026-12-31",
+          "text": "VOO 在 2026/12/31 前跌到從 10/6 高點 718.47 跌 20%（約 574.78 美元）",
+          "rules": [
+            "midterm-stocks",
+            "presidential-path"
+          ],
+          "confidence": "low",
+          "basis": "他說的範圍是 10%～20%，2018、2022 年約 20%；718.47 × 0.8 ≈ 574.78。目前從高點最多跌 12.1%，還要再跌約 9%，所以信心低。總統任期對照只推到約 583（再跌 12.9%），還不到 574.78，所以信心維持低。"
+        }
+      ]
     }
   ],
   "comparisons": [
@@ -5098,6 +5315,18 @@
         "first-hike",
         "apathetic-top",
         "presidential-path"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "type": "a",
+      "what": "出推論快照 v3：只修正 v2 的寫法不一致——比特幣 11/21 低點統一成 55,149.57（目標 55,149，原本文字 55,150、目標 55,100），VOO 11/20 低點統一成 631.24（目標 631.23，原本目標 631.20）；9 月升息後見底的時間窗統一成方法庫寫的第 49～81 天（原本依據寫第 45～90 天），歷史驗證 sept-hike-bottom-day 也改用 49～81 天（2018 第 80 天、2022 第 61 天，仍是 2/2）。並註明 12/6（第 81 天）前沒有新低時，這條規則會和其他規則不一致。其他預測、期限、信心不變；v1、v2 保留不改。",
+      "why": "Kirby 審查模型時發現同一個價位前後寫法不一樣、時間窗和方法庫不一致；快照不能改，所以出新版。2026-12-01 起網站改由 Kirby 維護。",
+      "snapshot": "v3",
+      "rules": [
+        "sept-hike-day",
+        "midterm-lows",
+        "midterm-stocks"
       ]
     }
   ]

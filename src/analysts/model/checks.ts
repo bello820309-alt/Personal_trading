@@ -178,16 +178,16 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
       : undefined,
   );
 
-  // 5. 期中選舉年 9 月升息之後，比特幣在第 45～90 天見底
+  // 5. 期中選舉年 9 月升息之後，比特幣在第 49～81 天見底（和方法庫 sept-hike-day 的說法一致）
   const septHikes = fomc.filter((f) => f.change > 0 && MIDTERMS.concat(2026).includes(Number(f.date.slice(0, 4))) && f.date.slice(5, 7) === '09');
   const sh = septHikes.map((f) => ({ d: f.date, r: hikePath(f.date, 150) }));
   const shNow = sh.find((x) => x.r && !x.r.full);
   out['sept-hike-bottom-day'] = result(
     'sept-hike-bottom-day',
-    '期中選舉年 9 月升息之後，比特幣在第 45～90 天跌到最低（150 天內的最低收盤）',
+    '期中選舉年 9 月升息之後，比特幣在第 49～81 天跌到最低（150 天內的最低收盤）',
     sh
       .filter((x) => x.r?.full)
-      .map(({ d, r }) => ({ label: d.slice(0, 7), ok: r!.n >= 45 && r!.n <= 90, detail: `最低收盤在 ${md(r!.low.time)}，升息後第 ${r!.n} 天（${fmtNum(r!.ratio, 2)} 倍）` })),
+      .map(({ d, r }) => ({ label: d.slice(0, 7), ok: r!.n >= 49 && r!.n <= 81, detail: `最低收盤在 ${md(r!.low.time)}，升息後第 ${r!.n} 天（${fmtNum(r!.ratio, 2)} 倍）` })),
     shNow?.r ? `2026：${md(shNow.d)} 升息，到 ${md(last)} 是第 ${days(shNow.d, last)} 天；目前最低收盤在第 ${shNow.r.n} 天` : undefined,
   );
 
