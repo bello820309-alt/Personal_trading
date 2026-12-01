@@ -64,11 +64,12 @@
 
 ### 環境
 
-- **要用 Claude Code：**主持人要用 Agent 工具同時開 5 個子代理，人工做不來。
-  - 把 repo clone 到 `/home/user/Personal_trading`，因為文件和指令裡都寫死這個路徑。
-  - 先跑 `npm ci`。
+- **主持人要能同時開 5 個彼此獨立的 AI 參加者：**用同一份 prompt，互相看不到對方，人工做不來。
+  - Claude Code 用 Agent 工具開 `general-purpose` 子代理；用其他 AI 工具的話，要有同樣的能力。
+- **路徑：**文件和 prompt 裡寫死 `/home/user/Personal_trading`。最好 clone 到同一個路徑；不行的話，coordinator.md 和參加者 prompt 裡的路徑要一起換掉。
+  - clone 之後先跑 `npm ci`。
 - **瀏覽器：**參加者用 `npm run -s lab:browse -- "/路徑"` 看網站，需要 Playwright＋Chromium。Claude Code 雲端環境預設就有。
-- **GitHub：**內建的 GitHub MCP 已停用，只能用 `gh api`（REST）。
+- **GitHub（只限 Claude Code 雲端環境）：**內建的 GitHub MCP 已停用，只能用 `gh api`（REST）。
   - `gh pr`、`gh issue`、GraphQL 都不能用。
 
 ### 流程（細節見 `docs/lab/coordinator.md`）
@@ -82,7 +83,7 @@
        -f ref=ccr-34fbc3aa-8mup3g -f 'inputs[only_if_changed]=true'
      ```
    - 大約 3 分鐘後 `git pull --rebase`，再跑一次 `npm run -s lab -- settle`。
-3. **五位操作：**在同一則訊息裡開 5 個 `general-purpose` 子代理。
+3. **五位操作：**同時開 5 個參加者（Claude Code 是在同一則訊息裡開 5 個 `general-purpose` 子代理）。
    - prompt 模板在 coordinator.md 第 4 節，五位一字不差，只有專攻的三位多一行。
    - 工作資料夾用 scratchpad 底下的 `lab/<日期>/<代號>`。
    - **天數：**用 `npm run -s lab -- check` 標題印的「第 N 天」。

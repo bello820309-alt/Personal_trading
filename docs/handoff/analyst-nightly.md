@@ -17,12 +17,19 @@
   - `docs/analysts.md`：逐字稿從哪裡來、收到之後怎麼整理、怎麼判斷說對說錯。
   - `docs/analysts-model.md`：方法模型怎麼更新。
 
+## 12/1 起改由 Kirby 維護
+
+- **使用者的決定：**2026-12-01 起，分析師頁改由 Kirby（Grok Bot）直接維護這個 repo，包括抓字幕、寫筆記、方法模型的對照和新快照。
+  - 見 `docs/analysts.md` 最上面，那是 Kirby 12/1 23:09 加的說明。
+  - 文件裡寫「Claude」的步驟，現在由 Kirby 照做。
+- **只給 Claude 用的設定：**下面的 `add_repo`、`/home/user/...` 路徑、`gh api` 這些，只有之後又請 Claude 幫忙時才用得到。
+
 ## 逐字稿從哪裡來
 
 - **私人 repo：**`bello820309-alt/ben-cowen-transcripts`。
   - Kirby（Grok Bot）抓到新影片的英文字幕，就推到它的 `transcripts/`，檔名是 `YYYY-MM-DD_<YouTube ID>.en.txt`。
   - 那個 repo 的 `PROCESSED.md` 記錄哪些已處理、哪些待處理。
-- **Claude Code 雲端環境要先接上它：**
+- **Claude Code 雲端環境要先接上它（Kirby 不用）：**
   - 用 `add_repo`：owner `bello820309-alt`，repo `ben-cowen-transcripts`，access `push`。
   - 再 `git clone --depth 1 https://github.com/bello820309-alt/ben-cowen-transcripts /home/user/ben-cowen-transcripts`。
 - **推回私人 repo：**用 `git -C /home/user/ben-cowen-transcripts -c push.negotiate=true push`。
@@ -85,5 +92,5 @@
 - **改完一定要過檢查：**`npm run typecheck`、`npm test`、`npm run build` 都要通過。
   - `scripts/lib/analystFiles.test.ts` 和 `scripts/lib/modelFile.test.ts` 會檢查格式和規則。
 - **commit：**訊息和程式碼裡不要寫模型名稱或 ID。
-- **GitHub：**只能用 `gh api`（REST）。
+- **GitHub（只限 Claude Code 雲端環境）：**只能用 `gh api`（REST）。
 - **使用者目前不開電腦**：不要叫他到電腦上核准任何東西。
