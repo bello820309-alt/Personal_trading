@@ -74,7 +74,7 @@ function Content({ data }: { data: AnalystData }) {
         <Fold title="怎麼判斷說對還是說錯？" sub="從影片上傳之後才開盤的第一根 K 棒開始，用每天的最高價、最低價對照">
           <Rules />
         </Fold>
-        <Fold title="怎麼新增影片的重點、或追蹤新的分析師？" sub="把逐字稿貼給 Claude；新的分析師給頻道網址就好">
+        <Fold title="怎麼新增影片的重點、或追蹤新的分析師？" sub="Kirby 會自動抓新影片的字幕整理；新的分析師給頻道網址就好">
           <HowToAdd />
         </Fold>
       </div>
@@ -307,7 +307,7 @@ function WaitingVideos({ videos, fetchedAt, year }: { videos: AnalystVideo[]; fe
   return (
     <div>
       <SubTitle
-        sub={`頻道的影片清單每天自動檢查兩次以上（最近一次更新：${taipeiText(fetchedAt, year)}）。想看哪一支的重點，照最下面「怎麼新增」的方法把逐字稿貼給 Claude。`}
+        sub={`頻道的影片清單每天自動檢查兩次以上（最近一次更新：${taipeiText(fetchedAt, year)}）。新影片通常幾小時內會由 Kirby 自動抓字幕、整理成重點；會員限定的影片抓不到字幕，不會整理。`}
       >
         還沒整理的影片（{videos.length} 支）
       </SubTitle>
@@ -353,13 +353,13 @@ function Rules() {
 function HowToAdd() {
   return (
     <div className="space-y-3 text-sm leading-relaxed text-fg">
-      <p>YouTube 會擋雲端的主機自動讀影片內容，所以這裡只能自動抓到影片清單（標題、日期）。想看某一支的重點：</p>
+      <p>YouTube 會擋雲端的主機自動讀影片內容，所以網站本身只能自動抓到影片清單（標題、日期）。影片的重點這樣來：</p>
       <ol className="list-decimal space-y-1.5 pl-5">
-        <li>用電腦打開那支 YouTube 影片，按說明欄的「…更多」，再按「顯示轉錄稿」。</li>
-        <li>在旁邊出現的轉錄稿裡全選、複製（英文也可以）。</li>
-        <li>貼到和 Claude 的對話裡。Claude 會整理成中文重點、記下他的預測，更新到這一頁。</li>
+        <li>Kirby 每天檢查頻道好幾次，有新的公開影片就抓英文字幕，存到私人的字幕 repo（完整逐字稿不會放到這個網站）。</li>
+        <li>Kirby 讀完字幕，整理成中文重點、記下可以事後對照的預測，更新到這一頁；方法模型也會拿新影片和最新的推論對照。</li>
+        <li>會員限定的影片抓不到字幕，不會整理。想看某一支卻沒出現，可以直接跟 Kirby 說。</li>
       </ol>
-      <p>想追蹤新的分析師：把他的 YouTube 頻道網址給 Claude，之後每天會自動列出他的新影片。</p>
+      <p>想追蹤新的分析師：把他的 YouTube 頻道網址給 Kirby，之後每天會自動列出他的新影片。</p>
     </div>
   );
 }

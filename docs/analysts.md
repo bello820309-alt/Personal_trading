@@ -2,14 +2,16 @@
 
 網站的「分析師追蹤」頁（`#/analysts`）記錄追蹤的分析師在 YouTube 影片裡說了什麼，之後用本站的收盤資料對照說得準不準。
 
+> **2026-12-01 起改由 Kirby（Grok Bot）維護**（使用者決定，因為最近不用 Claude）：抓字幕、寫影片筆記、方法模型的對照和新快照都由 Kirby 直接改這個 repo。下面提到「Claude」的步驟，現在由 Kirby 照做；Claude 的雲端環境設定（`add_repo`、`/home/user/...` 路徑、`NODE_USE_ENV_PROXY`）只在之後又請 Claude 幫忙時才用得到。
+
 ## 資料在哪裡
 
 都在 `public/analysts/`：
 
 | 檔案 | 內容 | 誰更新 |
 |---|---|---|
-| `index.json` | 追蹤哪些分析師：代號、名字、YouTube 頻道 ID 和網址、介紹、開始追蹤的日期 | 人工（Claude） |
-| `{代號}.json` | 每支整理過的影片：中文標題、一句話總結、看法（偏多／偏空）、重點、預測、他也提醒的事、本站相關頁面 | 人工（Claude，從使用者貼的逐字稿整理） |
+| `index.json` | 追蹤哪些分析師：代號、名字、YouTube 頻道 ID 和網址、介紹、開始追蹤的日期 | 人工（Kirby；2026-12-01 前是 Claude） |
+| `{代號}.json` | 每支整理過的影片：中文標題、一句話總結、看法（偏多／偏空）、重點、預測、他也提醒的事、本站相關頁面 | 人工（Kirby，從私人 repo 的逐字稿整理；2026-12-01 前是 Claude） |
 | `{代號}.videos.json` | 頻道最近的影片清單（標題、上傳時間、是不是 Shorts） | `npm run fetch-analysts`，GitHub Actions 每次抓行情時一起執行；清單沒變就不寫檔 |
 
 格式定義在 `src/analysts/types.ts`；`scripts/lib/analystFiles.test.ts` 會檢查人工整理的檔案（期限要在上傳日之後、條件價位和目標不能反過來等等），改完一定要跑 `npm test`。
@@ -40,7 +42,7 @@ YouTube 會擋雲端主機（Claude 的環境和 GitHub Actions 都是）：影�
    - `views` 每個主題（比特幣、美股、總體經濟…）一筆，`stance` 是 bullish／bearish／neutral／mixed。
    - `calls` 只放**事後可以對照**的預測。他說的數字照他說的；他沒說清楚的（期限、目標），在 `basis` 寫出我們怎麼解讀，盡量用對他寬鬆的解讀。
      - 價格預測（`kind: "price"`）：`asset` 只能是 0050、VOO、BTC（本站有資料的）；`direction` down／up；`target`；有「如果先跌破 A」就加 `trigger`；`by` 是期限（該市場當地日期，含這一天）。
-     - 其他預測（`kind: "event"`，例如利率決策）：到期後由 Claude 填 `result`（hit／miss／void）和 `resolution`（實際發生了什麼）。
+     - 其他預測（`kind: "event"`，例如利率決策）：到期後由維護者（現在是 Kirby）填 `result`（hit／miss／void）和 `resolution`（實際發生了什麼）。
      - 本站沒有資料的市場（例如那斯達克）只寫在 `views`／`points`，不放進 `calls`。
    - `tools`：影片裡用到、本站有教的工具（均線、成交量、消息面…）。
 3. 跑 `npm test`、`npm run build`，用 `npm run lab:browse` 以外的方式（例如 Playwright）看一下頁面，commit、push（push 就會部署）。
@@ -55,6 +57,8 @@ YouTube 會擋雲端主機（Claude 的環境和 GitHub Actions 都是）：影�
 - 筆記的 `addedAt` 比上傳日晚超過 3 天（`isHindsight`），就算「事後補整理」：整理時已經知道之後的走勢，挑哪些話算預測可能有偏差。頁面會另外列出「只看即時整理的」成績。Kirby 補抓的 8/30～11/5 舊影片都屬於這種。
 
 ## 每天的回報
+
+（下面是 Claude 時期的排程，2026-12-01 起網站改由 Kirby 維護。如果 Claude 的排程還在跑，兩邊可能同時整理同一支影片：推之前一定先 `git pull --rebase`，`comparisons` 每支影片只能有一筆，測試會擋重複。）
 
 每天台灣時間 20:50 另外有一個排程任務「分析師字幕：每晚檢查」（使用者 2026/11/28 要求，週末也跑）：只檢查私人 repo，有新字幕就整理、push、更新 `PROCESSED.md`，沒有就回一行「今晚沒有新字幕」。每個平日 15:43 的排程，主持人也先檢查私人 repo 有沒有還沒整理的逐字稿（上面「逐字稿從哪裡來」），有就整理、更新網站和 `PROCESSED.md`。回報 AI 實驗時，最後加一段：`npm run -s analysts -- --since <昨天回報的時間>` 會列出每個預測的狀態和這段時間的新影片（判斷方式和網頁一樣）。
 
