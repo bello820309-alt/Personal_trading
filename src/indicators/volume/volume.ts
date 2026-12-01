@@ -209,6 +209,9 @@ export const volumeIndicator: IndicatorDef<VolumeParams> = {
           shrink = `最近 ${p.ma2} 天的均量包含爆量那幾天，所以 ${day} 和均量比看起來是量縮；但和放量之前比還是 ${fmtNum(rb, 2)} 倍，本站要連續 2 天在 ${CALM_RATIO} 倍以內才算縮回平常。`;
         }
       }
+    } else if (spike && v / spike.base > CALM_RATIO) {
+      // 「持平」也是和被爆量拉高的均量比：和放量之前比還超過 1.3 倍時，不要說成「沒有特別放大」
+      comment = `這裡的「持平」是和被爆量拉高的均量比；和放量之前比，${day} 還是 ${fmtNum(v / spike.base, 2)} 倍，超過 ${CALM_RATIO} 倍，量還沒縮回平常。`;
     }
     // 一價到底（開高低收都一樣）而且漲跌將近 10%：台股整天鎖在漲停（跌停）價，量少是因為沒人肯賣（買）
     const last = candles[n - 1]!;

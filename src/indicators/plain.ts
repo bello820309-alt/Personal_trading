@@ -77,7 +77,9 @@ export function plainLine(id: string, d: StateSummary, r: IndicatorResult, candl
     case 'roc': {
       const v = line('roc')[n - 1];
       if (v == null) return null;
-      return `和 12 天前比${v >= 0 ? '漲' : '跌'}了 ${fmtNum(Math.abs(v), 2)}%`;
+      // 天數照實際的參數（線的名稱是「ROC(12)」）；往回數的是 K 棒，不是日曆天
+      const per = /\((\d+)\)/.exec(r.lines.find((l) => l.key === 'roc')?.label ?? '')?.[1] ?? '12';
+      return `和 ${per} 根 K 棒前比${v >= 0 ? '漲' : '跌'}了 ${fmtNum(Math.abs(v), 2)}%`;
     }
     case 'atr': {
       const m = d.detail.match(/(明顯高於|略高於|接近|略低於|明顯低於)過去一年/);
@@ -135,7 +137,7 @@ export function plainLine(id: string, d: StateSummary, r: IndicatorResult, candl
       const m = d.headline.match(/^(價漲|價跌|價平)(爆量|量增|量縮|量能持平)/);
       if (!m) return null;
       const price = { 價漲: '價格上漲', 價跌: '價格下跌', 價平: '價格幾乎沒動' }[m[1]!];
-      const vol = { 爆量: '成交量暴增', 量增: '成交量比平常多', 量縮: '成交量比最近平均少', 量能持平: '成交量和平常差不多' }[m[2]!];
+      const vol = { 爆量: '成交量暴增', 量增: '成交量比平常多', 量縮: '成交量比最近平均少', 量能持平: '成交量和最近平均差不多' }[m[2]!];
       return `${price}，${vol}`;
     }
     case 'fibonacci': {

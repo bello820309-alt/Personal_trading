@@ -225,8 +225,8 @@ function LiveChart({ def, asset, series }: { def: IndicatorDef; asset: AssetConf
   // 「現在怎麼說」只用已收盤的 K 棒（比特幣盤中的 K 棒成交量只累積到當下）
   const done = useMemo(() => completedCandles(series), [series]);
   const ciDone = useMemo(
-    () => (done === candles ? ci : computeIndicator(def, done, asset.market, null, { extra, volume: asset.volume, market: asset.market })),
-    [done, candles, ci, def, asset.market, asset.volume, extra],
+    () => computeIndicator(def, done, asset.market, null, { extra, volume: asset.volume, market: asset.market, adjClose: series.adjClose.slice(0, done.length) }),
+    [done, def, asset.market, asset.volume, extra, series.adjClose],
   );
   const d = describeOf(ciDone, done);
   return (

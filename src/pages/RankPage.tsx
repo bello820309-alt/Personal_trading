@@ -152,6 +152,8 @@ interface LongTermCheck {
   /** 這段期間贏過一直抱著、而且有交易的規則一共幾個，表上列了幾個 */
   beatCount: number;
   beatShown: number;
+  /** 近 10 年也贏過一直抱著、但不是這段期間的冠軍（表上沒列）的規則 */
+  longOthers: RankRow[];
 }
 
 /**
@@ -184,7 +186,11 @@ function longTermCheck(prep: Parameters<typeof runRanking>[0], cfg: Parameters<t
     return l ? [{ ...p, long: l }] : [];
   });
   const beatShown = rows.filter((r) => r.row.totalReturn > result.benchmark.totalReturn).length;
-  return rows.length ? { long, rows, beatCount: beatAll.length, beatShown } : null;
+  // 表是從「這段期間」的冠軍挑的：近 10 年贏過一直抱著、但這段期間不是冠軍的，另外列名字，免得新手以為沒有
+  const longOthers = long.rows
+    .filter((x) => x.totalReturn > long.benchmark.totalReturn && (x.trades > 0 || x.holding) && !rows.some((r) => r.row.def.id === x.def.id))
+    .sort((a, b) => b.totalReturn - a.totalReturn);
+  return rows.length ? { long, rows, beatCount: beatAll.length, beatShown, longOthers } : null;
 }
 
 function LongTermCard({ check, candles }: { check: LongTermCheck; candles: Candle[] }) {
@@ -233,6 +239,14 @@ function LongTermCard({ check, candles }: { check: LongTermCheck; candles: Candl
           </tbody>
         </table>
       </div>
+      <p className="mt-2 text-xs leading-relaxed text-muted">
+        這張表是從「這段期間」的冠軍挑出來的，不是近 10 年的排行。
+        {check.longOthers.length
+          ? `近 10 年也贏過一直抱著、但這段期間不是冠軍所以沒列出的還有 ${check.longOthers.length} 個：${check.longOthers
+              .map((x) => `${x.def.name}（年化 ${fmtPct(cagr(x.totalReturn))}）`)
+              .join('、')}。想看完整的近 10 年排行，把上面的期間改成 10 年。`
+          : '近 10 年贏過一直抱著的規則，表上都已經列出來了。'}
+      </p>
     </Card>
   );
 }

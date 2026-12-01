@@ -129,9 +129,9 @@ export const psarIndicator: IndicatorDef<PsarParams> = {
       conflict =
         `現在 ADX 是 ${fmtNum(adx[n - 1]!, 1)}（25 以上，趨勢明確），DMI 是${t > 0 ? '−DI 大於 +DI（下跌力道比較大）' : '+DI 大於 −DI（上漲力道比較大）'}，和 SAR 的方向相反。SAR 翻轉那天，新的點是從上一段的${t > 0 ? '最低價' : '最高價'}開始，加速因子從 0.02 重新算、之後每天只往價格靠近一點；所以翻轉後點離價格多遠，要看上一段${t > 0 ? '跌' : '漲'}得多深。現在 SAR 離收盤 ${fmtNum(gap * 100, 1)}%${gap >= 0.05 ? `，算是離得遠：盤中要${t > 0 ? '跌破' : '漲過'} ${fmtNum(s)} 才會翻回去（之後 SAR 每天會往價格靠近一點）` : `，離得很近，價格小小${t > 0 ? '回落' : '反彈'}就可能翻回去`}。` +
         (total >= 5
-          ? `這份資料裡，像這樣在趨勢明確、方向和 DMI 相反時翻${t > 0 ? '多' : '空'}的有 ${total} 次，其中 ${back} 次在 ${AFTER} 根 K 棒內又翻回去（${fmtPct(back / total, 0, false)}）；所有翻${t > 0 ? '多' : '空'}的 ${allTotal} 次裡，${AFTER} 根內翻回去的有 ${allBack} 次（${fmtPct(allBack / allTotal, 0, false)}），拿來對照。`
+          ? `這份資料裡，像這樣在趨勢明確、方向和 DMI 相反時翻${t > 0 ? '多' : '空'}的有 ${total} 次，其中 ${back} 次在 ${AFTER} 根 K 棒內又翻回去（${fmtPct(back / total, 0, false)}）；所有翻${t > 0 ? '多' : '空'}的 ${allTotal} 次裡，${AFTER} 根內翻回去的有 ${allBack} 次（${fmtPct(allBack / allTotal, 0, false)}），拿來對照。${backVerdict(back, total, allBack, allTotal)}`
           : '') +
-        '照總覽「意見不一致時」的說法，趨勢指標彼此方向相反，代表方向還不明確。';
+        '照總覽「意見不一致時」的說法，趨勢指標彼此方向相反，代表方向還不明確（這是說兩個指標意見不同，不是說 SAR 一定比較容易翻回去）。';
     }
     return {
       tone: up ? 'bullish' : 'bearish',
@@ -148,3 +148,15 @@ export const psarIndicator: IndicatorDef<PsarParams> = {
     sellRule: '價格跌破 SAR、SAR 從下方翻到上方（翻空），隔天開盤賣出。',
   },
 };
+
+/** 「和 DMI 相反時翻回去的比例」和「所有翻轉翻回去的比例」差多少、算不算明顯（和 afterText 一樣，用約 2 個標準誤當巧合的範圍） */
+export function backVerdict(back: number, total: number, allBack: number, allTotal: number): string {
+  const p = back / total;
+  const p0 = allBack / allTotal;
+  const noise = 2 * Math.sqrt((p0 * (1 - p0)) / Math.max(1, total));
+  // 用畫面上顯示的（四捨五入後的）百分比相減
+  const diff = Math.round(p * 100) - Math.round(p0 * 100);
+  if (Math.abs(p - p0) < noise)
+    return `兩個比例${diff === 0 ? '一樣' : `差 ${Math.abs(diff)} 個百分點，不算明顯`}：只有 ${total} 次時，光是巧合就可能差到約 ${fmtNum(noise * 100, 0)} 個百分點，所以看不出「和 DMI 方向相反」會不會讓 SAR 比較容易很快翻回去。`;
+  return `${diff >= 0 ? '高' : '低'} ${Math.abs(diff)} 個百分點，算明顯（只有 ${total} 次時，巧合大約只會差到 ${fmtNum(noise * 100, 0)} 個百分點）：過去和 DMI 方向相反時的翻轉，${diff >= 0 ? '比較容易' : '反而比較少'}很快翻回去。`;
+}

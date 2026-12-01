@@ -25,7 +25,8 @@ import { computeIndicator, describeOf, getIndicator, signalsOf, supportsAsset, t
 import type { Signal } from '../indicators/types';
 import { Link, navigate, withQuery } from '../router';
 import { RANGE_LABELS, useSettings, type RangeKey } from '../store/settings';
-import { findIslands } from '../data/islands';
+import { findIslands, flatBarKind, islandFlatGaps } from '../data/islands';
+import { usEarlyClose } from '../indicators/volume/volume';
 
 export function ChartPage({ assetId }: { assetId?: string }) {
   const lastAsset = useSettings((s) => s.lastAsset);
@@ -57,7 +58,9 @@ function ChartView({ asset, series }: { asset: AssetConfig; series: AssetSeries 
 
   // 比特幣的額外資料（情緒、合約、鏈上）；比特幣專屬的指標換到股票時不顯示
   const extra = useExtra(asset.id);
-  const ctx = useMemo(() => ({ extra, volume: asset.volume, market: asset.market }), [extra, asset.volume, asset.market]);
+  // 日 K、沒有還原權息時，「最近一次回測訊號」改用還原權息的價格算（和回測一致）
+  const adjClose = s.timeframe === 'D' && !s.adjusted && candles.length === series.adjClose.length ? series.adjClose : undefined;
+  const ctx = useMemo(() => ({ extra, volume: asset.volume, market: asset.market, adjClose }), [extra, asset.volume, asset.market, adjClose]);
   const computed = useMemo<ComputedIndicator[]>(
     () =>
       s.chartIndicators.flatMap((ci) => {
@@ -300,6 +303,11 @@ function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetC
   const rows = candles.slice(-11);
   if (rows.length < 2) return null;
   const islands = findIslands(rows);
+  const daily = unit === TIMEFRAME_LABELS.D;
+  const flatOf = (i: number) => (i >= 1 && i < rows.length ? flatBarKind(rows[i]!, rows[i - 1], asset.market) : null);
+  // 表上的島狀有沒有一邊的缺口是漲停、跌停造成的
+  const limitIsl = (i: number) => flatOf(i) === '一字漲停' || flatOf(i) === '一字跌停';
+  const shownIslands = islands.filter((x) => x.from >= 1);
   return (
     <Fold title={`最近 10 根${unit} 的數字`} sub="開盤、最高、最低、收盤、漲跌和成交量。漲跌是和前一根的收盤比；有沒有跳空，看今天的最低是不是比前一根的最高還高（或最高比前一根的最低還低）。一根或連續幾根（本站最多看 5 根）K 棒前後都有缺口，就是基礎觀念裡說的「島狀」，表上會標在第一根；但島狀反轉通常是指一段走勢的高點或低點，只看這幾根不能確定，一字漲停（跌停）造成的缺口也要打折看。">
       <div className="overflow-x-auto">
@@ -330,12 +338,26 @@ function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetC
                     ? `，隔天又反向跳空：前後都有缺口（孤島在${isl.side === 'top' ? '上' : '下'}面）`
                     : `：這根到 ${fmtBarDate(rows[isl.to]!.time, rows[isl.to]!.endTime)} 共 ${isl.to - isl.from + 1} 根，之後又反向跳空，一起被兩個缺口隔開（孤島在${isl.side === 'top' ? '上' : '下'}面）`
                   : '';
-                const gap = gapUp ? `跳空向上${islText}` : gapDown ? `跳空向下${islText}` : '';
+                // 這個島有一邊的缺口是漲停、跌停造成的：不算那個缺口，島就不成立
+                const flatGaps = isl ? islandFlatGaps(isl, limitIsl) : [];
+                const flatDay = (i: number) => `${fmtBarDate(rows[i]!.time, rows[i]!.endTime)} 的${flatOf(i)}`;
+                const flatText = flatGaps.length
+                  ? `；${
+                      flatGaps.length === 2 && flatGaps[0]!.index === flatGaps[1]!.index
+                        ? `兩邊的缺口都和${flatGaps[0]!.index === k + 1 ? `這天的${flatOf(k + 1)}` : ` ${flatDay(flatGaps[0]!.index)}`}有關`
+                        : flatGaps.map((g) => `${g.side === 'left' ? '左' : '右'}邊的缺口和 ${flatDay(g.index)}有關`).join('、')
+                    }，這種缺口是漲跌幅限制造成的，很多人不把它當成真正的缺口，不算它的話這個島就不成立`
+                  : '';
+                const gap = gapUp ? `跳空向上${islText}${flatText}` : gapDown ? `跳空向下${islText}${flatText}` : '';
+                // 一字線、美股提早收盤：在日期旁邊標出來
+                const flat = flatOf(k + 1);
+                const early = daily && asset.market === 'us' ? usEarlyClose(c.time) : null;
+                const tags = [gap, flat && `${flat}：開高低收都一樣`, early && `${early}，美股提早收盤（下午 1 點），量少可能只是時間短`].filter(Boolean).join('；');
                 return (
                   <tr key={c.time} className="border-t border-line">
                     <td className="py-1 text-left">
                       {fmtBarDate(c.time, c.endTime)}
-                      {gap && <span className="ml-1 text-xs text-muted">（{gap}）</span>}
+                      {tags && <span className="ml-1 text-xs text-muted">（{tags}）</span>}
                     </td>
                     <td className="py-1">{fmtPrice(c.open, asset)}</td>
                     <td className="py-1">{fmtPrice(c.high, asset)}</td>
@@ -350,6 +372,12 @@ function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetC
           </tbody>
         </table>
       </div>
+      {shownIslands.length >= 2 && (
+        <p className="mt-2 text-xs leading-relaxed text-muted">
+          這 10 根裡標了 {shownIslands.length} 個島狀，{shownIslands.some((a, i) => shownIslands.some((b, j) => i !== j && a.side !== b.side)) ? '上下交錯' : '連在一起'}
+          ：代表這幾天價格來回跳空，不是一次乾淨的轉折。好幾個島擠在一起時要怎麼看，本站沒有驗證過。
+        </p>
+      )}
     </Fold>
   );
 }

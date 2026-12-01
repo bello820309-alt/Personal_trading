@@ -37,7 +37,15 @@ function count(items: RegimeItem[], pick: (t: Tone) => boolean) {
   return items.filter((x) => pick(x.tone)).length;
 }
 
+/** 「先觀望」是給用指標決定進出的人看的：定期定額的人看到容易以為這週不該買 */
+const WAIT_NOTE = '（「先觀望」是給用指標決定買賣時機的人看的；定期定額照自己事先定好的規則，不用因為這句延後。）';
+
 export function regimeSummary(items: RegimeItem[], adx: number | null): string | null {
+  const s = regimeText(items, adx);
+  return s && s.includes('先觀望') ? s + WAIT_NOTE : s;
+}
+
+function regimeText(items: RegimeItem[], adx: number | null): string | null {
   const trend = items.filter((x) => x.category === 'trend');
   const osc = items.filter((x) => x.category === 'momentum');
   if (adx == null || trend.length === 0) return null;
@@ -59,14 +67,22 @@ export function regimeSummary(items: RegimeItem[], adx: number | null): string |
     .filter(([, c]) => c > 0)
     .map(([t, c]) => `${c} 個${TONE_WORDS[t]}`)
     .join('、');
-  const oscText = osc.length ? `擺盪指標 ${osc.length} 個裡${oscCounts || '都是中性'}` : '';
+  const oscText = osc.length ? `擺盪指標 ${osc.length} 個裡${oscCounts ? ` ${oscCounts}` : '都是中性'}` : '';
   const head = `ADX ${fmtNum(adx, 1)}`;
 
   if (adx >= 25) {
-    if (!major) return `${head} → 趨勢盤，以趨勢指標為主：但 ${trendText}，方向還不明確，先觀望。`;
+    if (!major)
+      return `${head} → 趨勢盤，以趨勢指標為主：但 ${trendText}，方向還不明確，先觀望。ADX 只看趨勢強不強、不分漲跌，所以可能 ADX 很高、趨勢指標卻意見分歧（例如剛大跌又大漲）；這時本站的規則不改看擺盪指標${oscText ? `（${oscText}）` : ''}。`;
     // 英文名字和中文之間空一格（「KD 偏多」），中文名字直接接（「心理線過冷」）
     const label = (x: RegimeItem) => `${x.name}${/[A-Za-z0-9%)]$/.test(x.name) ? ' ' : ''}${TONE_WORDS[x.tone]}`;
-    const against = osc.filter((x) => agrees(x.tone, major) === false).map(label).join('、');
+    const againstItems = osc.filter((x) => agrees(x.tone, major) === false);
+    // 「偏多」和「過熱」都是往上，為什麼一個算不一致、一個算一致
+    const againstWhy = againstItems.some((x) => x.tone === (major === 'down' ? 'bullish' : 'bearish'))
+      ? major === 'down'
+        ? '（「偏多」代表還在往上的力道，例如 KD、StochRSI 的快線在慢線之上，和下跌趨勢相反；要漲到「過熱」，才算反彈到高檔、偏向賣）'
+        : '（「偏空」代表還在往下的力道，和上升趨勢相反；要跌到「過冷」，才算回檔到低檔、偏向買）'
+      : '';
+    const against = againstItems.map(label).join('、') + againstWhy;
     const alongItems = osc.filter((x) => agrees(x.tone, major) === true);
     const along =
       alongItems.map(label).join('、') +

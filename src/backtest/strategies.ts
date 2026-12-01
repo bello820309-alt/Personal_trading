@@ -3,7 +3,7 @@ import { completedLength } from '../data/parse';
 import { indexRange } from '../data/range';
 import { adjustCandles } from '../data/resample';
 import type { AssetSeries, Candle } from '../data/types';
-import { computeIndicator, signalsOf, type ComputedIndicator } from '../indicators/registry';
+import { computeIndicator, getIndicator, INDICATORS, signalsOf, type ComputedIndicator } from '../indicators/registry';
 import type { IndicatorContext, IndicatorDef, Params, Signal } from '../indicators/types';
 import { runBacktest, type BacktestConfig, type BacktestResult } from './engine';
 import { periodsPerYear } from './metrics';
@@ -82,4 +82,13 @@ export function runIndicatorBacktest(
   }
   const ppy = periodsPerYear(candles.map((c) => c.time));
   return { ...runBacktest(candles, signals, start, end, cfg, ppy), candles, signals, computed };
+}
+
+/** 網址的策略：先照代號找，找不到再照簡稱、英文名找（例如有人打 strategy=sar，代號其實是 psar） */
+export function resolveStrategy(q: string | null): IndicatorDef | undefined {
+  if (!q) return undefined;
+  const byId = getIndicator(q);
+  if (byId) return byId;
+  const k = q.trim().toLowerCase();
+  return INDICATORS.find((d) => d.strategy && (d.shortName.toLowerCase() === k || d.enName.toLowerCase() === k));
 }

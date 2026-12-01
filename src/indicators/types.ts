@@ -35,6 +35,8 @@ export interface IndicatorContext {
   volume?: { divisor: number; unit: string };
   /** 哪個市場（成交量說明用：美股提早收盤的日子） */
   market?: 'tw' | 'us' | 'crypto';
+  /** 還原權息的收盤價（和 candles 一樣長）：回測用還原權息的價格，「最近一次回測訊號」要用同一組價格算 */
+  adjClose?: number[];
 }
 
 export type ParamValue = number | string | number[];

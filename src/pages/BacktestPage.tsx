@@ -9,7 +9,7 @@ import { ParamEditor } from '../components/ParamEditor';
 import { Card, Notice, PageTitle, Segmented } from '../components/ui';
 import { DEFAULT_ASSET_ID, getAsset, type AssetConfig } from '../config/assets';
 import type { BacktestConfig, Trade } from '../backtest/engine';
-import { defaultCosts, PERIOD_LABELS, runIndicatorBacktest, type CustomPeriod, type PeriodKey } from '../backtest/strategies';
+import { defaultCosts, PERIOD_LABELS, resolveStrategy, runIndicatorBacktest, type CustomPeriod, type PeriodKey } from '../backtest/strategies';
 import { summarizeBacktest } from '../backtest/summary';
 import { fmtDate, fmtMoney, fmtNum, fmtPct, fmtPrice, signClass } from '../data/format';
 import { useAsset, useExtra } from '../data/load';
@@ -27,9 +27,20 @@ export function BacktestPage() {
   const { query } = useLocation();
   const lastAsset = useSettings((s) => s.lastAsset);
   const asset = getAsset(query.get('asset')) ?? getAsset(lastAsset) ?? getAsset(DEFAULT_ASSET_ID)!;
-  const def = getIndicator(query.get('strategy'));
+  const qStrategy = query.get('strategy');
+  const def = resolveStrategy(qStrategy);
   // 比特幣專屬的策略（例如恐懼貪婪指數）換到股票時，改回預設的均線交叉
   const strategyDef = def && def.strategy && supportsAsset(def, asset.id) ? def : getIndicator('ma-cross')!;
+  // 網址的策略代號找不到、或這個標的不能用時，說清楚現在顯示的是哪一個（不要默默換掉）
+  const strategyNotice = !qStrategy
+    ? null
+    : !def || !def.strategy
+      ? `網址裡的策略代號「${qStrategy}」找不到，所以先顯示預設的「${strategyDef.strategy!.name}」。可以從下面的選單挑策略，網址會自動換成正確的代號。`
+      : def !== strategyDef
+        ? `「${def.strategy.name}」只能用在${def.assets?.map((id) => getAsset(id)?.name ?? id).join('、') ?? '特定標的'}，所以這裡先顯示預設的「${strategyDef.strategy!.name}」。`
+        : def.id !== qStrategy
+          ? `網址裡的「${qStrategy}」不是策略代號，照名稱對到「${def.name}（${def.shortName}）」，它的代號是「${def.id}」。`
+          : null;
   const period = (PERIODS as string[]).includes(query.get('period') ?? '') ? (query.get('period') as PeriodKey) : '10Y';
   // 從策略排行榜點進來時會帶自訂期間（from、to）
   const qFrom = query.get('from');
@@ -58,6 +69,7 @@ export function BacktestPage() {
       <div className="mb-4">
         <AssetTabs value={asset.id} onChange={(id) => go({ asset: id })} />
       </div>
+      {strategyNotice && <Notice>{strategyNotice}</Notice>}
       {state.status === 'ready' ? (
         <BacktestView
           key={asset.id}

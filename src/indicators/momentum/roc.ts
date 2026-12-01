@@ -1,6 +1,6 @@
-import { fmtNum, fmtPctValue } from '../../data/format';
+import { fmtMd, fmtNum, fmtPctValue } from '../../data/format';
 import { closes, crossOver, crossUnder, nulls, scanSignals, sma } from '../math/core';
-import { getLine, type IndicatorDef, type IndicatorResult } from '../types';
+import { getLine, notesOf, type IndicatorDef, type IndicatorResult } from '../types';
 
 export type RocParams = { period: number; signalPeriod: number };
 
@@ -65,10 +65,24 @@ export const rocIndicator: IndicatorDef<RocParams> = {
         : (prev >= 0) === (v >= 0)
           ? `；昨天是 ${fmtNum(prev, 2)}%，${word}幅比昨天${bigger ? '大' : '小'}`
           : `；昨天是 ${fmtNum(prev, 2)}%，今天從${prev >= 0 ? '漲' : '跌'}翻成${word}`;
+    // 比的是哪一天：「12 天前」是往回數 12 根 K 棒（交易日），不是日曆上的 12 天
+    const per = Math.max(1, Math.floor(p.period));
+    const lastT = candles[n - 1]!.time;
+    const base = candles[n - 1 - per];
+    const baseText = base ? `（${fmtMd(base.time, lastT)}，收 ${fmtNum(base.close)}）` : '';
+    // 今天漲、ROC 卻變差（或今天跌、ROC 卻變好）：比較的那一天換了
+    const prevBase = candles[n - 2 - per];
+    const dayChg = n >= 2 ? candles[n - 1]!.close / candles[n - 2]!.close - 1 : 0;
+    const rocUp = prev != null && v > prev;
+    const why =
+      prev != null && base && prevBase && dayChg !== 0 && (dayChg > 0) !== rocUp && v !== prev
+        ? `今天收盤比前一根${dayChg > 0 ? '漲' : '跌'}了 ${fmtNum(Math.abs(dayChg) * 100, 2)}%，ROC 卻${rocUp ? '變高' : '變低'}，是因為拿來比的那一天往後移了一根：前一根比的是 ${fmtMd(prevBase.time, lastT)}（收 ${fmtNum(prevBase.close)}），今天比的是 ${fmtMd(base.time, lastT)}（收 ${fmtNum(base.close)}）。比較的基準${base.close > prevBase.close ? '漲' : '跌'}了 ${fmtNum(Math.abs(base.close / prevBase.close - 1) * 100, 2)}%，比今天的${dayChg > 0 ? '漲' : '跌'}幅大，所以 ROC 反而${rocUp ? '變高' : '變低'}。ROC 變大變小，要同時看今天和 ${per} 根前那天兩邊的價格。`
+        : '';
     return {
       tone: v > 0 ? 'bullish' : v < 0 ? 'bearish' : 'neutral',
       headline: `ROC(${p.period}) = ${fmtNum(v, 2)}%`,
-      detail: `和 ${p.period} 天前相比${v >= 0 ? '上漲' : '下跌'} ${fmtPctValue(Math.abs(v), 2, false)}${accel}。ROC 在 0 以上代表動能向上。`,
+      detail: `和 ${p.period} 根 K 棒前${baseText}相比${v >= 0 ? '上漲' : '下跌'} ${fmtPctValue(Math.abs(v), 2, false)}${accel}。ROC 在 0 以上代表動能向上。`,
+      notes: notesOf([`今天${dayChg > 0 ? '漲' : '跌'}了，ROC 為什麼${rocUp ? '變高' : '變低'}`, why]),
     };
   },
   strategy: {

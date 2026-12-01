@@ -10,7 +10,7 @@ describe('總覽的綜合判斷', () => {
   it('ADX 25 以上：趨勢盤，統計趨勢指標，點名和趨勢方向相反的擺盪指標', () => {
     const s = regimeSummary([...trend, o('KD', 'bullish'), o('RSI', 'cold'), o('CCI', 'hot'), o('W%R', 'neutral')], 37.4)!;
     expect(s).toBe(
-      'ADX 37.4 → 趨勢盤，以趨勢指標為主：5/6 個趨勢指標偏空（偏空：MA、MACD、DMI、SuperTrend、雲；偏多：SAR）。擺盪指標：KD 偏多、RSI 過冷和趨勢方向不一致，在趨勢盤中要打折看；和趨勢方向一致的是 CCI 過熱（下跌趨勢裡的「過熱」是反彈到高檔，偏向賣，所以算一致）；中性的是 W%R。',
+      'ADX 37.4 → 趨勢盤，以趨勢指標為主：5/6 個趨勢指標偏空（偏空：MA、MACD、DMI、SuperTrend、雲；偏多：SAR）。擺盪指標：KD 偏多、RSI 過冷（「偏多」代表還在往上的力道，例如 KD、StochRSI 的快線在慢線之上，和下跌趨勢相反；要漲到「過熱」，才算反彈到高檔、偏向賣）和趨勢方向不一致，在趨勢盤中要打折看；和趨勢方向一致的是 CCI 過熱（下跌趨勢裡的「過熱」是反彈到高檔，偏向賣，所以算一致）；中性的是 W%R。',
     );
   });
 
@@ -36,7 +36,7 @@ describe('總覽的綜合判斷', () => {
 
   it('ADX 20 以下：盤整，以擺盪指標為主', () => {
     const s = regimeSummary([...trend, o('KD', 'cold'), o('RSI', 'cold'), o('CCI', 'bearish')], 16.2)!;
-    expect(s).toMatch(/^ADX 16.2 → 盤整，以擺盪指標為主：擺盪指標 3 個裡2 個過冷、1 個偏空/);
+    expect(s).toMatch(/^ADX 16.2 → 盤整，以擺盪指標為主：擺盪指標 3 個裡 2 個過冷、1 個偏空/);
     expect(s).toContain('在盤整時要打折看');
   });
 
@@ -49,5 +49,16 @@ describe('總覽的綜合判斷', () => {
   it('沒有 ADX 或沒有趨勢指標就不寫', () => {
     expect(regimeSummary(trend, null)).toBeNull();
     expect(regimeSummary([o('KD', 'bullish')], 30)).toBeNull();
+  });
+
+  it('「先觀望」後面提醒定期定額不用延後；趨勢盤沒有方向時寫出擺盪指標', () => {
+    const mixed = [...trend.slice(0, 3).map((x) => ({ ...x, tone: 'bullish' as const })), ...trend.slice(3).map((x) => ({ ...x, tone: 'bearish' as const }))];
+    const s = regimeSummary([...mixed, o('RSI', 'hot')], 34.6)!;
+    expect(s).toContain('方向還不明確，先觀望');
+    expect(s).toContain('這時本站的規則不改看擺盪指標（擺盪指標 1 個裡 1 個過熱）');
+    expect(s).toContain('定期定額照自己事先定好的規則，不用因為這句延後');
+    // 有方向、沒有「先觀望」時不加
+    const down = trend.map((x) => ({ ...x, tone: 'bearish' as const }));
+    expect(regimeSummary([...down, o('RSI', 'hot')], 30)).not.toContain('定期定額');
   });
 });

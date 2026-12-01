@@ -178,9 +178,9 @@ function IndicatorStates({ asset, series }: { asset: AssetConfig; series: AssetS
     () =>
       indicatorsByCategory(asset.id).map((g) => ({
         category: g.category,
-        items: g.items.map((def) => ({ def, d: describeOf(computeIndicator(def, candles, asset.market, null, { extra, volume: asset.volume, market: asset.market }), candles) })),
+        items: g.items.map((def) => ({ def, d: describeOf(computeIndicator(def, candles, asset.market, null, { extra, volume: asset.volume, market: asset.market, adjClose: series.adjClose.slice(0, candles.length) }), candles) })),
       })),
-    [candles, asset.market, asset.id, extra],
+    [candles, asset.market, asset.id, extra, series.adjClose],
   );
   const all = groups.flatMap((g) => g.items);
   const featured = FEATURED.flatMap((id) => all.filter((x) => x.def.id === id));
@@ -362,6 +362,13 @@ function StateGuide() {
           「趨勢、盤整與支撐壓力」
         </Link>
         。
+      </li>
+      <li>
+        <strong className="font-semibold">綜合判斷每個指標算一票</strong>：不管剛翻轉一兩天，還是已經偏空好幾週，都算一樣的一票；剛翻轉的還沒經過有些人用的「連續 2～3 天才算」確認，SAR、SuperTrend 的卡片會寫翻多（翻空）幾天了。綜合判斷寫的「先觀望」是給用指標決定買賣時機的人看的，定期定額照自己事先定好的規則，不用因為這句延後（見
+        <Link to="/backtest/dca" className="text-accent">
+          「定期定額」
+        </Link>
+        ）。
       </li>
       <li>
         <strong className="font-semibold">趨勢指標比較慢</strong>：均線、MACD、ADX 都是用過去的價格算的，要價格先跌一段，它們才會說「下跌趨勢明確」。照偏空的訊號賣出，有時會剛好賣在相對低的地方，這是趨勢指標的代價。詳見

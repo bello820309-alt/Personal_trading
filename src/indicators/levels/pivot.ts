@@ -115,19 +115,67 @@ export const pivotIndicator: IndicatorDef<PivotParams> = {
         p.basis === 'year' ? `${first.slice(0, 4)} 年` : p.basis === 'week' ? `${md(first)}～${md(last)} 那一週` : `${Number(first.slice(5, 7))} 月`;
       const curMonth = Number(candles[n - 1]!.time.slice(5, 7));
       const nextWhen =
-        p.basis === 'year' ? '等明年的第一根 K 棒出來' : p.basis === 'week' ? '等下一週的第一根 K 棒出來' : `等 ${(curMonth % 12) + 1} 月的第一根 K 棒出來`;
+        p.basis === 'year'
+          ? '等明年的第一根 K 棒收盤、資料更新'
+          : p.basis === 'week'
+            ? '等下一週的第一根 K 棒收盤、資料更新'
+            : `等 ${(curMonth % 12) + 1} 月的第一根 K 棒收盤、資料更新`;
       const curName = p.basis === 'year' ? '今年' : p.basis === 'week' ? '這一週' : `${curMonth} 月`;
       periodNote = `「${BASIS_LABEL[p.basis]}」指的是 ${periodName}（${md(first)}～${md(last)}：最高 ${fmtNum(hi)}、最低 ${fmtNum(lo)}、收盤 ${fmtNum(candles[j]!.close)}）。${curName}${p.basis === 'week' ? '' : '一整'}${p.basis === 'year' ? '年' : p.basis === 'week' ? '都' : '個月'}${p.basis === 'week' ? '' : '都'}用這組價位，${nextWhen}，就會換成用 ${curName}的高低收計算。`;
     }
+    // 這一期已經結束（最後一根 K 棒是這一期的最後一天）：先列出下一期要用的價位
+    const { title: nextTitle, text: nextNote } = nextPeriodLevels(candles, j + 1, p.basis, keyFn, r.market);
     return {
       tone: 'neutral',
       headline: `收盤價在樞軸 P（${fmtNum(pv.v)}）之${close >= pv.v ? '上' : '下'}`,
       detail: `依${BASIS_LABEL[p.basis] ?? ''}${periodName ? `（${periodName}）` : ''}的高低收計算：${
         resist ? `上方最近的壓力是 ${resist.name}（${fmtNum(resist.v)}）${role(resist, '壓力')}` : '已經在所有壓力之上'
       }，${support ? `下方最近的支撐是 ${support.name}（${fmtNum(support.v)}）${role(support, '支撐')}` : '已經跌破所有支撐'}。`,
-      notes: notesOf(['用哪一段的價格算', periodNote], ['再往下（往上）看哪裡', beyond]),
+      notes: notesOf(
+        ['用哪一段的價格算', periodNote],
+        [nextTitle, nextNote],
+        ['為什麼標「中性」', `樞軸點頁「怎麼看」寫的「在 P 之上偏多、之下偏空」是一般的說法，本站沒有驗證過；樞軸點也不產生買賣訊號，所以卡片一律標中性，也不算進總覽的綜合判斷。`],
+        ['再往下（往上）看哪裡', beyond],
+      ),
     };
   },
   noSignalReason:
     '樞軸點是根據上一段期間的高低收，畫出「這段期間可能的支撐、壓力」，只是參考價位，本身不會產生買賣訊號。',
 };
+
+/** 下一個交易日：股票跳過週六、週日（國定假日不管，最多只是晚一天才列出來） */
+function nextTradingDay(date: string, market?: string): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  do d.setUTCDate(d.getUTCDate() + 1);
+  while (market !== 'crypto' && (d.getUTCDay() === 0 || d.getUTCDay() === 6));
+  return d.toISOString().slice(0, 10);
+}
+
+/** 最後一根 K 棒那一期如果已經結束，用它的高低收算出下一期的價位 */
+export function nextPeriodLevels(
+  candles: { time: string; high: number; low: number; close: number }[],
+  from: number,
+  basis: string,
+  keyFn: (t: string) => string,
+  market?: string,
+): { title: string; text: string } {
+  const n = candles.length;
+  const last = candles[n - 1];
+  if (!last || from > n - 1 || keyFn(nextTradingDay(last.time, market)) === keyFn(last.time)) return { title: '', text: '' };
+  const seg = candles.slice(Math.max(0, from));
+  const h = Math.max(...seg.map((c) => c.high));
+  const l = Math.min(...seg.map((c) => c.low));
+  const c = last.close;
+  const pv = (h + l + c) / 3;
+  const md = (t: string) => `${Number(t.slice(5, 7))}/${Number(t.slice(8, 10))}`;
+  const m = Number(last.time.slice(5, 7));
+  const curName = basis === 'year' ? `${last.time.slice(0, 4)} 年` : basis === 'week' ? '這一週' : `${m} 月`;
+  const nextName = basis === 'year' ? `${Number(last.time.slice(0, 4)) + 1} 年` : basis === 'week' ? '下一週' : `${(m % 12) + 1} 月`;
+  return {
+    title: `${nextName}要用的價位（${curName}已經結束）`,
+    text:
+      `最後一根 K 棒是 ${md(last.time)}，${curName}已經結束（${md(seg[0]!.time)}～${md(last.time)}：最高 ${fmtNum(h)}、最低 ${fmtNum(l)}、收盤 ${fmtNum(c)}）。` +
+      `${nextName}要用的價位是：R2 ${fmtNum(pv + (h - l))}、R1 ${fmtNum(2 * pv - l)}、P ${fmtNum(pv)}、S1 ${fmtNum(2 * pv - h)}、S2 ${fmtNum(pv - (h - l))}。` +
+      `等${/^\d/.test(nextName) ? ' ' : ''}${nextName}的第一根 K 棒收盤、資料更新之後，卡片和圖上的線才會換成這一組。`,
+  };
+}

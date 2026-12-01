@@ -37,3 +37,26 @@ export function findIslands(c: readonly { high: number; low: number }[], maxLen 
   }
   return out;
 }
+
+/** 一字線：開高低收都一樣。台股漲跌幅限制 10%，漲（跌）約 10% 的一字線是開盤就漲停（跌停）、整天沒有成交在其他價位 */
+export function flatBarKind(
+  c: { open: number; high: number; low: number; close: number },
+  prev: { close: number } | undefined,
+  market: string,
+): '一字漲停' | '一字跌停' | '一字線' | null {
+  if (!(c.open === c.high && c.high === c.low && c.low === c.close) || !prev) return null;
+  const chg = c.close / prev.close - 1;
+  if (market === 'tw' && Math.abs(chg) >= 0.095) return chg > 0 ? '一字漲停' : '一字跌停';
+  return '一字線';
+}
+
+/**
+ * 島狀的兩個缺口，哪一個和一字線有關：左邊的缺口在 from−1 和 from 之間，右邊的在 to 和 to+1 之間。
+ * 回傳和一字線有關的那一邊（'left'／'right'）和那根一字線的索引。
+ */
+export function islandFlatGaps(isl: Island, isFlat: (i: number) => boolean): { side: 'left' | 'right'; index: number }[] {
+  const out: { side: 'left' | 'right'; index: number }[] = [];
+  for (const i of [isl.from - 1, isl.from]) if (isFlat(i)) { out.push({ side: 'left', index: i }); break; }
+  for (const i of [isl.to, isl.to + 1]) if (isFlat(i)) { out.push({ side: 'right', index: i }); break; }
+  return out;
+}
