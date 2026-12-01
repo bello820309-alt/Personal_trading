@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-11-30T13:06:00+08:00",
+  "updatedAt": "2026-12-01T08:16:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -365,6 +365,11 @@
       "videoId": "81PqhlATQSo",
       "date": "2026-11-29",
       "title": "Gold: Dubious Speculation"
+    },
+    {
+      "videoId": "Kx7sy1Evczk",
+      "date": "2026-11-30",
+      "title": "How I Navigate the Markets"
     }
   ],
   "rules": [
@@ -624,6 +629,12 @@
           "date": "2026-11-28",
           "note": "弱勢時間窗還有 4～6 週；從夏天低點算，和 2022 年同一個時間窗",
           "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "今年照他說的走：2 月一個低點、夏天一個低點，現在是第四季的投降",
+          "how": "read"
         }
       ]
     },
@@ -792,6 +803,12 @@
           "date": "2026-11-26",
           "note": "2014 年約 10%，2018、2022 年約 20%；跌 20% 約 6,000 點",
           "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "美股年初一次修正、年底一次修正（在第三季末、第四季初開始），他說都照預期發生了",
+          "how": "read"
         }
       ]
     },
@@ -951,6 +968,12 @@
           "date": "2026-11-28",
           "note": "以太幣第一次升息後的走法幾乎是 2022 年 3 月的翻版",
           "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "網站上「第一次升息之後」的圖，比特幣現在大致照著平均走；以太幣和上一次空頭裡的升息比，也走得很像",
+          "how": "read"
         }
       ]
     },
@@ -1103,6 +1126,12 @@
           "videoId": "MNuNpDbFXjI",
           "date": "2026-11-28",
           "note": "期中選舉年 9 月升息後，以太幣正好在 2018 和 2022 年中間",
+          "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "期中選舉年 9 月升息之後的走法，比特幣大致照著平均走",
           "how": "read"
         }
       ]
@@ -1302,6 +1331,12 @@
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
           "note": "鏈上風險 0.165；大戶活動只有約 0.1",
+          "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "鏈上風險現在 0.15（以前大底都跌到 0.1 以下）、大戶活動分數 0.3（2014、2018、2022 年大底是 0.8～0.9，這次空頭從來沒有這樣跳上去），所以他一直維持第四季偏空的看法",
           "how": "read"
         }
       ]
@@ -2774,6 +2809,12 @@
           "date": "2026-11-21",
           "note": "比特幣現在和過去 7 次政府關門前的平均走法很像",
           "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "12 月可能政府關門，比特幣現在的走法和過去關門前的平均差不多",
+          "how": "read"
         }
       ]
     },
@@ -3717,6 +3758,12 @@
           "date": "2026-11-28",
           "note": "政策變緊時以太幣對比特幣流失；不算穩定幣的市占從 2021 年起一直墊高",
           "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "社群熱度越低，資金越會流回比特幣，這是他多年看多比特幣市占、2025 年不期待山寨季的原因",
+          "how": "read"
         }
       ]
     },
@@ -3878,6 +3925,12 @@
           "videoId": "MNuNpDbFXjI",
           "date": "2026-11-28",
           "note": "2019～2020 年冷漠頂部之後以太幣還是跌了約 75%",
+          "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "跑步 ROI 的低點或許該多和 2019 年比，因為這一輪是冷漠的頂部；現在的投降也很冷漠，像 2018 年一樣沒人在意，2022 年還有很多人關心",
           "how": "read"
         }
       ]
@@ -4233,6 +4286,12 @@
           "date": "2026-11-29",
           "note": "美元在川普第一任是期中選舉年初打底後往上，現在還比第一任同一時間弱",
           "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "總統任期對照：美股現在和川普第一任同一時間見低、同一時間反彈",
+          "how": "read"
         }
       ]
     },
@@ -4311,7 +4370,7 @@
     {
       "id": "liquidity",
       "name": "流動性和山寨季",
-      "statement": "比特幣跟著全球淨流動性走；過去的山寨季（2017、2021 年）都在流動性風險指標很低的時候，現在流動性偏緊，所以不期待山寨季。",
+      "statement": "比特幣跟著全球淨流動性走；過去的山寨季（2017、2021 年）都在流動性風險指標很低的時候，現在流動性偏緊，所以不期待山寨季。他的流動性風險從 2021、2022 年起一直偏高，比特幣對標普的比值也從那時沒有進展；上一次這樣是 2018～2020 年，要等到危機和政策救市才改變。",
       "indicators": [
         "全球淨流動性",
         "流動性風險指標",
@@ -4417,6 +4476,133 @@
           "videoId": "1hKTd6hW33g",
           "date": "2026-11-29",
           "note": "美元上漲時淨流動性下降，比特幣從 2021 年底就一直落後；要改變得先有危機",
+          "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "他最喜歡的指標之一：全球淨流動性從 2021 年少了約 5 兆美元；他的流動性風險（資金壓力、信用風險、美元、淨流動性）從 2021、2022 年起一直偏高，比特幣對標普的比值也停在 2020 年底、2021 年初的位置。上一次這樣是 2018～2020 年：淨流動性下降、比特幣落後一年半，直到危機和政策救市才改變",
+          "how": "read"
+        }
+      ]
+    },
+    {
+      "id": "etf-flows",
+      "name": "ETF 連續淨流出",
+      "statement": "比特幣現貨 ETF 一天接一天淨流出（每天幾億美元），代表沒有持續的新買盤；他拿來反駁「大戶或機構在累積」的說法，也觀察到大型新股上市前 ETF 會流出、上市後約 20 天流出才見底（SpaceX 那次）。",
+      "indicators": [
+        "比特幣現貨 ETF 資金流向"
+      ],
+      "trigger": "有人說機構或大戶在買、或大型新股上市前後",
+      "assets": [
+        "BTC"
+      ],
+      "status": "unverified",
+      "noCheckReason": "本站沒有 ETF 資金流向的資料",
+      "keywords": [
+        "ETF flows?",
+        "outflows?"
+      ],
+      "sources": [
+        {
+          "videoId": "hj5ySVDYASI",
+          "date": "2026-11-14",
+          "note": "有人拿幾天的 ETF 流入說大戶在買，他說他追蹤的大戶指標（交易、交易所流入、持有者部位）都沒有像以前大底那樣跳上去",
+          "how": "read"
+        },
+        {
+          "videoId": "ixMSi_KX89s",
+          "date": "2026-11-19",
+          "note": "Anthropic 上市前 ETF 一直流出，11/18 單日流出超過 3 億美元；大型新股上市時資金離開加密貨幣",
+          "how": "read"
+        },
+        {
+          "videoId": "6EpZVnKKrOE",
+          "date": "2026-11-20",
+          "note": "網站新加的圖：SpaceX 上市前後的 ETF 流向，大約上市後 20 天流出才見底，這次 Anthropic 可能一樣",
+          "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "有人問「ETF 呢？」：ETF 流向頁好幾週幾乎天天是紅的，每天流出幾億美元",
+          "how": "read"
+        }
+      ]
+    },
+    {
+      "id": "ism-2014",
+      "name": "ISM 和 2014／2015 年對照",
+      "statement": "不能只因為 ISM 製造業指數往上就看多比特幣：2014 年 ISM 往上、比特幣往下；2015 年 ISM 往下、比特幣卻開始往上。2026 年像 2014 年（ISM 上、比特幣下），所以 2027 年可能出現比特幣上、ISM 下。",
+      "indicators": [
+        "ISM 製造業指數（PMI）"
+      ],
+      "trigger": "有人用 ISM 往上推論比特幣會漲",
+      "assets": [
+        "BTC"
+      ],
+      "status": "unverified",
+      "noCheckReason": "本站沒有 ISM 的資料",
+      "keywords": [
+        "\\bISM\\b",
+        "\\bPMI\\b"
+      ],
+      "sources": [
+        {
+          "videoId": "gc93viz0-7c",
+          "date": "2026-09-16",
+          "note": "年初很多人說 ISM 會往上、所以比特幣會漲；他當時就說 2014 年 ISM 往上、比特幣往下，今年也是這樣",
+          "how": "read"
+        },
+        {
+          "videoId": "hj5ySVDYASI",
+          "date": "2026-11-14",
+          "note": "整個空頭都是逆勢反彈，不管有人拿 ISM 或其他說法當比特幣會漲的理由",
+          "how": "read"
+        },
+        {
+          "videoId": "Ta3ZE0k3XgA",
+          "date": "2026-11-27",
+          "note": "2014 年 ISM 往上、2015 年往下，這次和 2014～2015 年的空頭有相似的地方",
+          "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "2014 年 ISM 往上、比特幣往下，所以他說 2026 年 ISM 往上也不代表比特幣會漲；2027 年可能像 2015 年，比特幣上、ISM 下",
+          "how": "read"
+        }
+      ]
+    },
+    {
+      "id": "quantile-fan",
+      "name": "非對稱分位數回歸扇形（golden pocket）",
+      "statement": "他的「非對稱分位數回歸扇形」：價格進到扇形下緣的「golden pocket」區間就是低估區；空頭的最後常有一次「錯位」，短暫跌到扇形最下緣之下（2015、2020 年都有）。他年初就說第四季會有一次錯位、跌進 golden pocket。",
+      "indicators": [
+        "非對稱分位數回歸扇形"
+      ],
+      "trigger": "判斷比特幣是不是到了長期低估區、會不會再跌一段",
+      "assets": [
+        "BTC"
+      ],
+      "status": "unverified",
+      "noCheckReason": "這是他網站的模型，本站沒有這個模型的資料",
+      "keywords": [
+        "quantile regression",
+        "golden pocket",
+        "dislocation"
+      ],
+      "sources": [
+        {
+          "videoId": "v-36sjL7KSs",
+          "date": "2026-09-09",
+          "note": "比特幣已經進到 golden pocket，單看這張圖低點可能已經出現；但以前有錯位跌到最下緣之下的例子，照那些例子可能到 45,000 或 53,000（2015 年 8 月那種，會低於實現價格）",
+          "how": "read"
+        },
+        {
+          "videoId": "Kx7sy1Evczk",
+          "date": "2026-11-30",
+          "note": "年初發表這個模型時就說第四季會有一次錯位、跌進 golden pocket，「現在正是在那裡」",
           "how": "read"
         }
       ]
@@ -4776,7 +4962,71 @@
       ]
     }
   ],
-  "comparisons": [],
+  "comparisons": [
+    {
+      "id": "cmp-2026-12-01-Kx7sy1Evczk",
+      "date": "2026-12-01",
+      "videoId": "Kx7sy1Evczk",
+      "snapshot": "v2",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "說現在是第四季的投降，鏈上風險 0.15 還沒到以前大底的 0.1 以下、大戶活動 0.3 也沒有像以前大底那樣跳到 0.8～0.9，所以他維持第四季偏空、不認為低點已經確定。沒有說價位。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "這支沒提實現價格；鏈上風險還沒重置，和「會跌到實現價格」的方向一致。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "說比特幣在「第一次升息之後」的圖上大致照著平均走，這正是這個預測的依據（平均最後跌到升息那天的 0.68 倍）。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "沒提跌幅。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "說期中選舉年第四季通常很弱、現在是第四季的投降，之後到這一輪後段情況才會改變；和「低點在 1/15 前」一致，沒有說確切時間。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "只說第三季的反彈比他想的高，沒提會不會再漲回 5 月高點；整體偏空，沒有矛盾。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "說美股年底的修正照預期發生；總統任期對照裡，美股和川普第一任「同一時間見低、同一時間反彈」。沒有說之後會不會再破低。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "沒提美股跌幅。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "midterm-lows",
+        "midterm-stocks",
+        "first-hike",
+        "sept-hike-day",
+        "shutdown",
+        "onchain-risk",
+        "etf-flows",
+        "liquidity",
+        "btc-dominance",
+        "apathetic-top",
+        "presidential-path",
+        "ism-2014",
+        "quantile-fan"
+      ]
+    }
+  ],
   "changelog": [
     {
       "date": "2026-11-30",
@@ -4833,6 +5083,22 @@
       "type": "rule",
       "what": "複查之前就寫過筆記的 20 支影片：36 筆關鍵字出處讀過後確認是在用這條規則，17 筆是誤判、刪掉。方法庫裡已經沒有「關鍵字比對」的出處。",
       "why": "讓每一筆出處都是讀過逐字稿確認的。"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "rule",
+      "what": "新影片 Kx7sy1Evczk（11/30「How I Navigate the Markets」）和快照 v2 的 8 個預測對照：3 個一致、5 個沒提到，沒有矛盾，不用出新快照。方法庫：新增「ETF 連續淨流出」「ISM 和 2014／2015 年對照」「非對稱分位數回歸扇形（golden pocket）」三條（都還不到 5 支影片，先標待驗證；出處補上之前讀過的影片：ETF 11/14、11/19、11/20，ISM 9/16、11/14、11/27，扇形 9/9）；鏈上風險補 0.15、大戶活動 0.3；流動性補流動性風險和比特幣對標普在 2018～2020 年的前例；第一次升息、冷漠頂部、總統任期、期中選舉年三個低點、美股兩次修正、9 月升息、政府關門、比特幣市占加這支當出處。",
+      "why": "使用者要求把這支影片加進對照和方法庫。",
+      "rules": [
+        "etf-flows",
+        "ism-2014",
+        "quantile-fan",
+        "onchain-risk",
+        "liquidity",
+        "first-hike",
+        "apathetic-top",
+        "presidential-path"
+      ]
     }
   ]
 }
