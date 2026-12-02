@@ -211,7 +211,7 @@ function cmdMe(): void {
   );
   out.push('', '【今天的價格】（最後一根已收盤的日 K）', ...quoteLines(market, mine));
   out.push('', '【你現在的資產】（用最新收盤價估算）', ...standingLines(s));
-  out.push(`可以拿來下買單的現金：${twd(availableCash(exp.capital, file.orders, file.fills))}（已經扣掉還沒成交的買單）`);
+  out.push(`可以拿來下買單的現金：${twd(Math.floor(availableCash(exp.capital, file.orders, file.fills)))}（已經扣掉還沒成交的買單）`);
   out.push('', '【還沒成交的單】');
   if (pending.length === 0) out.push('  （沒有）');
   for (const o of pending) out.push(`  ${o.id}  ${describeOrder(o)} → 會用「${FILL_RULE[getAsset(o.asset)!.market]}」成交`);
@@ -274,7 +274,7 @@ function cmdBuy(): void {
   const asset = assetArg(file.id);
   const amount = Math.round(Number(need('amount').replaceAll(',', '')));
   if (!Number.isFinite(amount) || amount < MIN_BUY) fail(`買進金額至少 ${twd(MIN_BUY)}`);
-  const cash = availableCash(exp.capital, file.orders, file.fills);
+  const cash = Math.floor(availableCash(exp.capital, file.orders, file.fills)); // 金額只能是整數：現金有小數時，顯示和上限都無條件捨去
   if (amount > cash) fail(`現金不夠：可以用的現金只有 ${twd(cash)}（已經扣掉還沒成交的買單）`);
   newOrder(file, { asset, side: 'buy', amount, reason: need('reason') });
 }
