@@ -1,4 +1,5 @@
-import { fmtNum } from '../../data/format';
+import { fmtDate, fmtNum } from '../../data/format';
+import { fmtVolumeRaw } from './obvFormat';
 import { closes, crossOver, crossUnder, highest, nulls, scanSignals, sma } from '../math/core';
 import { getLine, type IndicatorDef, notesOf } from '../types';
 
@@ -77,17 +78,19 @@ export const obvIndicator: IndicatorDef<ObvParams> = {
         }
       }
     }
+    // OBV 的數字是從資料的第一天開始累積的：寫出起算日，免得把它當成「資金總額」
+    const startNote = `本站的 OBV 從這份資料的第一天 ${fmtDate(candles[0]!.time)} 開始累積（那天算 0），現在是 ${fmtVolumeRaw(o)}（單位和成交量一樣）：意思是從那天到現在，上漲日的成交量加總減掉下跌日的成交量加總。換一個起算日數字就完全不同，所以數字本身不是資金總額，只看方向、和自己的均線比、和價格同不同步。`;
     if (priceAtHigh && !obvAtHigh) {
       return {
         tone: 'neutral',
         headline: '量價背離：價格創 20 日新高，OBV 沒跟上',
         detail: '價格創新高，但累積的成交量沒有同步創新高，代表上漲的資金動能可能不足，要多留意。',
-        notes: notesOf(['價格和 OBV 一整年方向相反', yearNote]),
+        notes: notesOf(['價格和 OBV 一整年方向相反', yearNote], ['OBV 的數字從哪天開始算', startNote]),
       };
     }
     return o > m
-      ? { tone: 'bullish', headline: 'OBV 在均線之上', detail: '最近上漲日的成交量比下跌日多，資金偏向流入。', notes: notesOf(['價格和 OBV 一整年方向相反', yearNote]) }
-      : { tone: 'bearish', headline: 'OBV 在均線之下', detail: '最近下跌日的成交量比上漲日多，資金偏向流出。', notes: notesOf(['價格和 OBV 一整年方向相反', yearNote]) };
+      ? { tone: 'bullish', headline: 'OBV 在均線之上', detail: '最近上漲日的成交量比下跌日多，資金偏向流入。', notes: notesOf(['價格和 OBV 一整年方向相反', yearNote], ['OBV 的數字從哪天開始算', startNote]) }
+      : { tone: 'bearish', headline: 'OBV 在均線之下', detail: '最近下跌日的成交量比上漲日多，資金偏向流出。', notes: notesOf(['價格和 OBV 一整年方向相反', yearNote], ['OBV 的數字從哪天開始算', startNote]) };
   },
   strategy: {
     name: 'OBV 上穿均線買、跌破均線賣',

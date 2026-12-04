@@ -70,6 +70,8 @@ export function RankPage() {
 }
 
 const excess = (r: RankRow, hold: number) => r.totalReturn - hold;
+/** 同一段期間的總報酬換算成每年：和「一直抱著」用一樣的算法，單位才一樣 */
+const annualize = (total: number, years: number) => (years > 0 && total > -1 ? (1 + total) ** (1 / years) - 1 : null);
 
 function RankItem({
   rank,
@@ -77,12 +79,15 @@ function RankItem({
   hold,
   badges,
   href,
+  years,
 }: {
   rank: number | null;
   row: RankRow;
   hold: number;
   badges: string[];
   href: string;
+  /** 回測期間幾年：1 年以上才換算年化（太短的期間換算成一年會把數字放大） */
+  years: number;
 }) {
   return (
     <li className="rounded-lg border border-line bg-surface px-3 py-2">
@@ -115,6 +120,11 @@ function RankItem({
             <span>
               總報酬 <span className={signClass(row.totalReturn)}>{fmtPct(row.totalReturn)}</span>
             </span>
+            {years >= 1 && (
+              <span>
+                年化 <span className={signClass(row.totalReturn)}>{fmtPct(annualize(row.totalReturn, years))}</span>
+              </span>
+            )}
             <span>
               超額報酬 <span className={signClass(excess(row, hold))}>{fmtPct(excess(row, hold))}</span>
             </span>
@@ -487,6 +497,7 @@ function RankResults({ asset, candles, result, sort, go }: { asset: AssetConfig;
   const topWin = sortRows(ranked, 'winRate')[0]?.def.id;
   const topReturn = sortRows(ranked, 'return')[0]?.def.id;
   const hold = result.benchmark.totalReturn;
+  const years = result.benchmark.years;
   const from = candles[result.start]!.time;
   const to = candles[result.end]!.time;
   const href = (id: string) => withQuery('/backtest', { asset: asset.id, strategy: id, from, to });
@@ -533,12 +544,22 @@ function RankResults({ asset, candles, result, sort, go }: { asset: AssetConfig;
           <span>
             總報酬 <span className={signClass(hold)}>{fmtPct(hold)}</span>
           </span>
+          {years >= 1 && (
+            <span>
+              年化 <span className={signClass(hold)}>{fmtPct(annualize(hold, years))}</span>
+            </span>
+          )}
           <span>最大回撤 −{fmtNum(result.benchmark.maxDrawdown * 100, 1)}%</span>
         </div>
+        <p className="mb-2 text-xs leading-relaxed text-muted">
+          {years >= 1
+            ? `每個策略和一直抱著都用同一段期間（約 ${fmtNum(years, 1)} 年）的總報酬比，旁邊的「年化」是把它換算成平均每年，單位一樣可以直接比。勝率、每筆平均報酬是另一種單位，不能拿來和年化報酬比。`
+            : '期間不到 1 年，只比同一段期間的總報酬，不換算年化（太短的期間換算成一年會把數字放大）。想看年化，可以選「近 1 年」以上或「近 10 年」。'}
+        </p>
         {sorted.length > 0 ? (
           <ol className="space-y-2">
             {sorted.map((r, i) => (
-              <RankItem key={r.def.id} rank={i + 1} row={r} hold={hold} badges={badges(r)} href={href(r.def.id)} />
+              <RankItem key={r.def.id} rank={i + 1} row={r} hold={hold} badges={badges(r)} href={href(r.def.id)} years={years} />
             ))}
           </ol>
         ) : (
@@ -551,7 +572,7 @@ function RankResults({ asset, candles, result, sort, go }: { asset: AssetConfig;
             </h3>
             <ul className="space-y-2 opacity-80">
               {sortRows(lowSample, sort).map((r) => (
-                <RankItem key={r.def.id} rank={null} row={r} hold={hold} badges={[]} href={href(r.def.id)} />
+                <RankItem key={r.def.id} rank={null} row={r} hold={hold} badges={[]} href={href(r.def.id)} years={years} />
               ))}
             </ul>
           </div>

@@ -157,6 +157,8 @@ function ForecastView({
   const hc = check?.find((r) => r.horizon.key === hKey) ?? null;
   const ups = Math.round(stats.up * stats.n);
   const dirWeak = hc !== null && checkPoints(hc)[0]!.tone !== 'good';
+  // 相似的日子其實沒有很像：數字淡化，並直接寫「這次不建議參考」
+  const notSimilar = similarityNote(forecast, FEATURES);
 
   return (
     <div className="space-y-4">
@@ -175,19 +177,22 @@ function ForecastView({
         <H2 sub={`從過去的資料裡找出 ${stats.n} 個和現在最像的日子，看它們 ${hz.label}怎麼走。`}>
           {hz.label}（{fmtDate(targetDate)} 左右）
         </H2>
-        {similarityNote(forecast, FEATURES) && (
+        {notSimilar && (
           <div className="mb-3">
-            <Notice tone="warn">{similarityNote(forecast, FEATURES)}</Notice>
+            <Notice tone="warn">
+              <strong className="font-semibold">這次不建議參考下面的數字：</strong>
+              {notSimilar}
+            </Notice>
           </div>
         )}
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className={`grid gap-2 sm:grid-cols-3 ${notSimilar ? 'opacity-50' : ''}`}>
           <Stat
-            label="上漲的比例"
-            value={fmtPct(stats.up, 0, false)}
+            label="相似日子後來上漲的"
+            value={`${ups}／${stats.n} 個`}
             note={
-              dirWeak && hc
-                ? `${stats.n} 個相似的日子裡有 ${ups} 個上漲。這不是「會漲的機率」：過去用它猜漲跌只猜對 ${fmtPct(hc.hit, 0, false)}，一直猜漲也有 ${fmtPct(hc.alwaysUp, 0, false)}，看看就好`
-                : `${stats.n} 個相似的日子裡，有 ${ups} 個上漲`
+              (dirWeak && hc
+                ? `占 ${fmtPct(stats.up, 0, false)}。這是過去的次數，不是「會漲的機率」：過去用它猜漲跌只猜對 ${fmtPct(hc.hit, 0, false)}，一直猜漲也有 ${fmtPct(hc.alwaysUp, 0, false)}，看看就好`
+                : `占 ${fmtPct(stats.up, 0, false)}。這是過去的次數，不是「會漲的機率」`) + (notSimilar ? '；這次相似的日子其實沒有很像，更不能當成機率' : '')
             }
           />
           <Stat
@@ -367,7 +372,7 @@ function ForecastView({
             <li>用 9 個數字描述每一天的狀態：最近 1 週、2 週、1 個月、2 個月、3 個月的漲跌，和 200 日均線的距離，RSI，最近的波動和過去一年比，以及離一年內最高點多遠。</li>
             <li>把每個數字換成「標準分數」，讓不同單位的數字可以放在一起比較，再算出每一天和「現在」差多少。</li>
             <li>挑出最接近的 30 天，而且彼此至少相隔 1 個月，避免同一段行情被重複計算、讓結果看起來比實際更有把握。</li>
-            <li>看這 30 天之後 1 週、1 個月、3 個月的漲跌，整理成上漲的比例、中位數與可能範圍。</li>
+            <li>看這 30 天之後 1 週、1 個月、3 個月的漲跌，整理成「後來上漲的有幾個」、中位數與可能範圍。</li>
           </ol>
           <p>全部都是程式用最新的資料當場算出來的，沒有任何寫死的數字；資料更新後，打開這一頁就會用新的資料重算。</p>
           <p>為什麼最多只看 3 個月？時間拉得越長，相似的日子越少、市場的環境也差越多；1 週以內又幾乎都是隨機的雜訊。</p>

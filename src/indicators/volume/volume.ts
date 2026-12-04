@@ -202,7 +202,11 @@ export const volumeIndicator: IndicatorDef<VolumeParams> = {
         const rb = v / spike.base;
         // 和「觀察到現在的結果」用同一個門檻：放量之前均量的 1.3 倍以內才算平常
         if (rb <= CALM_RATIO) {
-          comment = `這裡的「量縮」是和被爆量拉高的均量比；和放量之前比，${day} 是 ${fmtNum(rb, 2)} 倍，單看這一天在平常的範圍裡（${CALM_RATIO} 倍以內；本站要連續 2 天都這樣才算縮回平常）。`;
+          // 和「這一波放量從哪天開始」那一點用同一個結論：還沒連續 2 天就說「還不算回到平常」，不要一句說平常、一句說還沒縮回來
+          comment =
+            spike.calm != null && spike.again == null
+              ? `這裡的「量縮」是和被爆量拉高的均量比；和放量之前比，${day} 是 ${fmtNum(rb, 2)} 倍（${CALM_RATIO} 倍以內），量已經回到平常。`
+              : `這裡的「量縮」是和被爆量拉高的均量比；和放量之前比，${day} 降到 ${fmtNum(rb, 2)} 倍（${CALM_RATIO} 倍以內），但本站要連續 ${CALM_DAYS} 天都這樣才算回到平常，所以還不算。`;
           shrink = `最近 ${p.ma2} 天的均量包含爆量那幾天，所以 ${day} 看起來是量縮。爆量之後量縮回平常、價格又沒有再創新低，比較像賣壓出清${up ? '，所以這時的「上漲但量縮」不一定是追價意願不強' : ''}。`;
         } else {
           comment = `這裡的「量縮」是和被爆量拉高的均量比；和放量之前比，${day} 還是 ${fmtNum(rb, 2)} 倍，超過 ${CALM_RATIO} 倍，量還沒縮回平常。`;

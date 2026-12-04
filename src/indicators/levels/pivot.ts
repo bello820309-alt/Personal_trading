@@ -128,7 +128,8 @@ export const pivotIndicator: IndicatorDef<PivotParams> = {
     return {
       tone: 'neutral',
       headline: `收盤價在樞軸 P（${fmtNum(pv.v)}）之${close >= pv.v ? '上' : '下'}`,
-      detail: `依${BASIS_LABEL[p.basis] ?? ''}${periodName ? `（${periodName}）` : ''}的高低收計算：${
+      // 「在 P 之上」卻標中性：在結論裡就先說清楚，不要讓人以為兩句話矛盾
+      detail: `樞軸點只標出參考價位，卡片固定標中性（「在 P 之${close >= pv.v ? '上偏多' : '下偏空'}」的說法本站沒有驗證過）。依${BASIS_LABEL[p.basis] ?? ''}${periodName ? `（${periodName}）` : ''}的高低收計算：${
         resist ? `上方最近的壓力是 ${resist.name}（${fmtNum(resist.v)}）${role(resist, '壓力')}` : '已經在所有壓力之上'
       }，${support ? `下方最近的支撐是 ${support.name}（${fmtNum(support.v)}）${role(support, '支撐')}` : '已經跌破所有支撐'}。`,
       notes: notesOf(

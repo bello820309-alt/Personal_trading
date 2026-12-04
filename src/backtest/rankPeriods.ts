@@ -56,6 +56,7 @@ export function buildPresets(candles: readonly Candle[], assetId: string): Perio
     ['2Y', '近 2 年', 2],
     ['3Y', '近 3 年', 3],
     ['5Y', '近 5 年', 5],
+    ['10Y', '近 10 年', 10],
   ] as const) {
     const from = iso(lastMs - Math.round(years * 365.25) * DAY + DAY);
     if (from > first) out.push({ key, label, from, to: last, group: 'recent' });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { regimeSummary, type RegimeItem } from './regime';
+import { regimeSummary, regimeVolumeNote, type RegimeItem } from './regime';
 
 const t = (name: string, tone: RegimeItem['tone']): RegimeItem => ({ name, category: 'trend', tone });
 const o = (name: string, tone: RegimeItem['tone']): RegimeItem => ({ name, category: 'momentum', tone });
@@ -61,4 +61,21 @@ describe('總覽的綜合判斷', () => {
     const down = trend.map((x) => ({ ...x, tone: 'bearish' as const }));
     expect(regimeSummary([...down, o('RSI', 'hot')], 30)).not.toContain('定期定額');
   });
+
+  it('量能類不算票，但列出來和趨勢方向對照', () => {
+    const v = (name: string, tone: RegimeItem['tone']): RegimeItem => ({ name, category: 'volume', tone });
+    const down = trend.map((x) => ({ ...x, tone: 'bearish' as const }));
+    const s = regimeVolumeNote([...down, v('OBV', 'bullish'), v('MFI', 'neutral'), v('成交量', 'bearish')])!;
+    expect(s).toContain('量能類不算票');
+    expect(s).toContain('偏空：成交量；偏多：OBV；中性：MFI');
+    expect(s).toContain('同方向的有 1 個、相反的有 1 個');
+    expect(s).toContain('本站沒有規定要聽哪一個');
+    expect(regimeVolumeNote(trend)).toBeNull();
+  });
+
+  it('沒有過半數時寫出要幾個才算', () => {
+    const mixed = [t('A', 'bullish'), t('B', 'bearish'), t('C', 'neutral'), t('D', 'bearish')];
+    expect(regimeSummary(mixed, 30)).toContain('4 個要至少 3 個同方向才算');
+  });
 });
+

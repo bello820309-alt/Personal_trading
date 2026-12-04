@@ -16,7 +16,7 @@ import { StateNotes } from '../components/StateNotes';
 import { stateView } from '../indicators/stateView';
 import { TermText } from '../components/TermText';
 import { DEFAULT_ASSET_ID, getAsset, type AssetConfig } from '../config/assets';
-import { fmtBarDate, fmtPct, fmtPrice, fmtVolume, signClass } from '../data/format';
+import { fmtBarDate, fmtDate, fmtPct, fmtPrice, fmtVolume, signClass } from '../data/format';
 import { useAsset, useExtra } from '../data/load';
 import { TIMEFRAME_LABELS, type Timeframe } from '../data/resample';
 import type { AssetSeries, Candle } from '../data/types';
@@ -263,7 +263,7 @@ function ChartView({ asset, series }: { asset: AssetConfig; series: AssetSeries 
         {asset.historyNote ? ` ${asset.historyNote}` : ''}
       </p>
 
-      <RecentBars candles={candles} asset={asset} unit={TIMEFRAME_LABELS[s.timeframe]} />
+      <RecentBars candles={candles} asset={asset} unit={TIMEFRAME_LABELS[s.timeframe]} adjusted={s.adjusted} />
 
       <ReadingGuide
         computed={computed}
@@ -299,8 +299,12 @@ function ChartView({ asset, series }: { asset: AssetConfig; series: AssetSeries 
 }
 
 /** 最近 10 根 K 棒的開高低收：想核對某一天的價格（例如有沒有跳空）時，不用在圖上一根一根按 */
-function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetConfig; unit: string }) {
-  const rows = candles.slice(-11);
+const BAR_COUNTS = [10, 30, 60] as const;
+
+function RecentBars({ candles, asset, unit, adjusted }: { candles: Candle[]; asset: AssetConfig; unit: string; adjusted?: boolean }) {
+  const [count, setCount] = useState<(typeof BAR_COUNTS)[number]>(10);
+  const [lookup, setLookup] = useState('');
+  const rows = candles.slice(-(count + 1));
   if (rows.length < 2) return null;
   const islands = findIslands(rows);
   const daily = unit === TIMEFRAME_LABELS.D;
@@ -309,7 +313,12 @@ function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetC
   const limitIsl = (i: number) => flatOf(i) === '一字漲停' || flatOf(i) === '一字跌停';
   const shownIslands = islands.filter((x) => x.from >= 1);
   return (
-    <Fold title={`最近 10 根${unit} 的數字`} sub="開盤、最高、最低、收盤、漲跌和成交量。漲跌是和前一根的收盤比；有沒有跳空，看今天的最低是不是比前一根的最高還高（或最高比前一根的最低還低）。一根或連續幾根（本站最多看 5 根）K 棒前後都有缺口，就是基礎觀念裡說的「島狀」，表上會標在第一根；但島狀反轉通常是指一段走勢的高點或低點，只看這幾根不能確定，一字漲停（跌停）造成的缺口也要打折看。">
+    <Fold title={`最近幾根${unit} 的數字（可查指定日期）`} sub="開盤、最高、最低、收盤、漲跌和成交量。漲跌是和前一根的收盤比；有沒有跳空，看今天的最低是不是比前一根的最高還高（或最高比前一根的最低還低）。一根或連續幾根（本站最多看 5 根）K 棒前後都有缺口，就是基礎觀念裡說的「島狀」，表上會標在第一根；但島狀反轉通常是指一段走勢的高點或低點，只看這幾根不能確定，一字漲停（跌停）造成的缺口也要打折看（沒有固定打幾折，意思是不要只憑這個缺口下結論，要看之後幾天的價格）。">
+      <BarLookup candles={candles} asset={asset} unit={unit} value={lookup} onChange={setLookup} adjusted={!!adjusted} />
+      <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+        <span>顯示最近</span>
+        <Segmented<string> size="sm" value={String(count)} onChange={(v) => setCount(Number(v) as (typeof BAR_COUNTS)[number])} options={BAR_COUNTS.map((x) => ({ value: String(x), label: `${x} 根` }))} />
+      </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[34rem] text-right text-sm tabular-nums">
           <thead className="text-xs text-muted">
@@ -374,11 +383,60 @@ function RecentBars({ candles, asset, unit }: { candles: Candle[]; asset: AssetC
       </div>
       {shownIslands.length >= 2 && (
         <p className="mt-2 text-xs leading-relaxed text-muted">
-          這 10 根裡標了 {shownIslands.length} 個島狀，{shownIslands.some((a, i) => shownIslands.some((b, j) => i !== j && a.side !== b.side)) ? '上下交錯' : '連在一起'}
+          這 {count} 根裡標了 {shownIslands.length} 個島狀，{shownIslands.some((a, i) => shownIslands.some((b, j) => i !== j && a.side !== b.side)) ? '上下交錯' : '連在一起'}
           ：代表這幾天價格來回跳空，不是一次乾淨的轉折。好幾個島擠在一起時要怎麼看，本站沒有驗證過。
         </p>
       )}
     </Fold>
+  );
+}
+
+/** 查某一天的開高低收：例如想知道一個月前某天的開盤價，不用在圖上往回找 */
+function BarLookup({ candles, asset, unit, value, onChange, adjusted }: { candles: Candle[]; asset: AssetConfig; unit: string; value: string; onChange: (v: string) => void; adjusted: boolean }) {
+  const first = candles[0]?.time ?? '';
+  const last = candles[candles.length - 1]?.time ?? '';
+  // 找那天所在的 K 棒（週 K、月 K 用那天落在哪一根）；那天沒開盤就用之後最近的一根
+  let idx = -1;
+  if (value) {
+    idx = candles.findIndex((c) => c.time >= value || (c.endTime != null && c.endTime >= value));
+  }
+  const c = idx >= 0 ? candles[idx] : undefined;
+  const prev = idx >= 1 ? candles[idx - 1] : undefined;
+  const exact = c && (c.time === value || (c.endTime != null && c.time <= value && value <= c.endTime));
+  return (
+    <div className="mb-3 rounded-lg border border-line px-3 py-2">
+      <label className="flex flex-wrap items-center gap-2 text-sm text-fg">
+        查某一天：
+        <input
+          type="date"
+          value={value}
+          min={first}
+          max={last}
+          onChange={(e) => onChange(e.target.value)}
+          className="min-h-10 rounded-md border border-line bg-surface px-2 text-sm text-fg"
+        />
+        {value && (
+          <button type="button" onClick={() => onChange('')} className="text-xs text-muted hover:text-fg">
+            清除
+          </button>
+        )}
+      </label>
+      {value && !c && <p className="mt-1 text-xs text-hot">這一天在資料範圍之外（{fmtDate(first)}～{fmtDate(last)}）。</p>}
+      {c && (
+        <p className="mt-1 text-sm leading-relaxed text-fg tabular">
+          {!exact && <span className="text-xs text-muted">{fmtDate(value)} 沒有開盤，下面是之後最近的一根。</span>}
+          <span className="block">
+            {fmtBarDate(c.time, c.endTime)}{unit !== TIMEFRAME_LABELS.D && `（${unit}）`}：開盤 {fmtPrice(c.open, asset)}、最高 {fmtPrice(c.high, asset)}、最低 {fmtPrice(c.low, asset)}、收盤 {fmtPrice(c.close, asset)}
+            {prev && <span className={`ml-1 ${signClass(c.close / prev.close - 1)}`}>（{fmtPct(c.close / prev.close - 1)}）</span>}，成交量 {fmtVolume(c.volume, asset)}
+          </span>
+        </p>
+      )}
+      {asset.market !== 'crypto' && (
+        <p className="mt-1 text-xs text-muted">
+          {adjusted ? '現在勾了「還原權息」，這裡的價格也是還原後的，和券商的成交紀錄會不一樣；要對照成交紀錄請先取消勾選。' : '價格是一般價格（沒有還原權息），可以直接和券商的成交紀錄對照。'}
+        </p>
+      )}
+    </div>
   );
 }
 

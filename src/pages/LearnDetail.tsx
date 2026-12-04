@@ -250,12 +250,20 @@ function LiveChart({ def, asset, series }: { def: IndicatorDef; asset: AssetConf
           </>
         )}
       </div>
+      {!series.meta.lastBarComplete && done.length > 0 && (
+        <p className="mt-2 rounded-lg bg-hot/10 px-3 py-2 text-xs leading-relaxed text-fg">
+          圖上最後一根是 {fmtDate(candles[candles.length - 1]!.time)} 還沒收盤的 K 棒，價格和圖上指標的數值會跟著即時價格變動；下面「{asset.name}現在」的說明用最後一根已收盤的 {fmtDate(done[done.length - 1]!.time)} 收盤算。所以兩邊的數字可能不一樣（例如 SuperTrend、布林通道的線），不是算錯。
+        </p>
+      )}
       {sources.length > 0 && <p className="mt-2 text-xs leading-relaxed text-muted">資料來源：{sources.join('；')}（每天由 GitHub Actions 更新）。</p>}
       {d && (
         <div className="mt-3 rounded-lg border border-line px-3 py-2">
           <div className="flex items-center gap-2">
             <ToneBadge tone={d.tone} stale={d.stale} />
             <span className="font-medium">{asset.name}現在：{stateView(d).first}</span>
+          </div>
+          <div className="mt-0.5 text-xs text-muted">
+            用 {done.length ? fmtDate(done[done.length - 1]!.time) : '—'} 的收盤算{!series.meta.lastBarComplete && '（今天還沒收盤的那根不算）'}
           </div>
           {stateView(d).detail && (
             <p className="mt-1 text-muted">
@@ -330,7 +338,7 @@ function BacktestSummary({ def }: { def: IndicatorDef }) {
     <div className="mt-3">
       <p className="mb-2 text-xs text-muted">近 10 年（不足 10 年用全部資料），使用預設參數與交易成本：</p>
       <div className="table-scroll">
-        <table className="w-full min-w-[480px] text-sm tabular">
+        <table className="w-full min-w-[540px] text-sm tabular">
           <thead>
             <tr className="text-xs text-muted">
               <th className="py-1 pr-2 text-left font-normal">標的</th>
@@ -338,7 +346,8 @@ function BacktestSummary({ def }: { def: IndicatorDef }) {
               <th className="py-1 pr-2 text-right font-normal">持有年化</th>
               <th className="py-1 pr-2 text-right font-normal">策略最大回撤</th>
               <th className="py-1 pr-2 text-right font-normal">持有最大回撤</th>
-              <th className="py-1 text-right font-normal">交易／勝率</th>
+              <th className="py-1 pr-2 text-right font-normal">交易／勝率</th>
+              <th className="py-1 text-right font-normal">平均持有</th>
             </tr>
           </thead>
           <tbody>
@@ -351,13 +360,14 @@ function BacktestSummary({ def }: { def: IndicatorDef }) {
                     <td className="py-1.5 pr-2 text-right text-muted">{fmtPct(res.benchmarkMetrics.cagr)}</td>
                     <td className="py-1.5 pr-2 text-right text-fg">−{fmtNum(res.metrics.maxDrawdown * 100, 1)}%</td>
                     <td className="py-1.5 pr-2 text-right text-muted">−{fmtNum(res.benchmarkMetrics.maxDrawdown * 100, 1)}%</td>
-                    <td className="py-1.5 text-right text-fg">
+                    <td className="py-1.5 pr-2 text-right text-fg">
                       {res.stats.closedCount} 筆／{fmtPct(res.stats.winRate, 0, false)}
                       {res.trades.some((t) => t.open) && <div className="text-xs text-muted">＋1 筆還沒賣出</div>}
                     </td>
+                    <td className="py-1.5 text-right text-fg">{res.stats.avgHoldingDays === null ? '—' : `${fmtNum(res.stats.avgHoldingDays, 0)} 天`}</td>
                   </>
                 ) : (
-                  <td colSpan={5} className="py-1.5 text-right text-muted">
+                  <td colSpan={6} className="py-1.5 text-right text-muted">
                     沒有資料
                   </td>
                 )}
@@ -367,7 +377,7 @@ function BacktestSummary({ def }: { def: IndicatorDef }) {
         </table>
       </div>
       <p className="mt-2 text-xs leading-relaxed text-muted">
-        「交易」只算已經賣出的筆數，勝率也只看這些；還沒賣出的那一筆另外標出來，它的漲跌有算進策略的年化報酬裡。交易只有幾筆時，運氣成分很大（見基礎觀念「回測是什麼？」）。
+        「交易」只算已經賣出的筆數，勝率和平均持有天數（日曆天，從買進到賣出）也只看這些；還沒賣出的那一筆另外標出來，它的漲跌有算進策略的年化報酬裡。交易只有幾筆時，運氣成分很大（見基礎觀念「回測是什麼？」）。
       </p>
       {def.params.length > 0 && <p className="mt-1 text-xs leading-relaxed text-muted">使用的參數：{paramsByAsset(def, rows.map((r) => r.asset))}。</p>}
       <p className="mt-1 text-xs text-muted">

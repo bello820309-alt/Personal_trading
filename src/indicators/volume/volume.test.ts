@@ -132,7 +132,9 @@ describe('最近的爆量', () => {
     const p = { ma1: 5, ma2: 20 };
     const d = volumeIndicator.describe!(c, volumeIndicator.compute(c, p), p)!;
     expect(d.headline).toContain('量縮');
-    expect(summaryText(d)).toMatch(/和放量之前比，\d+\/\d+ 是 1\.05 倍，單看這一天在平常的範圍裡/);
+    expect(summaryText(d)).toMatch(/和放量之前比，\d+\/\d+ 降到 1\.05 倍（1\.3 倍以內），但本站要連續 2 天都這樣才算回到平常，所以還不算/);
+    // 同一張卡片不要一句說「平常」、一句說「還沒回到平常」
+    expect(summaryText(d)).not.toContain('在平常的範圍裡');
     expect(summaryText(d)).not.toContain('上漲但量縮，追價意願不強');
     expect(summaryText(d)).toContain('不一定是追價意願不強');
   });

@@ -106,6 +106,10 @@ export const macdIndicator: IndicatorDef<MacdParams> = {
         : flipped
           ? `，今天剛從${o0 >= 0 ? '正值' : '負值'}翻成${o1 >= 0 ? '正值' : '負值'}（DIF 今天剛${o1 >= 0 ? '往上' : '往下'}穿過訊號線）`
           : `，而且${days}${growing ? '放大' : '縮小'}（${side}的力道在${growing ? '增強' : '減弱'}）`;
+    const shrinkNote =
+      o0 != null && !flipped && !growing
+        ? `柱狀體縮小只是 DIF 和訊號線的差距變小（DIF 變化的速度變慢）；DIF 還在訊號線${o1 >= 0 ? '之上' : '之下'}，要等 DIF ${o1 >= 0 ? '往下' : '往上'}穿過訊號線才算交叉，所以「${side}的力道在減弱」不代表已經轉${o1 >= 0 ? '跌' : '漲'}。`
+        : '';
     // 才變 1～2 天：要不要算數，各家做法不同
     const streakNote = flipped
       ? `今天才剛交叉，柱狀體只有 ${fmtNum(o1, 3)}：差距這麼小時，隔天價格小小的變動就可能交叉回去。有人交叉當天就算數，比較保守的做法是等交叉後連續 2～3 天都沒有交叉回去。`
@@ -128,6 +132,19 @@ export const macdIndicator: IndicatorDef<MacdParams> = {
       cross = `最近一次交叉是 ${day} 的${golden ? '黃金交叉（DIF 往上穿過訊號線）' : '死亡交叉（DIF 往下穿過訊號線）'}，發生在 0 軸${a >= 0 ? '之上' : '之下'}，到今天是第 ${n - i} 根 K 棒。`;
       break;
     }
+    // DIF 最近幾天剛穿過 0 軸：和「柱狀體縮小、力道減弱」可能同時出現，看起來矛盾，要說清楚
+    let zeroNote = '';
+    for (let i = n - 1; i >= 1 && i >= n - 5; i--) {
+      const a = difL[i], pa = difL[i - 1];
+      if (a == null || pa == null) break;
+      if (pa <= 0 !== a <= 0) {
+        const day = fmtMd(candles[i]!.time, candles[candles.length - 1]!.time);
+        zeroNote = `DIF 在 ${day} 剛${a > 0 ? '往上穿過 0 軸（短期均線剛高於長期均線）' : '往下穿過 0 軸（短期均線剛低於長期均線）'}。0 軸看的是短期和長期均線誰高；柱狀體看的是 DIF 和訊號線的差距、也就是 DIF 變化的速度。${
+          growing ? '' : `所以「剛穿過 0 軸」和「柱狀體縮小、${side}的力道減弱」可以同時發生：DIF 還在往${a > 0 ? '上' : '下'}走，只是走得比之前慢。`
+        }`;
+        break;
+      }
+    }
     return {
       tone,
       // 兩個數字四捨五入後一樣時（剛交叉），多顯示幾位小數，才看得出哪一條比較高
@@ -135,6 +152,8 @@ export const macdIndicator: IndicatorDef<MacdParams> = {
       detail: `${text}柱狀體（OSC）目前為${o1 >= 0 ? '正值' : '負值'}${growth}。`,
       notes: notesOf(
         ['最近一次交叉', cross],
+        ['剛穿過 0 軸', zeroNote],
+        ['柱狀體縮小是什麼意思', shrinkNote],
         [flipped ? '剛交叉算不算數' : '柱狀體變幾天才算數', streakNote],
         ['DIF、訊號線、柱狀體是什麼', 'DIF 是短期和長期均線的差距，訊號線是 DIF 的平均，柱狀體是兩者相減；0 軸代表短期和長期均線一樣高。'],
       ),

@@ -216,6 +216,9 @@ export function rankByRegime(prep: Prepared, cfg: BacktestConfig): RegimeRanking
   });
 }
 
+/** 少於這個次數的事件統計標成「樣本少」 */
+export const SMALL_SAMPLE = 10;
+
 /** 事件前後表現的白話說明（和「平常的日子」比較） */
 export function summarizeEventGroup(label: string, stats: GroupStats, base: GroupStats, assetName: string, group?: EventGroup): string[] {
   const s = stats.after7;
@@ -249,7 +252,7 @@ export function summarizeEventGroup(label: string, stats: GroupStats, base: Grou
   if (group === 'crypto' || group === 'macro') {
     out.push('注意：這類「大事」是事後挑出來的重大新聞，其中有些本身就是崩盤或恐慌，所以統計偏向下跌並不意外，不能拿來預測下一次。');
   }
-  if (s.n < 8) out.push(`只有 ${s.n} 次，樣本太少，很容易被單一事件左右，參考就好。`);
+  if (s.n < SMALL_SAMPLE) out.push(`只有 ${s.n} 次（少於 ${SMALL_SAMPLE} 次），樣本太少，平均和上漲比例可能被一兩次特別大的漲跌左右，參考就好。`);
   return out;
 }
 
@@ -264,6 +267,7 @@ export function summarizeRegimes(list: RegimeRanking[]): string[] {
     );
   }
   out.push('同一個策略在不同的利率環境下，勝率可能差很多；不過每種環境裡的交易次數不多，結論只能當作參考。');
+  out.push('注意單位：「一直抱著」是換算成每年的年化報酬，策略這邊是勝率和每筆平均報酬，兩個單位不同，不能直接比誰賺得多。想用同一個單位比，到策略排行榜選同一段期間，看每個策略的總報酬和年化。');
   return out;
 }
 

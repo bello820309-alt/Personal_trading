@@ -35,7 +35,7 @@ export function describeNow(f: Forecast, candles: Candle[], asset: AssetConfig):
   const cal = calendarFor(asset);
   const sdMonth = dailySd(candles, f.target, cal.month);
   const sdYear = dailySd(candles, f.target, cal.year);
-  const atrNote = '指標百科的 ATR 看的是最近 14 天、包含盤中最高最低的震幅，算法不同，說法有時會和這裡不一樣。';
+  const atrNote = '指標百科的 ATR 看的是最近 14 天（SuperTrend 用 10 天）、包含盤中最高最低和跳空的震幅，期間比較短、反應比較快，說法有時會和這裡不一樣：想知道「這幾天」震幅大不大看 ATR，「這一個月整體」看這裡';
   const volNote =
     sdMonth !== null && sdYear !== null
       ? `（這裡的「波動」是每天漲跌幅的標準差，大約是一天通常會漲跌幾 %：最近 1 個月約 ±${fmtNum(sdMonth * 100, 2)}%，過去一年約 ±${fmtNum(sdYear * 100, 2)}%；${atrNote}）`
@@ -157,8 +157,8 @@ export function usageTips(r: CheckResult, tail?: { p10: number; min: number; spa
   const [dir, band] = checkPoints(r);
   const first =
     dir!.tone === 'good'
-      ? '「上漲的比例」過去有一點參考價值，但還是常常猜錯，不要只靠它決定買賣。'
-      : '「上漲的比例」和中位數過去沒有比「一直猜漲」準，不要拿來當買賣訊號，看看就好。';
+      ? '「相似日子後來上漲的」比例過去有一點參考價值，但猜錯的次數也不少（見上面的命中率），不要只靠它決定買賣。'
+      : '「相似日子後來上漲的」比例和中位數過去沒有比「一直猜漲」準，不要拿來當買賣訊號，看看就好。';
   const second =
     band!.tone === 'good'
       ? '比較有用的是「八成的情況落在」這個範圍：它大致抓得到之後可能漲跌多少，可以先想想「如果跌到範圍的下緣，我受得了嗎？」，再決定要投入多少。'

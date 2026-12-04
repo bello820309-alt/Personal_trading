@@ -15,7 +15,7 @@ import { useAssets, useExtra, useManifest, type LoadState } from '../data/load';
 import { completedCandles, completedLength, priceLabel } from '../data/parse';
 import type { AssetSeries } from '../data/types';
 import { computeIndicator, describeOf, getIndicator, indicatorsByCategory } from '../indicators/registry';
-import { regimeItems, regimeSummary } from '../indicators/regime';
+import { regimeItems, regimeSummary, regimeVolumeNote } from '../indicators/regime';
 import { CATEGORY_LABELS, type IndicatorDef, type StateSummary } from '../indicators/types';
 import { Link, withQuery } from '../router';
 import { useResolvedTheme, useSettings } from '../store/settings';
@@ -37,7 +37,7 @@ export function Dashboard() {
         總覽
       </PageTitle>
 
-      <RouteCard compact />
+      <RouteCard />
 
       {problems.length > 0 && (
         <Notice tone="warn">
@@ -116,6 +116,11 @@ function AssetCard({ asset, state }: { asset: AssetConfig; state: LoadState<Asse
       <div className="mt-0.5 text-xs text-muted">
         <DataTimeNote series={state.data} compact />
       </div>
+      {!state.data.meta.lastBarComplete && prev && (
+        <div className="mt-0.5 text-xs leading-relaxed text-hot">
+          這是還沒收盤的即時價格（漲跌和 {fmtDate(prev.time)} 收盤比）；股票卡片是最近一天的收盤價，時間點不同。下面的指標狀態用 {fmtDate(prev.time)} 的收盤算。
+        </div>
+      )}
       {yearChg !== null && (
         <div className="text-xs text-muted">
           近一年{asset.market === 'crypto' ? '價格' : '股價'} <span className={signClass(yearChg)}>{fmtPct(yearChg, 1)}</span>
@@ -189,7 +194,9 @@ function IndicatorStates({ asset, series }: { asset: AssetConfig; series: AssetS
     const dmi = getIndicator('dmi');
     if (!dmi || candles.length === 0) return null;
     const adx = computeIndicator(dmi, candles, asset.market, null).result.lines.find((l) => l.key === 'adx')?.values[candles.length - 1] ?? null;
-    return regimeSummary(regimeItems(all), adx);
+    const items = regimeItems(all);
+    const text = regimeSummary(items, adx);
+    return text ? { text, volume: regimeVolumeNote(items) } : null;
   }, [all, candles, asset.market]);
   return (
     <div>
@@ -202,11 +209,12 @@ function IndicatorStates({ asset, series }: { asset: AssetConfig; series: AssetS
         <div className="mb-4 rounded-lg border border-line bg-surface-2 px-3 py-2">
           <p className="text-sm leading-relaxed text-fg">
             <span className="font-semibold">綜合判斷：</span>
-            {summary}
+            {summary.text}
           </p>
+          {summary.volume && <p className="mt-1 text-sm leading-relaxed text-fg">{summary.volume}</p>}
           <p className="mt-1 text-xs leading-relaxed text-muted">
-            照上面「意見不一致時先看哪一個」的規則自動寫的：只算「趨勢」類（{all.filter((x) => x.def.category === 'trend' && x.d).length} 個）和「動能／擺盪」類（
-            {all.filter((x) => x.def.category === 'momentum' && x.d).length} 個）指標現在的標籤；量能類（例如 MFI、OBV）、波動、價位這幾類不算進來。名稱用簡稱，對應下面清單裡每個指標名稱後面括號裡的簡稱。這是教科書的分法，不是買賣建議。
+            照上面「意見不一致時先看哪一個」的規則自動寫的，用 {lastDone ? fmtDate(lastDone.time) : '最後一根已收盤 K 棒'} 的收盤算：只算「趨勢」類（{all.filter((x) => x.def.category === 'trend' && x.d).length} 個）和「動能／擺盪」類（
+            {all.filter((x) => x.def.category === 'momentum' && x.d).length} 個）指標現在的標籤，每個算一票、不分剛翻轉還是翻轉很久；趨勢類要過半數同方向才算「有方向」。量能類只列出來參考，波動、價位這幾類不算進來。跳空缺口、島狀、一字漲跌停不會讓綜合判斷打折：它只數標籤；圖表頁說的「缺口要打折看」沒有固定幾折，意思是不要只憑那個缺口下結論。名稱用簡稱，對應下面清單裡每個指標名稱後面括號裡的簡稱。這是教科書的分法，不是買賣建議。
           </p>
         </div>
       )}

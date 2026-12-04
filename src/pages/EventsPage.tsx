@@ -8,6 +8,7 @@ import { buildEventMarkers, fedRateIndicator } from '../components/chart/eventMa
 import { Card, Notice, PageTitle } from '../components/ui';
 import { getAsset, type AssetConfig } from '../config/assets';
 import {
+  SMALL_SAMPLE,
   WINDOWS,
   WINDOW_LABELS,
   baselineStats,
@@ -162,6 +163,7 @@ function EventsView({ asset, series, group, onGroup }: { asset: AssetConfig; ser
                   <td className="py-1.5 pr-2 text-fg">
                     {WINDOW_LABELS[w]}
                     <span className="ml-1 text-xs text-muted">（{stats[w].n} 次）</span>
+                    {stats[w].n > 0 && stats[w].n < SMALL_SAMPLE && <span className="ml-1 rounded bg-hot/15 px-1 py-0.5 text-[11px] text-hot">樣本少</span>}
                   </td>
                   <td className="py-1.5 pr-2 text-right">{pctCell(stats[w].avg)}</td>
                   <td className="py-1.5 pr-2 text-right">{pctCell(stats[w].median)}</td>

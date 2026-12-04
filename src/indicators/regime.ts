@@ -61,7 +61,7 @@ function regimeText(items: RegimeItem[], adx: number | null): string | null {
     .join('；');
   const trendText = major
     ? `${major === 'up' ? up : down}/${trend.length} 個趨勢指標${major === 'up' ? '偏多' : '偏空'}（${who}）`
-    : `${trend.length} 個趨勢指標裡偏多 ${up} 個、偏空 ${down} 個、中性 ${trend.length - up - down} 個，沒有過半數同一個方向（${who}）`;
+    : `${trend.length} 個趨勢指標裡偏多 ${up} 個、偏空 ${down} 個、中性 ${trend.length - up - down} 個，沒有過半數同一個方向（${trend.length} 個要至少 ${Math.floor(trend.length / 2) + 1} 個同方向才算；${who}）`;
   const oscCounts = (['cold', 'bearish', 'bullish', 'hot'] as Tone[])
     .map((t) => [t, count(osc, (x) => x === t)] as const)
     .filter(([, c]) => c > 0)
@@ -107,6 +107,40 @@ function regimeText(items: RegimeItem[], adx: number | null): string | null {
   const verdict =
     agreeCount > againstCount ? '擺盪指標大多和趨勢方向一致' : againstCount > agreeCount ? '擺盪指標大多和趨勢方向相反，意見不一致，先觀望' : '兩類意見沒有一致，先觀望';
   return `${head} → 趨勢正在形成或變弱，兩類都要打折看：${trendText}，${oscText}；${verdict}。`;
+}
+
+/** 趨勢指標過半數的方向；沒有過半數是 null */
+export function trendMajor(items: RegimeItem[]): 'up' | 'down' | null {
+  const trend = items.filter((x) => x.category === 'trend');
+  const up = count(trend, (t) => trendSide(t) === 'up');
+  const down = count(trend, (t) => trendSide(t) === 'down');
+  return up > trend.length / 2 ? 'up' : down > trend.length / 2 ? 'down' : null;
+}
+
+/**
+ * 量能類（成交量、OBV、MFI…）不算進綜合判斷的票，但列出來和趨勢方向對照：
+ * 實驗的參加者問過「量能和趨勢意見不一樣時怎麼一起看」。
+ */
+export function regimeVolumeNote(items: RegimeItem[]): string | null {
+  const vol = items.filter((x) => x.category === 'volume');
+  if (vol.length === 0) return null;
+  const groups = (['bearish', 'bullish', 'cold', 'hot', 'neutral'] as Tone[])
+    .map((t) => [t, vol.filter((x) => x.tone === t).map((x) => x.name)] as const)
+    .filter(([, names]) => names.length)
+    .map(([t, names]) => `${TONE_WORDS[t]}：${names.join('、')}`)
+    .join('；');
+  const major = trendMajor(items);
+  let cmp = '';
+  if (major) {
+    const same = vol.filter((x) => trendSide(x.tone) === major && (x.tone === 'bullish' || x.tone === 'bearish')).length;
+    const opp = vol.filter((x) => (major === 'up' ? x.tone === 'bearish' : x.tone === 'bullish')).length;
+    cmp =
+      `趨勢指標過半數${major === 'up' ? '偏多' : '偏空'}，量能類和它同方向的有 ${same} 個、相反的有 ${opp} 個。` +
+      (opp > 0
+        ? '量能和趨勢意見不同時，本站沒有規定要聽哪一個；一般的說法是價格的方向有量配合比較有說服力，所以這時的趨勢方向比較需要再觀察幾天。'
+        : '');
+  }
+  return `量能類不算票，只列出來參考（${groups}）。${cmp}`;
 }
 
 /** 從總覽算好的指標狀態整理成 RegimeItem */
