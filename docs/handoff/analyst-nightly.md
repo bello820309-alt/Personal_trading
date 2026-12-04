@@ -1,6 +1,12 @@
 # 交接：分析師字幕（每晚檢查）
 
-（2026-12-01 台灣 21:00 寫的交接。原本的排程已在當天晚上應使用者要求刪除，要繼續做的人請照這份做。）
+（2026-12-01 台灣 21:00 寫的交接。原本的排程已在當天晚上應使用者要求刪除。下面「現況」是 2026-12-04 補上的。）
+
+## 現況（2026-12-04）
+
+- 逐字稿由排程在台北時間每天 8、12、16、20、23 點檢查新片，自動抓取並推進私人 repo `bello820309-alt/ben-cowen-transcripts`，不是由使用者手動貼。
+- AI 模擬交易實驗已在 2026-12-04 結算結束；實驗工具沒有封鎖任何頁面（`/lab`、`/analysts` 都可以打開）。
+- 下面從「這是什麼」到「原本的排程」是 12/1 的交接原文，當時的環境設定與進度請當歷史紀錄看；流程細節仍以 `docs/analysts.md`、`docs/analysts-model.md` 為準。
 
 ## 這是什麼
 
@@ -27,7 +33,7 @@
 ## 逐字稿從哪裡來
 
 - **私人 repo：**`bello820309-alt/ben-cowen-transcripts`。
-  - Kirby（Grok Bot）抓到新影片的英文字幕，就推到它的 `transcripts/`，檔名是 `YYYY-MM-DD_<YouTube ID>.en.txt`。
+  - 排程檢查到新的公開影片，就抓英文字幕推到它的 `transcripts/`，檔名是 `YYYY-MM-DD_<YouTube ID>.en.txt`。
   - 那個 repo 的 `PROCESSED.md` 記錄哪些已處理、哪些待處理。
 - **Claude Code 雲端環境要先接上它（Kirby 不用）：**
   - 用 `add_repo`：owner `bello820309-alt`，repo `ben-cowen-transcripts`，access `push`。
@@ -72,7 +78,7 @@
   - 在 `benjamin-cowen.json` 填預測 `bc-2026-11-06-fed`（「12 月會再升息」）的 `result`（hit／miss／void）和 `resolution`。
   - 同時更新 `src/data/events.ts` 的 FOMC 紀錄。
 - **不用手動判斷的：**其他價格預測（例如實現價格那個，期限 2027-01-15）和方法模型快照 v2 的預測，都會用收盤資料自動判斷。
-- **AI 實驗結束後（12/4 之後）：**參加者不能看 `/analysts` 的限制可以拿掉，要不要拿掉問使用者。
+- **AI 實驗已在 2026-12-04 結算結束：**實驗工具沒有封鎖任何頁面（`/lab`、`/analysts` 都可以打開）。
 
 ## 一定要遵守
 

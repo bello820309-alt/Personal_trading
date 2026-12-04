@@ -3,7 +3,7 @@
  *
  * 檔案（都在 public/analysts/）：
  * - index.json：追蹤哪些分析師（人工維護）
- * - {id}.json：每支整理過的影片：重點、看法、預測（人工維護，從使用者貼的逐字稿整理）
+ * - {id}.json：每支整理過的影片：重點、看法、預測（人工維護，從排程抓取並放在私人 repo 的逐字稿整理）
  * - {id}.videos.json：頻道最近的影片清單（scripts/fetch-analysts.ts 每天自動從 YouTube 的 RSS 抓）
  */
 

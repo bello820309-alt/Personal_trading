@@ -5,7 +5,7 @@ import type { AnalystIndex, AnalystNotesFile, AnalystVideoFile } from '../../src
 import { localTime } from '../../src/lab/time';
 
 /*
- * public/analysts/ 裡的檔案是人工整理的（從使用者貼的逐字稿），這裡檢查格式，
+ * public/analysts/ 裡的檔案是人工整理的（從排程抓取並放在私人 repo 的逐字稿），這裡檢查格式，
  * 避免網頁讀到寫錯的資料（例如期限早於上傳日、條件價位和目標反了）。
  */
 

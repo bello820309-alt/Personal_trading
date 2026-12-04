@@ -1,9 +1,9 @@
 /*
  * 抓取追蹤的分析師最近的 YouTube 影片清單（頻道的 RSS），寫到 public/analysts/{id}.videos.json。
  * 由 GitHub Actions 在抓完行情後執行，也可以手動執行：npm run fetch-analysts
- * （在 Claude 的雲端環境要加 NODE_USE_ENV_PROXY=1，Node 內建的 fetch 才會走代理）
+ * （在需要走代理的環境要加 NODE_USE_ENV_PROXY=1，Node 內建的 fetch 才會走代理）
  *
- * - 只抓標題、上傳時間；影片內容（逐字稿）YouTube 會擋雲端主機，所以由使用者貼給 Claude 整理。
+ * - 只抓標題、上傳時間。逐字稿由排程在台北時間每天 8、12、16、20、23 點檢查新片，自動抓取並推進私人 repo，不是由使用者手動貼。
  * - 清單沒有變化就不寫檔（不會產生多餘的 commit 和部署）。
  * - 抓取失敗時保留上一版，不影響行情資料。
  */
