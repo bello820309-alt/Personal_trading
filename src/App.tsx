@@ -16,10 +16,13 @@ import { ForecastPage } from './pages/ForecastPage';
 import { LabPage } from './pages/LabPage';
 import { AnalystsPage } from './pages/AnalystsPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { RouteDayPage, RoutePage } from './pages/RoutePage';
 import { NotFound } from './pages/NotFound';
 
 const ROUTES: { pattern: string; render: (p: Record<string, string>) => ReactElement }[] = [
   { pattern: '/', render: () => <Dashboard /> },
+  { pattern: '/route', render: () => <RoutePage /> },
+  { pattern: '/route/:day', render: (p) => <RouteDayPage day={p.day!} /> },
   { pattern: '/chart', render: () => <ChartPage /> },
   { pattern: '/chart/:asset', render: (p) => <ChartPage assetId={p.asset} /> },
   { pattern: '/learn', render: () => <LearnIndex /> },

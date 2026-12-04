@@ -1,5 +1,5 @@
 import { BASICS, getBasics } from '../content';
-import { RouteCard } from '../components/RouteCard';
+import { ROUTE_DAYS } from '../content/route';
 import { Link } from '../router';
 import { NotFound } from './NotFound';
 
@@ -35,7 +35,22 @@ export function BasicsPage({ id }: { id: string }) {
           )}
         </section>
       ))}
-      {a.id === 'getting-started' && <RouteCard />}
+      {a.id === 'getting-started' && (
+        <ol className="space-y-1.5 rounded-xl border border-accent/40 bg-surface px-4 py-3 text-sm">
+          {ROUTE_DAYS.map((d) => (
+            <li key={d.day}>
+              <Link to={`/route/${d.day}`} className="text-accent">
+                第 {d.day} 天：{d.title}
+              </Link>
+            </li>
+          ))}
+          <li className="pt-1">
+            <Link to="/route" className="font-medium text-accent">
+              打開新手路線（看進度、做小測驗）→
+            </Link>
+          </li>
+        </ol>
+      )}
       <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-4 text-sm">
         <Link to="/learn" className="text-accent">
           ← 回指標百科

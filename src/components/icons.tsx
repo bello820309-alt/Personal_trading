@@ -133,3 +133,18 @@ export const LogoMark = (p: IconProps) => (
     <path d="M5 23c5-2 7-8 11-9s7 2 11-4" stroke="#60a5fa" strokeWidth="1.8" fill="none" strokeLinecap="round" />
   </svg>
 );
+
+export const RouteIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="4" y="3.5" width="16" height="17" rx="2" />
+    <path d="M8 8h8M8 12h8M8 16h5" />
+  </svg>
+);
+
+export const MoreIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="5.5" cy="12" r="1.3" />
+    <circle cx="12" cy="12" r="1.3" />
+    <circle cx="18.5" cy="12" r="1.3" />
+  </svg>
+);
