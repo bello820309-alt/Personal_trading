@@ -5,6 +5,7 @@ import { mergeLiveBars } from './live/merge';
 import { getLiveState, hasLive, useLiveVersion } from './live/store';
 import { parseAssetFile } from './parse';
 import type { ExtraDataFile } from './extra';
+import type { FxDataFile } from './fx';
 import type { AssetDataFile, AssetSeries, DataManifest } from './types';
 
 const BASE = import.meta.env.BASE_URL;
@@ -197,4 +198,21 @@ export function useManifest(): DataManifest | null {
     };
   }, []);
   return m;
+}
+
+const fxCache = new Map<string, CacheEntry<FxDataFile>>();
+
+/** 美元兌新台幣的每日匯率；讀不到時是 null（用到的地方改成讓使用者自己輸入） */
+export function useFx(): FxDataFile | null {
+  const [fx, setFx] = useState<FxDataFile | null>(null);
+  useEffect(() => {
+    let alive = true;
+    cachedLoad(fxCache, 'fx', () => getJson<FxDataFile>('data/USDTWD.json'))
+      .then((f) => alive && setFx(f))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return fx;
 }

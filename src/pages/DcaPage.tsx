@@ -31,7 +31,8 @@ import {
 import { actionText, baseZoneText, conditionText, dcaNotes, money, nowAdvice, summarizeDca, unitsText } from '../backtest/dcaSummary';
 import { buildPresets, type PeriodPreset } from '../backtest/rankPeriods';
 import { daysBetween, fmtDate, fmtNum, fmtPct, fmtPrice, signClass } from '../data/format';
-import { useAsset } from '../data/load';
+import { useAsset, useFx } from '../data/load';
+import { DowntrendHelp, FundsCalculator, MyCostCompare } from '../components/dca/DcaTools';
 import { completedLength } from '../data/parse';
 import { indexRange, isIsoDate } from '../data/range';
 import { adjustCandles } from '../data/resample';
@@ -120,6 +121,10 @@ function DcaView({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const candles = useMemo(() => adjustCandles(series.candles, series.adjClose).slice(0, n), [n, lastTime, lastClose]);
   const nowPrice = series.candles[series.candles.length - 1]?.close ?? lastClose;
+  // 比平均成本用一般價格（不還原權息），和券商的成交紀錄一樣
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const rawCandles = useMemo(() => series.candles.slice(0, n), [n, lastTime, lastClose]);
+  const fx = useFx();
 
   const stored = useSettings((s) => s.dcaPlans[asset.id]);
   const setDcaPlan = useSettings((s) => s.setDcaPlan);
@@ -196,6 +201,23 @@ function DcaView({
         <LadderEditor plan={plan} asset={asset} nowPrice={nowPrice} onChange={save} onReset={() => setDcaPlan(asset.id, null)} />
       </Card>
 
+      <Card>
+        <H2 sub={`輸入總資金和要分幾期，算出每一期的基本金額，可以一鍵套用到上面的階梯（每一階照原本的倍數一起改）。${asset.currency === 'USD' ? '可以直接用新台幣輸入。' : ''}`}>
+          用總資金算每一期的金額
+        </H2>
+        <FundsCalculator plan={plan} asset={asset} fx={fx} onApply={save} />
+      </Card>
+
+      <Card>
+        <H2 sub="輸入自己每一筆的日期和金額，和「全部在第一天一次買進」「同樣幾天平均分批」比平均成本，不用自己算對照組。">
+          比一比：我的平均成本 vs 一次買進 vs 平均分批
+        </H2>
+        <MyCostCompare asset={asset} candles={rawCandles} nowPrice={nowPrice} fx={fx} />
+      </Card>
+
+      <Fold title="跌勢很強的時候，定投要不要調整金額？" sub="「先觀望」和「定投不用延後」兩種說法各是寫給誰看的。">
+        <DowntrendHelp />
+      </Fold>
       <Fold title="預設的階梯怎麼來的？金額怎麼換成自己的資金？" sub="預設只是例子，可以照自己的資金和想法改。">
         <DefaultsHelp asset={asset} />
       </Fold>
