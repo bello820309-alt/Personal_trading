@@ -307,7 +307,7 @@ function WaitingVideos({ videos, fetchedAt, year }: { videos: AnalystVideo[]; fe
   return (
     <div>
       <SubTitle
-        sub={`頻道的影片清單每天自動檢查兩次以上（最近一次更新：${taipeiText(fetchedAt, year)}）。新影片通常幾小時內會由 Kirby 自動抓字幕、整理成重點；會員限定的影片抓不到字幕，不會整理。`}
+        sub={`頻道的影片清單每天自動檢查兩次以上（最近一次更新：${taipeiText(fetchedAt, year)}）。新影片會在下一次檢查時由 Kirby 自動抓字幕、整理成重點。會員限定的影片會先記下來，但會員限定期間不整理；轉成公開、有字幕之後，就和其他影片一樣整理。`}
       >
         還沒整理的影片（{videos.length} 支）
       </SubTitle>
@@ -357,7 +357,7 @@ function HowToAdd() {
       <ol className="list-decimal space-y-1.5 pl-5">
         <li>Kirby 每天檢查頻道好幾次，有新的公開影片就抓英文字幕，存到私人的字幕 repo（完整逐字稿不會放到這個網站）。</li>
         <li>Kirby 讀完字幕，整理成中文重點、記下可以事後對照的預測，更新到這一頁；方法模型也會拿新影片和最新的推論對照。</li>
-        <li>會員限定的影片抓不到字幕，不會整理。想看某一支卻沒出現，可以直接跟 Kirby 說。</li>
+        <li>會員限定的影片會先記下來，但會員限定期間不整理；轉成公開、有字幕之後，就和其他影片一樣整理。想看某一支卻沒出現，可以直接跟 Kirby 說。</li>
       </ol>
       <p>想追蹤新的分析師：把他的 YouTube 頻道網址給 Kirby，之後每天會自動列出他的新影片。</p>
     </div>
