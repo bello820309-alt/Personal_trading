@@ -184,7 +184,7 @@ function DayView({ d }: { d: RouteDay }) {
                   <div className="mt-2 space-y-2">
                     {q.options.map((op) => {
                       const sel = picked === op.key;
-                      const state = show && sel ? (right ? 'border-up bg-up/10' : 'border-hot bg-hot/10') : sel ? 'border-accent bg-accent/10' : 'border-line bg-surface hover:border-accent/60';
+                      const state = show && sel ? (right ? 'border-accent bg-accent/15 font-medium' : 'border-hot bg-hot/10') : sel ? 'border-accent bg-accent/10' : 'border-line bg-surface hover:border-accent/60';
                       return (
                         <label key={op.key} className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-sm text-fg ${state}`}>
                           <input
@@ -202,7 +202,7 @@ function DayView({ d }: { d: RouteDay }) {
                   </div>
                   {show && (
                     <p className="mt-2 text-sm leading-relaxed text-fg">
-                      <span className={`font-semibold ${right ? 'text-up' : 'text-hot'}`}>{right ? '答對了。' : '再想想。'}</span>
+                      <span className={`font-semibold ${right ? 'text-accent' : 'text-hot'}`}>{right ? '✓ 答對了。' : '✗ 再想想。'}</span>
                       {q.explain}
                     </p>
                   )}
@@ -227,7 +227,7 @@ function DayView({ d }: { d: RouteDay }) {
           </button>
         </div>
         {submitted && (
-          <div className={`mt-3 rounded-lg px-3 py-2 text-sm ${grade.passed ? 'bg-up/10' : 'bg-hot/10'}`} role="status">
+          <div className={`mt-3 rounded-lg px-3 py-2 text-sm ${grade.passed ? 'bg-accent/10' : 'bg-hot/10'}`} role="status">
             {grade.passed ? (
               <>
                 <span className="font-semibold text-fg">全部答對，第 {d.day} 天完成！</span>
