@@ -5,6 +5,7 @@ import { ASSET_TZ, evaluatePriceCall, type CallStatus } from '../evaluate';
 import type { PriceCall } from '../types';
 import type { CheckResult } from './checks';
 import { AGREEMENT_LABELS, DIVERGENCE_LABELS, type ModelFile, type ModelPrediction, type ModelSnapshot } from './types';
+import { noNewBarData } from '../../data/barWords';
 
 /*
  * 方法模型的「實際走勢」：快照裡的每個預測，用本站已收盤的日 K 判斷對錯（和分析師的價格預測同一套規則）。
@@ -34,7 +35,7 @@ export function evaluatePrediction(p: ModelPrediction, snap: ModelSnapshot, cand
     const noTouch = p.expect === 'no-touch';
     const r = noTouch ? { ...r0, status: (r0.status === 'hit' ? 'miss' : r0.status === 'miss' ? 'hit' : r0.status) as CallStatus } : r0;
     const word = p.direction === 'down' ? '最低' : '最高';
-    const far = r.extreme ? `快照之後${word}到 ${px(r.extreme.price)}（${md(r.extreme.date)}）` : '快照之後還沒有新的收盤資料';
+    const far = r.extreme ? `快照之後${word}到 ${px(r.extreme.price)}（${md(r.extreme.date)}）` : `快照之後${noNewBarData('BTC')}`;
     const reach = p.direction === 'down' ? '跌到' : '漲到';
     const detail = noTouch
       ? r0.status === 'hit'

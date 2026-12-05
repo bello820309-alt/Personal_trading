@@ -25,6 +25,7 @@ import { defaultCosts } from '../backtest/strategies';
 import { eventRows, regimeShares } from '../backtest/eventStudy';
 import { REGIME_LABELS, eventsFor, fedUpperAt, type Regime } from '../data/events';
 import { daysBetween, fmtDate, fmtNum, fmtPct, signClass } from '../data/format';
+import { signalTimingNote } from '../data/barWords';
 import { useAsset, useExtra } from '../data/load';
 import { completedLength } from '../data/parse';
 import { indexRange, isIsoDate } from '../data/range';
@@ -282,7 +283,7 @@ function RankView({
   const lastTime = series.candles[n - 1]?.time ?? '';
   // 比特幣專屬的策略（情緒、合約、鏈上）要等額外資料載入後才加入排行
   const extra = useExtra(asset.id);
-  // 比特幣網頁開著時每分鐘更新即時價格，但排行只用已收盤的 K 棒：收盤資料有變才重算
+  // 比特幣網頁開著時每分鐘更新即時價格，但排行只用已結束的日 K：已結束的資料有變才重算
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const prep = useMemo(() => prepareStrategies(series, asset, { extra }), [asset, n, lastTime, extra]);
   const cfg = useMemo(() => defaultCosts(asset), [asset]);
@@ -515,7 +516,7 @@ function RankResults({ asset, candles, result, sort, go }: { asset: AssetConfig;
         <p className={`mb-3 text-lg font-semibold leading-snug ${beaters === 0 ? 'text-hot' : 'text-fg'}`}>{headline}</p>
         <Lines lines={lines} />
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          以上是照回測數字自動寫出來的，不是預測，也不是投資建議。回測用還原權息後的日 K；訊號在收盤確定、隔天開盤成交；只做多、全部資金進出，並扣除手續費
+          以上是照回測數字自動寫出來的，不是預測，也不是投資建議。回測用還原權息後的日 K；{signalTimingNote(true)}；只做多、全部資金進出，並扣除手續費
           {asset.costs.sellTaxRate > 0 ? '與交易稅' : ''}。
         </p>
       </Card>

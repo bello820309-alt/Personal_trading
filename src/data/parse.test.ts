@@ -30,9 +30,12 @@ describe('只用已收盤的 K 棒', () => {
     expect(completedCandles(series(candles, true))).toHaveLength(31);
   });
 
-  it('價格卡的標籤：盤中是「目前價格」，收盤後是「收盤價」', () => {
+  it('價格卡的標籤：盤中是「目前價格」；比特幣走完是日 K 結束價，不是收盤價', () => {
     expect(priceLabel(series(candles, false))).toBe('目前價格');
-    expect(priceLabel(series(candles, true))).toBe('收盤價');
+    expect(priceLabel(series(candles, true))).toBe('日 K 結束價');
+    const stock = series(candles, true);
+    stock.id = '0050';
+    expect(priceLabel(stock)).toBe('收盤價');
   });
 
   it('成交量的狀態用已收盤的 K 棒算，不會因為盤中量還少就說成「量縮、追價意願不強」', () => {

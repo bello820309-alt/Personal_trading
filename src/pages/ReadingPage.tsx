@@ -6,6 +6,7 @@ import { getAsset, type AssetConfig } from '../config/assets';
 import { useAnalysts } from '../analysts/load';
 import { STANCE_LABELS } from '../analysts/format';
 import { fmtDate, fmtDateTime, fmtPct, signClass } from '../data/format';
+import { asOfCompletedBar, BTC_NO_CLOSE_NOTE } from '../data/barWords';
 import { useAsset } from '../data/load';
 import { completedCandles } from '../data/parse';
 import type { AssetSeries } from '../data/types';
@@ -60,7 +61,7 @@ function H2({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
 }
 
 function ReadingView({ asset, series }: { asset: AssetConfig; series: AssetSeries }) {
-  // 只用已收盤的 K 棒；比特幣網頁開著時每分鐘會接上盤中 K 棒，所以用「最後一根已收盤的日期和價格」當 key，不用每分鐘重算
+  // 只用已結束的日 K；比特幣網頁開著時每分鐘會接上還沒結束的 K 棒，所以用「最後一根已結束日 K 的日期和價格」當 key，不用每分鐘重算
   const candles = completedCandles(series);
   const last = candles[candles.length - 1];
   const key = `${candles.length}|${last?.time}|${last?.close}`;
@@ -75,7 +76,7 @@ function ReadingView({ asset, series }: { asset: AssetConfig; series: AssetSerie
 
   if (!calc.reading) return <Notice tone="warn">資料不夠長（至少要一年多的日 K），還沒辦法判讀。</Notice>;
   const { reading, validation, similar } = calc;
-  const hl = headline(reading, validation, asset.name);
+  const hl = headline(reading, validation, asset.name, asset.market);
   const rows = inputRows(reading, asset);
 
   return (
@@ -84,9 +85,10 @@ function ReadingView({ asset, series }: { asset: AssetConfig; series: AssetSerie
         <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="rounded-full border border-line bg-surface-2 px-3 py-1 text-lg font-bold text-fg">{LEAN_LABELS[reading.lean]}</span>
           <span className="text-xs text-muted">
-            依據 {fmtDate(reading.raw.date)} 收盤的資料（最新價格：<DataTimeNote series={series} compact />）
+            依據 {asOfCompletedBar(reading.raw.date, asset.market)}的資料（最新價格：<DataTimeNote series={series} compact />）
           </span>
         </div>
+        {asset.market === 'crypto' && <p className="mb-2 text-xs leading-relaxed text-muted">{BTC_NO_CLOSE_NOTE}</p>}
         <p className="text-base font-medium leading-relaxed text-fg">{hl.main}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">{hl.check}</p>
         <p className="mt-2 text-sm leading-relaxed text-fg">{distanceText(reading.total)}。</p>

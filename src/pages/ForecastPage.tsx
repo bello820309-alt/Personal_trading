@@ -8,6 +8,7 @@ import { DEFAULT_ASSET_ID, getAsset, type AssetConfig } from '../config/assets';
 import { FEATURES, analogForecast, horizonsFor, walkForwardCheck, type CheckResult, type Forecast, type HorizonKey } from '../forecast/analog';
 import { checkPoints, describeNow, historyTail, similarityNote, similarityStats, summarizeCheck, usageTips, type CheckTone } from '../forecast/summary';
 import { fmtDate, fmtNum, fmtPct, fmtPrice, signClass } from '../data/format';
+import { asOfCompletedBar } from '../data/barWords';
 import { useAsset } from '../data/load';
 import { completedLength } from '../data/parse';
 import { adjustCandles, futureDates } from '../data/resample';
@@ -170,7 +171,7 @@ function ForecastView({
           ariaLabel="預測多久之後"
           options={horizons.map((h) => ({ value: h.key, label: h.label.replace(/後$/, '') }))}
         />
-        <span className="w-full text-xs text-muted sm:w-auto">依據 {fmtDate(baseDate)} 收盤・每次打開都用最新的資料重新計算</span>
+        <span className="w-full text-xs text-muted sm:w-auto">依據 {asOfCompletedBar(baseDate, asset.market)}・每次打開都用最新的資料重新計算</span>
       </div>
 
       <Card>

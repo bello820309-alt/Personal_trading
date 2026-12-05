@@ -21,6 +21,7 @@ import {
   type WhitespaceData,
 } from 'lightweight-charts';
 import type { AssetConfig } from '../../config/assets';
+import { rangeEndWord } from '../../data/barWords';
 import type { Candle } from '../../data/types';
 import { breakLineGaps } from './gaps';
 import { fmtBarDate, fmtCompact, fmtNum, fmtPct, fmtPrice, signClass } from '../../data/format';
@@ -285,7 +286,7 @@ function MeasurePanel({
   const last = stats ? candles[stats.to] : undefined;
   const done = !!stats && !previewing;
   const live = !!stats && stats.to === candles.length - 1 && lastBarComplete === false;
-  const endLabel = live ? '目前' : '收盤';
+  const endLabel = rangeEndWord(asset.market, live);
   const sign = stats ? (stats.change > 0 ? '+' : stats.change < 0 ? '-' : '') : '';
   // 漲跌金額和價格用一樣的小數位數（比特幣價格不顯示小數，漲跌也不顯示）
   const digits = asset.market === 'crypto' && first && Math.abs(first.open) >= 1000 ? 0 : asset.pricePrecision;
@@ -299,7 +300,7 @@ function MeasurePanel({
       ? '再點一下「終點」的那根 K 棒（按住拖動是預覽，放開後再點一下確定）。'
       : previewing
         ? '預覽中：點一下確定終點。'
-        : `＝ ${shortDate(first.time)} 開盤買進、抱到 ${shortDate(last!.endTime ?? last!.time)} ${live ? '現在（還沒收盤）' : '收盤'}的漲跌。`;
+        : `＝ ${shortDate(first.time)} 開盤買進、抱到 ${shortDate(last!.endTime ?? last!.time)} ${live ? '現在（還沒結束）' : rangeEndWord(asset.market, false)}的漲跌。`;
 
   return (
     <div className="mb-2 rounded-lg border border-accent/40 bg-accent/5 px-3 py-2 text-xs tabular" role="status" aria-live="polite">

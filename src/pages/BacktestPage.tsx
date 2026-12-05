@@ -12,6 +12,7 @@ import type { BacktestConfig, Trade } from '../backtest/engine';
 import { defaultCosts, PERIOD_LABELS, resolveStrategy, runIndicatorBacktest, type CustomPeriod, type PeriodKey } from '../backtest/strategies';
 import { summarizeBacktest } from '../backtest/summary';
 import { fmtDate, fmtMoney, fmtNum, fmtPct, fmtPrice, signClass } from '../data/format';
+import { signalTimingNote } from '../data/barWords';
 import { useAsset, useExtra } from '../data/load';
 import { isIsoDate } from '../data/range';
 import type { AssetSeries } from '../data/types';
@@ -351,7 +352,7 @@ function BacktestView({
           ))}
         </ul>
         <p className="mt-3 text-xs text-muted">
-          回測使用還原權息後的日 K；訊號在收盤確定，隔天開盤成交；只做多、全部資金進出。過去的結果不代表未來。
+          回測使用還原權息後的日 K；{signalTimingNote(true)}；只做多、全部資金進出。過去的結果不代表未來。
         </p>
       </Card>
 

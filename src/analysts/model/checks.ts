@@ -124,7 +124,7 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
     );
   }
 
-  // 3. 期中選舉年感恩節之後 60 天內，比特幣收盤比感恩節低 5% 以上
+  // 3. 期中選舉年感恩節之後 60 天內，比特幣日 K 結束價比感恩節低 5% 以上
   const thanksgiving: Record<number, string> = { 2014: '2014-11-27', 2018: '2018-11-22', 2022: '2022-11-24', 2026: '2026-11-26' };
   const tg = (y: number) => {
     const d = onOrAfter(btc, thanksgiving[y]!);
@@ -136,7 +136,7 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
   const tgNow = tg(2026);
   out['post-thanksgiving'] = result(
     'post-thanksgiving',
-    '期中選舉年感恩節之後 60 天內，比特幣收盤比感恩節那天再低 5% 以上',
+    '期中選舉年感恩節之後 60 天內，比特幣日 K 結束價比感恩節那天再低 5% 以上',
     MIDTERMS.map((y) => {
       const r = tg(y);
       if (!r) return { label: String(y), ok: null, detail: '資料不夠' };
@@ -159,13 +159,13 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
     const low = minBy(after, (x) => x.close);
     return low ? { h, low, ratio: low.close / h.close, n: days(h.time, low.time), full: days(h.time, last) >= span } : null;
   };
-  // 4. 第一次升息之後 270 天內，比特幣收盤最低到升息那天的幾倍（他說平均 0.68）
+  // 4. 第一次升息之後 270 天內，比特幣日 K 結束價最低到升息那天的幾倍（他說平均 0.68）
   const fh = firstHikes.map((d) => ({ d, r: hikePath(d, 270) }));
   const fhDone = fh.filter((x) => x.r?.full);
   const fhNow = fh.find((x) => x.r && !x.r.full);
   out['first-hike-drop'] = result(
     'first-hike-drop',
-    '升息循環的第一次升息之後 270 天內，比特幣收盤跌到升息那天的 0.85 倍以下',
+    '升息循環的第一次升息之後 270 天內，比特幣日 K 結束價跌到升息那天的 0.85 倍以下',
     fhDone.map(({ d, r }) => ({
       label: d.slice(0, 7),
       ok: r!.ratio <= 0.85,
@@ -184,7 +184,7 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
   const shNow = sh.find((x) => x.r && !x.r.full);
   out['sept-hike-bottom-day'] = result(
     'sept-hike-bottom-day',
-    '期中選舉年 9 月升息之後，比特幣在第 49～81 天跌到最低（150 天內的最低收盤）',
+    '期中選舉年 9 月升息之後，比特幣在第 49～81 天跌到最低（150 天內的最低日 K 結束價）',
     sh
       .filter((x) => x.r?.full)
       .map(({ d, r }) => ({ label: d.slice(0, 7), ok: r!.n >= 49 && r!.n <= 81, detail: `最低收盤在 ${md(r!.low.time)}，升息後第 ${r!.n} 天（${fmtNum(r!.ratio, 2)} 倍）` })),
@@ -381,7 +381,7 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
   }
   out['bmsb-loss'] = result('bmsb-loss', '比特幣在牛市支撐帶上面待了 8 週以上、週收盤跌破之後，26 週內再跌 20% 以上', bmsbCases);
 
-  // 14. 黃金交叉（50 日均線往上穿過 200 日均線）之後 30 天內，比特幣收盤先跌 5% 以上
+  // 14. 黃金交叉（50 日均線往上穿過 200 日均線）之後 30 天內，比特幣日 K 結束價先跌 5% 以上
   const closes = btc.map((x) => x.close);
   const smaN = (i: number, n: number) => (i + 1 >= n ? closes.slice(i + 1 - n, i + 1).reduce((a, b) => a + b, 0) / n : null);
   const gcCases: CheckCase[] = [];
@@ -400,7 +400,7 @@ export function runChecks(input: CheckInput): Record<string, CheckResult> {
     const ch = low.close / x.close - 1;
     gcCases.push({ label: md(x.time), ok: ch <= -0.05, detail: `交叉那天收盤 ${fmtNum(x.close)}，之後 30 天最低收盤 ${fmtNum(low.close)}（${pct(ch)}）` });
   }
-  out['golden-cross-dip'] = result('golden-cross-dip', '比特幣出現黃金交叉之後 30 天內，收盤先跌 5% 以上', gcCases);
+  out['golden-cross-dip'] = result('golden-cross-dip', '比特幣出現黃金交叉之後 30 天內，日 K 結束價先跌 5% 以上', gcCases);
 
   // 15. 總統任期對照：川普第二任（2025/1/20 起）的 VOO，和第一任（2017/1/20 起）同一天數的走勢
   if (voo) {

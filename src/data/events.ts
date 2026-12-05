@@ -32,6 +32,10 @@ export const EVENT_GROUP_MARK: Record<EventGroup, string> = {
   macro: '經',
 };
 
+/** 減半是協議／程式裡的規則，不是白皮書寫的 */
+export const HALVING_NOTE =
+  '「減半」是比特幣協議和程式裡的規則（區塊獎勵依協議減少一半），不是 2008 年白皮書寫的句子。白皮書第 6 節只說新幣會進入流通，達到預先決定的數量後，獎勵可以改成只靠手續費。';
+
 export interface MarketEvent {
   date: string;
   group: EventGroup;

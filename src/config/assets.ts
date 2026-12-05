@@ -130,7 +130,7 @@ export const ASSETS: AssetConfig[] = [
     currencySymbol: 'US$',
     timezone: 'UTC',
     exchange: '全球加密貨幣交易所（Yahoo 彙整報價）',
-    intro: '第一個、也是市值最大的加密貨幣。全年無休 24 小時交易，波動比股票大很多。',
+    intro: '沒有中心機構、全天運轉的點對點電子現金（中本聰 2008 年白皮書的定義）。本站價格來自交易所報價，網路本身沒有收盤；日 K 是交易所（幣安）用世界標準時間 0 點（台北 08:00）切出來的時間段。波動比股票大很多。',
     pricePrecision: 2,
     volume: { divisor: 1, unit: '美元', label: '成交值' },
     tradesOnWeekends: true,

@@ -2,6 +2,7 @@ import { fmtNum, fmtPct } from '../data/format';
 import { shortDay } from '../lab/time';
 import { distanceToTarget, type CallResult } from './evaluate';
 import type { AnalystCall, CallAsset, PriceCall, Stance } from './types';
+import { completedPriceWord, noNewBarData } from '../data/barWords';
 
 const UNIT: Record<CallAsset, string> = { '0050': '元', VOO: '美元', BTC: '美元' };
 
@@ -68,11 +69,11 @@ export function progressText(call: AnalystCall, r: CallResult, year: number): st
         const passed = call.direction === 'down' ? d.pct >= 0 : d.pct <= 0;
         parts.push(
           passed
-            ? `${day(r.last.date)}收盤 ${p(r.last.price)}，已經在${d.label} ${p(d.level)}${w.beyond}，但影片上傳時已經開盤的 K 棒不算，從上傳之後才開盤的下一根開始算。`
-            : `${day(r.last.date)}收盤 ${p(r.last.price)}，離${d.label} ${p(d.level)}還要再${w.move} ${fmtPct(Math.abs(d.pct), 1, false)}。`,
+            ? `${day(r.last.date)} ${completedPriceWord(call.asset, true)} ${p(r.last.price)}，已經在${d.label} ${p(d.level)}${w.beyond}，但影片上傳時已經開盤的 K 棒不算，從上傳之後才開盤的下一根開始算。`
+            : `${day(r.last.date)} ${completedPriceWord(call.asset, true)} ${p(r.last.price)}，離${d.label} ${p(d.level)}還要再${w.move} ${fmtPct(Math.abs(d.pct), 1, false)}。`,
         );
       }
-      parts.push(r.extreme ? `影片上傳後${w.edge}${w.move}到 ${p(r.extreme.price)}（${md(r.extreme.date)}）。` : '影片上傳之後還沒有新的收盤資料。');
+      parts.push(r.extreme ? `影片上傳後${w.edge}${w.move}到 ${p(r.extreme.price)}（${md(r.extreme.date)}）。` : `影片上傳之後${noNewBarData(call.asset)}。`);
       return parts.join('');
     }
   }

@@ -16,6 +16,7 @@ import { StateNotes } from '../components/StateNotes';
 import { stateView } from '../indicators/stateView';
 import { TermText } from '../components/TermText';
 import { DEFAULT_ASSET_ID, getAsset, type AssetConfig } from '../config/assets';
+import { BTC_NO_CLOSE_NOTE, completedBarsWord, completedPriceWord, ohlcCloseColumn } from '../data/barWords';
 import { fmtBarDate, fmtDate, fmtPct, fmtPrice, fmtVolume, signClass } from '../data/format';
 import { useAsset, useExtra } from '../data/load';
 import { TIMEFRAME_LABELS, type Timeframe } from '../data/resample';
@@ -268,6 +269,7 @@ function ChartView({ asset, series }: { asset: AssetConfig; series: AssetSeries 
       <ReadingGuide
         computed={computed}
         candles={candles}
+        asset={asset}
         timeframe={s.timeframe}
         signalId={signalCi?.def.id ?? null}
         signals={signals}
@@ -313,7 +315,7 @@ function RecentBars({ candles, asset, unit, adjusted }: { candles: Candle[]; ass
   const limitIsl = (i: number) => flatOf(i) === '一字漲停' || flatOf(i) === '一字跌停';
   const shownIslands = islands.filter((x) => x.from >= 1);
   return (
-    <Fold title={`最近幾根${unit} 的數字（可查指定日期）`} sub="開盤、最高、最低、收盤、漲跌和成交量。漲跌是和前一根的收盤比；有沒有跳空，看今天的最低是不是比前一根的最高還高（或最高比前一根的最低還低）。一根或連續幾根（本站最多看 5 根）K 棒前後都有缺口，就是基礎觀念裡說的「島狀」，表上會標在第一根；但島狀反轉通常是指一段走勢的高點或低點，只看這幾根不能確定，一字漲停（跌停）造成的缺口也要打折看（沒有固定打幾折，意思是不要只憑這個缺口下結論，要看之後幾天的價格）。">
+    <Fold title={`最近幾根${unit} 的數字（可查指定日期）`} sub={`開盤、最高、最低、${ohlcCloseColumn(asset.market)}、漲跌和成交量。漲跌是和前一根的${ohlcCloseColumn(asset.market)}比；有沒有跳空，看今天的最低是不是比前一根的最高還高（或最高比前一根的最低還低）。一根或連續幾根（本站最多看 5 根）K 棒前後都有缺口，就是基礎觀念裡說的「島狀」，表上會標在第一根；但島狀反轉通常是指一段走勢的高點或低點，只看這幾根不能確定，一字漲停（跌停）造成的缺口也要打折看（沒有固定打幾折，意思是不要只憑這個缺口下結論，要看之後幾天的價格）。`}>
       <BarLookup candles={candles} asset={asset} unit={unit} value={lookup} onChange={setLookup} adjusted={!!adjusted} />
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
         <span>顯示最近</span>
@@ -327,7 +329,7 @@ function RecentBars({ candles, asset, unit, adjusted }: { candles: Candle[]; ass
               <th className="py-1 font-normal">開盤</th>
               <th className="py-1 font-normal">最高</th>
               <th className="py-1 font-normal">最低</th>
-              <th className="py-1 font-normal">收盤</th>
+              <th className="py-1 font-normal">{ohlcCloseColumn(asset.market)}</th>
               <th className="py-1 font-normal">漲跌</th>
               <th className="py-1 font-normal">成交量</th>
             </tr>
@@ -426,7 +428,7 @@ function BarLookup({ candles, asset, unit, value, onChange, adjusted }: { candle
         <p className="mt-1 text-sm leading-relaxed text-fg tabular">
           {!exact && <span className="text-xs text-muted">{fmtDate(value)} 沒有開盤，下面是之後最近的一根。</span>}
           <span className="block">
-            {fmtBarDate(c.time, c.endTime)}{unit !== TIMEFRAME_LABELS.D && `（${unit}）`}：開盤 {fmtPrice(c.open, asset)}、最高 {fmtPrice(c.high, asset)}、最低 {fmtPrice(c.low, asset)}、收盤 {fmtPrice(c.close, asset)}
+            {fmtBarDate(c.time, c.endTime)}{unit !== TIMEFRAME_LABELS.D && `（${unit}）`}：開盤 {fmtPrice(c.open, asset)}、最高 {fmtPrice(c.high, asset)}、最低 {fmtPrice(c.low, asset)}、{ohlcCloseColumn(asset.market)} {fmtPrice(c.close, asset)}
             {prev && <span className={`ml-1 ${signClass(c.close / prev.close - 1)}`}>（{fmtPct(c.close / prev.close - 1)}）</span>}，成交量 {fmtVolume(c.volume, asset)}
           </span>
         </p>
@@ -444,6 +446,7 @@ function BarLookup({ candles, asset, unit, value, onChange, adjusted }: { candle
 function ReadingGuide({
   computed,
   candles,
+  asset,
   timeframe,
   signalId,
   signals,
@@ -452,6 +455,7 @@ function ReadingGuide({
 }: {
   computed: ComputedIndicator[];
   candles: Candle[];
+  asset: AssetConfig;
   timeframe: Timeframe;
   signalId: string | null;
   signals: Signal[];
@@ -466,7 +470,7 @@ function ReadingGuide({
       <p className="mt-0.5 mb-4 text-xs text-muted">下面每個顏色樣本都和圖上的線一樣，對照著看就知道哪條是哪條。</p>
       {!lastBarComplete && (
         <p className="mb-4 text-xs leading-relaxed text-muted">
-          最後一根 K 棒還沒收盤（比特幣盤中會接上即時價格）：下面「現在」的說明是照目前價格算的，說明裡的「收盤價」指的是目前價格，成交量也只累積到現在，收盤前數字還會變。總覽和指標百科的「現在怎麼說」只用已收盤的 K 棒。
+          最後一根 K 棒還沒結束{asset.market === 'crypto' ? '（盤中會接上即時價格）' : ''}：下面「現在」的說明是照目前價格算的，說明裡若寫到「{completedPriceWord(asset.market, true)}」，在這根還沒結束時指的是目前價格，成交量也只累積到現在，結束前數字還會變。總覽和指標百科的「現在怎麼說」只用{completedBarsWord(asset.market)}。{asset.market === 'crypto' ? BTC_NO_CLOSE_NOTE : ''}
         </p>
       )}
       {barUnit && (
@@ -575,7 +579,7 @@ function SignalList({
               <tr className="text-left text-xs text-muted">
                 <th className="py-1 pr-2 font-normal">日期</th>
                 <th className="py-1 pr-2 font-normal">訊號</th>
-                <th className="py-1 pr-2 text-right font-normal">收盤價</th>
+                <th className="py-1 pr-2 text-right font-normal">{completedPriceWord(asset.market, true)}</th>
                 <th className="py-1 text-right font-normal">
                   之後 {after} {unit}
                 </th>

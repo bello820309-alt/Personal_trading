@@ -12,6 +12,7 @@ import { defaultCosts, runIndicatorBacktest } from '../backtest/strategies';
 import { getContent } from '../content';
 import { lastDate } from '../data/extra';
 import { fmtDate, fmtNum, fmtPct } from '../data/format';
+import { asOfCompletedBar, completedBarsWord } from '../data/barWords';
 import { useAsset, useAssets, useExtra } from '../data/load';
 import { completedLength, completedCandles } from '../data/parse';
 import type { AssetSeries } from '../data/types';
@@ -252,7 +253,7 @@ function LiveChart({ def, asset, series }: { def: IndicatorDef; asset: AssetConf
       </div>
       {!series.meta.lastBarComplete && done.length > 0 && (
         <p className="mt-2 rounded-lg bg-hot/10 px-3 py-2 text-xs leading-relaxed text-fg">
-          圖上最後一根是 {fmtDate(candles[candles.length - 1]!.time)} 還沒收盤的 K 棒，價格和圖上指標的數值會跟著即時價格變動；下面「{asset.name}現在」的說明用最後一根已收盤的 {fmtDate(done[done.length - 1]!.time)} 收盤算。所以兩邊的數字可能不一樣（例如 SuperTrend、布林通道的線），不是算錯。
+          圖上最後一根是 {fmtDate(candles[candles.length - 1]!.time)} 還沒結束的 K 棒，價格和圖上指標的數值會跟著即時價格變動；下面「{asset.name}現在」的說明用最後一根{completedBarsWord(asset.market)}（{asOfCompletedBar(done[done.length - 1]!.time, asset.market)}）算。所以兩邊的數字可能不一樣（例如 SuperTrend、布林通道的線），不是算錯。
         </p>
       )}
       {sources.length > 0 && <p className="mt-2 text-xs leading-relaxed text-muted">資料來源：{sources.join('；')}（每天由 GitHub Actions 更新）。</p>}
@@ -263,7 +264,7 @@ function LiveChart({ def, asset, series }: { def: IndicatorDef; asset: AssetConf
             <span className="font-medium">{asset.name}現在：{stateView(d).first}</span>
           </div>
           <div className="mt-0.5 text-xs text-muted">
-            用 {done.length ? fmtDate(done[done.length - 1]!.time) : '—'} 的收盤算{!series.meta.lastBarComplete && '（今天還沒收盤的那根不算）'}
+            用 {done.length ? asOfCompletedBar(done[done.length - 1]!.time, asset.market) : '—'}算{!series.meta.lastBarComplete && (asset.market === 'crypto' ? '（今天還沒結束的那根不算）' : '（今天還沒收盤的那根不算）')}
           </div>
           {stateView(d).detail && (
             <p className="mt-1 text-muted">

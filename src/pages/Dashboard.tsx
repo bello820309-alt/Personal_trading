@@ -12,6 +12,7 @@ import { ASSETS, DEFAULT_ASSET_ID, getAsset, MARKET_LABELS, type AssetConfig } f
 import { equityMetrics, periodsPerYear, type EquityMetrics } from '../backtest/metrics';
 import { fmtDate, fmtDateTime, fmtMoney, fmtNum, fmtPct, fmtPrice, signClass } from '../data/format';
 import { useAssets, useExtra, useManifest, type LoadState } from '../data/load';
+import { asOfCompletedBar, BTC_NO_CLOSE_NOTE, completedBarsWord } from '../data/barWords';
 import { completedCandles, completedLength, priceLabel } from '../data/parse';
 import type { AssetSeries } from '../data/types';
 import { computeIndicator, describeOf, getIndicator, indicatorsByCategory } from '../indicators/registry';
@@ -118,7 +119,8 @@ function AssetCard({ asset, state }: { asset: AssetConfig; state: LoadState<Asse
       </div>
       {!state.data.meta.lastBarComplete && prev && (
         <div className="mt-0.5 text-xs leading-relaxed text-hot">
-          這是還沒收盤的即時價格（漲跌和 {fmtDate(prev.time)} 收盤比）；股票卡片是最近一天的收盤價，時間點不同。下面的指標狀態用 {fmtDate(prev.time)} 的收盤算。
+          這是即時價格（漲跌和 {asOfCompletedBar(prev.time, asset.market)}比）；股票卡片是最近一天的收盤價，時間點不同。下面的指標狀態用 {asOfCompletedBar(prev.time, asset.market)}算。
+          {asset.market === 'crypto' ? BTC_NO_CLOSE_NOTE : ''}
         </div>
       )}
       {yearChg !== null && (
@@ -202,7 +204,7 @@ function IndicatorStates({ asset, series }: { asset: AssetConfig; series: AssetS
     <div>
       {live && lastDone && (
         <p className="mb-3 text-xs leading-relaxed text-muted">
-          下面的指標狀態用最後一根已收盤的日 K（{fmtDate(lastDone.time)}）算；今天還沒收盤的即時價格只顯示在上面的價格卡，收盤之後才會算進來。
+          下面的指標狀態用最後一根{completedBarsWord(asset.market)}（{fmtDate(lastDone.time)}）算；今天還沒結束的即時價格只顯示在上面的價格卡，{asset.market === 'crypto' ? '這根日 K 結束之後（台北 08:00）才會算進來' : '收盤之後才會算進來'}。
         </p>
       )}
       {summary && (
@@ -213,7 +215,7 @@ function IndicatorStates({ asset, series }: { asset: AssetConfig; series: AssetS
           </p>
           {summary.volume && <p className="mt-1 text-sm leading-relaxed text-fg">{summary.volume}</p>}
           <p className="mt-1 text-xs leading-relaxed text-muted">
-            照上面「意見不一致時先看哪一個」的規則自動寫的，用 {lastDone ? fmtDate(lastDone.time) : '最後一根已收盤 K 棒'} 的收盤算：只算「趨勢」類（{all.filter((x) => x.def.category === 'trend' && x.d).length} 個）和「動能／擺盪」類（
+            照上面「意見不一致時先看哪一個」的規則自動寫的，用 {lastDone ? asOfCompletedBar(lastDone.time, asset.market) : completedBarsWord(asset.market)}算：只算「趨勢」類（{all.filter((x) => x.def.category === 'trend' && x.d).length} 個）和「動能／擺盪」類（
             {all.filter((x) => x.def.category === 'momentum' && x.d).length} 個）指標現在的標籤，每個算一票、不分剛翻轉還是翻轉很久；趨勢類要過半數同方向才算「有方向」。量能類只列出來參考，波動、價位這幾類不算進來。跳空缺口、島狀、一字漲跌停不會讓綜合判斷打折：它只數標籤；圖表頁說的「缺口要打折看」沒有固定幾折，意思是不要只憑那個缺口下結論。名稱用簡稱，對應下面清單裡每個指標名稱後面括號裡的簡稱。這是教科書的分法，不是買賣建議。
           </p>
         </div>

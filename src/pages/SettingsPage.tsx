@@ -19,7 +19,7 @@ function lagDays(last: string | null, fetchedAt: string): number | null {
   return Number.isFinite(ms) ? Math.floor(ms / 86400000) : null;
 }
 
-/** 比特幣：網站上的檔案只到最後一根已收盤的日 K，瀏覽器另外用幣安的即時資料補上之後的 K 棒 */
+/** 比特幣：網站上的檔案只到最後一根已結束的日 K，瀏覽器另外用幣安的即時資料補上之後的 K 棒 */
 function LiveNote({ assetId, fileLast }: { assetId: string; fileLast: string }) {
   const state = useAsset(assetId);
   if (state.status !== 'ready') return null;

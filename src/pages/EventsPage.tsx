@@ -21,7 +21,7 @@ import {
 } from '../backtest/eventStudy';
 import { MIN_TRADES, prepareStrategies } from '../backtest/rank';
 import { defaultCosts } from '../backtest/strategies';
-import { EVENT_GROUP_LABELS, REGIME_LABELS, REGIME_RULE, UPCOMING_FOMC, eventsFor, fedUpperAt, regimeAt, type EventGroup } from '../data/events';
+import { EVENT_GROUP_LABELS, HALVING_NOTE, REGIME_LABELS, REGIME_RULE, UPCOMING_FOMC, eventsFor, fedUpperAt, regimeAt, type EventGroup } from '../data/events';
 import { fmtDate, fmtNum, fmtPct, signClass } from '../data/format';
 import { useAsset, useExtra } from '../data/load';
 import { completedLength } from '../data/parse';
@@ -40,7 +40,8 @@ export function EventsPage() {
 
   return (
     <div>
-      <PageTitle sub="把聯準會利率決策（FOMC）、美國選舉、比特幣減半等大事放到價格上：事件前後通常怎麼走？不同的利率環境下，哪些策略比較好用？">回測</PageTitle>
+      <PageTitle sub="把聯準會利率決策（FOMC）、美國選舉、比特幣減半等大事放到價格上：事件前後怎麼走？不同的利率環境下，哪些策略比較好用？">回測</PageTitle>
+      <p className="text-xs leading-relaxed text-muted">{HALVING_NOTE}</p>
       <BacktestTabs active="events" assetId={asset.id} />
       <div className="mb-4">
         <AssetTabs value={asset.id} onChange={(id) => go({ asset: id })} />

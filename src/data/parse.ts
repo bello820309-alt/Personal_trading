@@ -1,3 +1,4 @@
+import { priceKindLabel } from './barWords';
 import type { AssetDataFile, AssetSeries, Candle } from './types';
 
 /** 把欄位陣列格式轉成 K 棒陣列 */
@@ -32,7 +33,7 @@ export function completedCandles(series: AssetSeries): Candle[] {
   return n === series.candles.length ? series.candles : series.candles.slice(0, n);
 }
 
-/** 價格卡上的價格是「收盤價」還是盤中的「目前價格」 */
-export function priceLabel(series: AssetSeries): '收盤價' | '目前價格' {
-  return series.meta.lastBarComplete ? '收盤價' : '目前價格';
+/** 價格卡上的價格標籤：盤中是「目前價格」；股票走完是「收盤價」，比特幣是「日 K 結束價」 */
+export function priceLabel(series: AssetSeries): string {
+  return priceKindLabel(series);
 }

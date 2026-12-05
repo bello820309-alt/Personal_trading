@@ -1,4 +1,5 @@
-import type { AssetConfig } from '../config/assets';
+import type { AssetConfig, Market } from '../config/assets';
+import { asOfCompletedBar, completedPriceWord } from '../data/barWords';
 import { fmtDate, fmtNum, fmtPct, fmtPrice } from '../data/format';
 import {
   LEAN_LABELS,
@@ -76,20 +77,21 @@ export function inputRows(reading: Reading, asset: AssetConfig): InputRow[] {
     analog3m: sc('analog3m'),
   };
   const band = pct0(RULE.ma200Band);
+  const priceWord = completedPriceWord(asset.market, true);
   const rows: InputRow[] = [
     {
       key: 'ma200',
       title: '價格和 200 日均線',
-      value: `收盤 ${px(r.close)}，200 日均線 ${px(ma)}（${fmtPct(dist, 1)}）`,
+      value: `${priceWord} ${px(r.close)}，200 日均線 ${px(ma)}（${fmtPct(dist, 1)}）`,
       says:
         s.ma200 > 0
           ? `價格高出長期均線 ${band} 以上，長期趨勢偏強，記 +1`
           : s.ma200 < 0
             ? `價格低於長期均線 ${band} 以上，長期趨勢偏弱，記 −1`
             : `價格和長期均線相差不到 ${band}，長期趨勢不明顯，記 0`,
-      why: '200 日均線是過去 200 天收盤價的平均，用來看長期的方向；價格在它上方或下方，代表最近的價格比長期平均貴或便宜。',
+      why: `200 日均線是過去 200 天${priceWord}的平均，用來看長期的方向；價格在它上方或下方，代表最近的價格比長期平均貴或便宜。`,
       score: s.ma200,
-      flip: `${ladder(s.ma200, '收盤價', px(ma * (1 + RULE.ma200Band)), px(ma * (1 - RULE.ma200Band)))}（均線每天也會動）`,
+      flip: `${ladder(s.ma200, priceWord, px(ma * (1 + RULE.ma200Band)), px(ma * (1 - RULE.ma200Band)))}（均線每天也會動）`,
     },
     {
       key: 'slope',
@@ -145,7 +147,7 @@ export function inputRows(reading: Reading, asset: AssetConfig): InputRow[] {
             : `比高點低 ${pct0(-RULE.ddNear)}～${pct0(-RULE.ddDeep)}，記 0`,
       why: '從最高點跌了多少，看目前處在高檔還是已經大幅回落。這是描述現況，不是預測還會不會跌。',
       score: s.drawdown,
-      flip: ladder(s.drawdown, '收盤價', px(r.ath * (1 + RULE.ddNear)), px(r.ath * (1 + RULE.ddDeep))),
+      flip: ladder(s.drawdown, priceWord, px(r.ath * (1 + RULE.ddNear)), px(r.ath * (1 + RULE.ddDeep))),
     },
     {
       key: 'analog1m',
@@ -211,8 +213,8 @@ export interface Headline {
   check: string;
 }
 
-export function headline(reading: Reading, validation: ValidationResult | null, name: string): Headline {
-  const main = `截至 ${fmtDate(reading.raw.date)} 收盤，用這套規則看，${name}目前是「${LEAN_LABELS[reading.lean]}」（${reading.inputs.length} 項合計 ${sgn(reading.total)} 分；≥ +${RULE.threshold} 偏多、≤ −${RULE.threshold} 偏空）。`;
+export function headline(reading: Reading, validation: ValidationResult | null, name: string, market: Market = 'crypto'): Headline {
+  const main = `截至 ${asOfCompletedBar(reading.raw.date, market)}，用這套規則看，${name}目前是「${LEAN_LABELS[reading.lean]}」（${reading.inputs.length} 項合計 ${sgn(reading.total)} 分；≥ +${RULE.threshold} 偏多、≤ −${RULE.threshold} 偏空）。`;
   if (!validation) return { main, check: '過去的資料不夠，還沒辦法驗證這套規則。' };
   const o = overallVerdict(validation);
   const years = `${fmtDate(validation.from)}～${fmtDate(validation.to)}`;

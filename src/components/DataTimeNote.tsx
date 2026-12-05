@@ -1,3 +1,4 @@
+import { asOfCompletedBar, marketOfSeries } from '../data/barWords';
 import { fmtClock, fmtDate, fmtDateTime } from '../data/format';
 import type { AssetSeries } from '../data/types';
 
@@ -35,10 +36,15 @@ export function DataTimeNote({ series, compact }: { series: AssetSeries; compact
     );
   }
   if (!last) return null;
+  const market = marketOfSeries(series);
   return (
     <span>
-      {series.meta.lastBarComplete ? `${fmtDate(last.time)} 收盤` : `${fmtDate(last.time)} 盤中的目前價格（尚未收盤）`}
-      {compact ? '' : '・每天收盤後更新'}
+      {series.meta.lastBarComplete
+        ? asOfCompletedBar(last.time, market, true)
+        : market === 'crypto'
+          ? `${fmtDate(last.time)} 還沒結束的目前價格`
+          : `${fmtDate(last.time)} 盤中的目前價格（尚未收盤）`}
+      {compact ? '' : market === 'crypto' ? '' : '・每天收盤後更新'}
     </span>
   );
 }

@@ -66,7 +66,7 @@ export function AnalystModel({ data }: { data: AnalystData }) {
         <p className="mt-2 text-sm leading-relaxed text-fg">{model.about}</p>
         <p className="mt-2 text-xs leading-relaxed text-muted">
           方法庫從 {model.videos.filter((v) => !v.excluded).length} 支影片（{md(model.videos[0]!.date)}～{md(model.videos[model.videos.length - 1]!.date)}）萃取，{model.rules.length} 條（使用中 {count('active')}、待驗證 {count('unverified')}、已被取代 {count('superseded')}）・推論快照 {model.snapshots.length} 份・新影片對照{' '}
-          {model.comparisons.length} 次。「他說的和我們推的一不一致」和「市場實際怎麼走」分開評：實際走勢用本站的收盤資料自動判斷。
+          {model.comparisons.length} 次。「他說的和我們推的一不一致」和「市場實際怎麼走」分開評：實際走勢用本站的日 K 資料自動判斷（比特幣沒有收盤，用台北 08:00 的日 K 結束價）。
         </p>
         <h3 className="mt-4 text-sm font-semibold text-fg">
           最新的推論：快照 {latest.id}（{md(latest.createdAt.slice(0, 10))}）
