@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-05T10:05:00+08:00",
+  "updatedAt": "2026-12-05T12:20:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -396,6 +396,16 @@
       "videoId": "RXdyoj1V_mA",
       "date": "2026-12-04",
       "title": "Bitcoin: Guess Who Just Woke Up"
+    },
+    {
+      "videoId": "kSEUoL-VPI4",
+      "date": "2026-12-01",
+      "title": "Bitcoin and Thematic ETFs"
+    },
+    {
+      "videoId": "SFkr4lFrZuk",
+      "date": "2026-12-04",
+      "title": "\"If Bitcoin Does This, Then It's An Un-investable Asset?\""
     }
   ],
   "rules": [
@@ -678,6 +688,12 @@
           "videoId": "RXdyoj1V_mA",
           "date": "2026-12-04",
           "note": "說正在投降螺旋，但「不代表低點已經在這裡」；2022 年先在 11 月初見低、再稍微更低，2018、2014/15 也是低點附近還有一段",
+          "how": "read"
+        },
+        {
+          "videoId": "kSEUoL-VPI4",
+          "date": "2026-12-01",
+          "note": "說 ETF 流向如果約 30～40 天後止穩回升（約 12 月底～1 月上旬），會和四年週期對得上；第四季歷史上偏弱",
           "how": "read"
         }
       ]
@@ -1346,6 +1362,12 @@
           "videoId": "No0vAtraNq0",
           "date": "2026-12-04",
           "note": "比特幣約 51,500 跌破實現價格（他說約 52,870）；2014、2018、2022 年底都跌破過",
+          "how": "read"
+        },
+        {
+          "videoId": "SFkr4lFrZuk",
+          "date": "2026-12-04",
+          "note": "短片：比特幣每次空頭都跌到實現價格、也都跌到平衡價格，這是它一直以來的走法，不代表資產壞掉",
           "how": "read"
         }
       ]
@@ -2925,6 +2947,12 @@
           "videoId": "7Y5evXvChrM",
           "date": "2026-12-04",
           "note": "回顧一個月前警告過 Anthropic 上市前後比特幣會跌；現在大家都在談，已經不是下一個要看的東西，改看政府關門",
+          "how": "read"
+        },
+        {
+          "videoId": "kSEUoL-VPI4",
+          "date": "2026-12-01",
+          "note": "SpaceX、Anthropic 上市前約 50 天 ETF 流向先走平再往下；明年 OpenAI 上市可能再吸走資金，是比特幣可能第三年落後標普的原因之一",
           "how": "read"
         }
       ]
@@ -4859,6 +4887,12 @@
           "date": "2026-12-03",
           "note": "最近幾週每天流出好幾億美元，看不出賣壓用完；SpaceX 上市前也有類似流出",
           "how": "read"
+        },
+        {
+          "videoId": "kSEUoL-VPI4",
+          "date": "2026-12-01",
+          "note": "主題型 ETF 的角度：ETF 持有量 2025 年 10 月見高、之後高點越來越低，11 月幾乎天天流出（例如 11/2 約 3.98 億、11/27 約 3.27 億美元）；2024 年比特幣贏標普約 79% 可以說是 ETF 流入撐起來的，現在變逆風",
+          "how": "read"
         }
       ]
     },
@@ -5892,6 +5926,113 @@
       "newMethods": [
         "大戶活動分數要和爆量、四年週期低點「共振」才算數：2018、2022 年約 0.9、2014/15 年約 0.88 都在低點附近，但 2022 年 1 月和 2026 年 2 月分數高也沒標出低點"
       ]
+    },
+    {
+      "id": "cmp-2026-12-05-kSEUoL-VPI4",
+      "date": "2026-12-05",
+      "videoId": "kSEUoL-VPI4",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "沒有說會再破底、也沒有價位；他說 ETF 流向從順風變逆風、目前還在流出，走勢和 SpaceX 上市前很像但更差，方向和「再創新低」一致。本站資料到 12/3 已跌破 55,149（說對了）。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "沒提實現價格。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "沒提升息對照。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "沒提從高點跌多少或價位。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "沒有說低點的時間；他說 ETF 流向如果約 30～40 天後（約 12 月底～1 月上旬）止穩回升，會和四年週期對得上，也說 2027 年初可能反彈。時間上和「1/15 前見低」接近，但他講的是資金流、而且只是「可能」。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "沒提 82,800；他說 2027 年初可能反彈，但沒有說到哪裡。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "只把標普 500 當比較基準，說明年標普可能比比特幣好；沒提 12 月美股會不會破低。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "沒提美股跌幅。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "etf-flows",
+        "ipo-liquidity",
+        "midterm-lows"
+      ],
+      "newMethods": [
+        "主題型 ETF 推出時代表那個產業已經領先很久，推出後接著一段相對大盤落後（QQQ 1999 年推出後連三年落後標普；比特幣 2024 年現貨 ETF 推出後 2025、2026 年落後標普）"
+      ]
+    },
+    {
+      "id": "cmp-2026-12-05-SFkr4lFrZuk",
+      "date": "2026-12-05",
+      "videoId": "SFkr4lFrZuk",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "沒說會再破底；他說空頭跌到實現價格、平衡價格是歷史重演、「條件都在了」，方向一致，但沒有價位或期限。本站資料到 12/3 已跌破 55,149（說對了）。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "說比特幣每次空頭都會跌到實現價格，這次也是歷史重演。本站資料 12/3 最低 50,785 已碰到 52,970（說對了）。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "沒提升息對照。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "說每次空頭也都跌到平衡價格（他 12/3 說約 37,000，接近 37,860），但這支短片沒有價位和期限，也沒說這次一定會到。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "沒提低點時間。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "沒提 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "沒提美股。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "沒提美股。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "realized-price"
+      ]
     }
   ],
   "changelog": [
@@ -6066,6 +6207,26 @@
         "metals-lead",
         "narrative-follows-price",
         "risk-dca"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "type": "rule",
+      "what": "新影片 kSEUoL-VPI4（2026-12-01「Bitcoin and Thematic ETFs」，原本會員限定、12/5 公開）和快照 v3 的 8 個預測對照：一致 0、部分一致 2、沒提到 6、不一致 0，不用出新快照。方法庫 3 條規則加上這支的出處（how: read）。他用的「主題型 ETF 推出後相對大盤落後」先記在對照的 newMethods，之後的影片再用到才加規則。",
+      "why": "例行整理新影片（會員限定轉公開）。",
+      "rules": [
+        "etf-flows",
+        "ipo-liquidity",
+        "midterm-lows"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "type": "rule",
+      "what": "新影片 SFkr4lFrZuk（2026-12-04 短片「If Bitcoin Does This, Then It's An Un-investable Asset?」）和快照 v3 的 8 個預測對照：一致 1、部分一致 2、沒提到 5、不一致 0，不用出新快照。realized-price 規則加上這支的出處（how: read）。",
+      "why": "例行整理新影片（Shorts 短片）。",
+      "rules": [
+        "realized-price"
       ]
     }
   ]
