@@ -2,7 +2,7 @@
 
 網站的「分析師追蹤」頁（`#/analysts`）記錄追蹤的分析師在 YouTube 影片裡說了什麼，之後用本站的收盤資料對照說得準不準。
 
-逐字稿由排程在台北時間每天 8、12、16、20、23 點檢查新片，自動抓取並推進私人 repo，再由維護者整理進這個公開 repo。完整逐字稿只留在私人 repo。
+逐字稿由排程在台北時間每天 2:00、6:30、12:00、16:00、20:00檢查新片，自動抓取並推進私人 repo，再由維護者整理進這個公開 repo。完整逐字稿只留在私人 repo。
 
 ## 資料在哪裡
 
@@ -18,7 +18,7 @@
 
 ## 逐字稿從哪裡來
 
-**主要來源：私人 repo `bello820309-alt/ben-cowen-transcripts`。** 排程在台北時間每天 8、12、16、20、23 點檢查 Benjamin Cowen 頻道有沒有新的公開影片；有就抓英文字幕，推到那個 repo 的 `transcripts/`，檔名 `YYYY-MM-DD_<youtubeId>.en.txt`（日期是 YouTube 的 UTC 上傳日）。那個 repo 的 `PROCESSED.md` 記錄哪些已經寫進 `benjamin-cowen.json`（已處理）、哪些還沒（待處理）。
+**主要來源：私人 repo `bello820309-alt/ben-cowen-transcripts`。** 排程在台北時間每天 2:00、6:30、12:00、16:00、20:00檢查 Benjamin Cowen 頻道有沒有新的公開影片；有就抓英文字幕，推到那個 repo 的 `transcripts/`，檔名 `YYYY-MM-DD_<youtubeId>.en.txt`（日期是 YouTube 的 UTC 上傳日）。那個 repo 的 `PROCESSED.md` 記錄哪些已經寫進 `benjamin-cowen.json`（已處理）、哪些還沒（待處理）。
 
 - 對照 `benjamin-cowen.json` 的 `notes[].videoId`，`transcripts/` 裡還沒寫進去的就照下面「收到逐字稿之後」整理。上傳時間用 `benjamin-cowen.videos.json` 的 `published`。
 - 會員限定的影片會先記下來，但會員限定期間不整理；轉成公開、有字幕之後，就和其他影片一樣整理（例如 HqfuQ7TZhDM、No0vAtraNq0）。
@@ -54,7 +54,7 @@ GitHub Actions 讀 YouTube 影片頁、字幕時，會被要求「登入以確�
 
 ## 每天的回報
 
-排程在台北時間每天 8、12、16、20、23 點檢查新片。有新的公開影片就抓字幕、推進私人 repo、整理筆記與方法模型並 push；沒有新片就不發訊。推之前一定先 `git pull --rebase`，`comparisons` 每支影片只能有一筆，測試會擋重複。可用 `npm run -s analysts -- --since <上次檢查的時間>` 列出每個預測的狀態和這段時間的新影片（判斷方式和網頁一樣）。
+排程在台北時間每天 2:00、6:30、12:00、16:00、20:00檢查新片。有新的公開影片就抓字幕、推進私人 repo、整理筆記與方法模型並 push；沒有新片就不發訊。推之前一定先 `git pull --rebase`，`comparisons` 每支影片只能有一筆，測試會擋重複。可用 `npm run -s analysts -- --since <上次檢查的時間>` 列出每個預測的狀態和這段時間的新影片（判斷方式和網頁一樣）。
 
 ## 新增分析師
 
