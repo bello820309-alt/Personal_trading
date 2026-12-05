@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-04T21:37:22.423Z",
+ "fetchedAt": "2026-12-05T01:47:47.044Z",
  "videos": [
+  {
+   "id": "RXdyoj1V_mA",
+   "title": "Bitcoin: Guess Who Just Woke Up",
+   "published": "2026-12-04T23:14:51.000Z"
+  },
+  {
+   "id": "SFkr4lFrZuk",
+   "title": "\"If Bitcoin Does This, Then It's An Un-investable Asset?\"",
+   "published": "2026-12-04T23:00:58.000Z",
+   "short": true
+  },
   {
    "id": "7Y5evXvChrM",
    "title": "Bitcoin Capitulation LIVE SHOW!",
