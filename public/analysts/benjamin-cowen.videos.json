@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-05T01:47:47.044Z",
+ "fetchedAt": "2026-12-05T19:15:00.708Z",
  "videos": [
+  {
+   "id": "pYsCzyWm0qs",
+   "title": "Why a Bitcoin Rally Is Key to Altcoin Season",
+   "published": "2026-12-05T16:42:01.000Z",
+   "short": true
+  },
+  {
+   "id": "BJFIUuAHshU",
+   "title": "The Altcoin Reckoning Grand Finale",
+   "published": "2026-12-05T13:08:48.000Z"
+  },
   {
    "id": "RXdyoj1V_mA",
    "title": "Bitcoin: Guess Who Just Woke Up",
