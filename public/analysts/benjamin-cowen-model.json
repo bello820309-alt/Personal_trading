@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-06T01:57:00+08:00",
+  "updatedAt": "2026-12-06T06:31:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -416,6 +416,11 @@
       "videoId": "pYsCzyWm0qs",
       "date": "2026-12-05",
       "title": "Why a Bitcoin Rally Is Key to Altcoin Season"
+    },
+    {
+      "videoId": "2dQr6DTwdho",
+      "date": "2026-12-05",
+      "title": "Bitcoin Capitulation Volume Crescendo"
     }
   ],
   "rules": [
@@ -710,6 +715,12 @@
           "videoId": "BJFIUuAHshU",
           "date": "2026-12-05",
           "note": "說山寨幣可能繼續跌的原因是比特幣再往下找四年週期低點；比特幣見底反彈時可能先贏山寨幣，之後某個第四季流動性回到比特幣",
+          "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說 2022 年期中選舉年第四季爆量見底；這次的低點可能是四年週期低點，時間在幾天到幾週內",
           "how": "read"
         }
       ]
@@ -1385,6 +1396,12 @@
           "date": "2026-12-04",
           "note": "短片：比特幣每次空頭都跌到實現價格、也都跌到平衡價格，這是它一直以來的走法，不代表資產壞掉",
           "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說比特幣已跌破實現價格，接近更下面的平衡價格（已經跌到約 41k）",
+          "how": "read"
         }
       ]
     },
@@ -1492,6 +1509,12 @@
           "date": "2026-12-04",
           "note": "介紹團隊做的「大戶活動分數」（約 0.6）；過去三次四年週期低點（2014/15、2018、2022）這個分數都衝到約 0.9，現在還沒到；2 月到 0.7 沒標出低點，要和爆量、四年週期低點同時出現才算",
           "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "大戶活動從約 0.6 升到約 0.72，過去大底約在 0.9（2018 年碰到 0.9 時約 3,400、最低約 3,100）；鏈上風險約 0.08，過去週期低點在 0.1 以下（2022 年約 0.07）",
+          "how": "read"
         }
       ]
     },
@@ -1567,6 +1590,12 @@
           "videoId": "RXdyoj1V_mA",
           "date": "2026-12-04",
           "note": "說成交量開始上升，過去主要低點都伴隨爆量，現在是「可能在爆量下投降」的階段；2018、2022、2014/15 年底都有大量成交",
+          "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說狂熱或冷漠的頂部都會在爆量時見底（2018、2022 年第四季、2015 年初）；這週週成交量在收盤前就超過 2 月那週，他說這是他要找的爆量",
           "how": "read"
         }
       ]
@@ -1967,6 +1996,12 @@
           "date": "2026-12-04",
           "note": "拿 2018、2022、2014/15 三次四年週期低點對照大戶活動分數和成交量，2026 年對應的位置是分數約 0.6、還沒到 0.9",
           "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "拿 2018 年對照：底部前低量、最後爆量；美股修正像 2018 年；2018 年大戶指標 0.9 時離低點約一週",
+          "how": "read"
         }
       ]
     },
@@ -2251,6 +2286,12 @@
           "date": "2026-12-04",
           "note": "說白銀和黃金的走法（2 月低點、夏天低點、守不住支撐、直接下跌）比特幣現在在重演，「白銀早就告訴你比特幣會怎麼走」",
           "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說比特幣走勢像白銀，白銀約在 38 見底，所以比特幣跌到 3 萬～4 萬不意外",
+          "how": "read"
         }
       ]
     },
@@ -2433,6 +2474,12 @@
           "videoId": "HqfuQ7TZhDM",
           "date": "2026-12-03",
           "note": "那斯達克在漲、比特幣卻漲不動；那斯達克一跌就是比特幣大跌的訊號",
+          "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說美股和那斯達克正在修正，像 2018 年，也推著比特幣往下",
           "how": "read"
         }
       ]
@@ -3530,6 +3577,12 @@
           "date": "2026-12-04",
           "note": "說大約每 4 年就有一個讓人信服的下跌說法（這次是「AI 會殺死這個產業」），整年不相信空頭的人最後賣出才造成崩盤",
           "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說 AI 威脅的說法是讓多頭賣出比特幣的完美故事；他預期一兩年後回頭看，會記得大家以為 AI 會殺死加密貨幣的時候",
+          "how": "read"
         }
       ]
     },
@@ -4290,6 +4343,12 @@
           "date": "2026-12-05",
           "note": "拿 2019 年對照：比特幣反彈、在冷漠中見頂、資金沒有輪動到山寨幣，之後 2020 年衰退山寨幣市值創新低",
           "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說冷漠的頂部也會以爆量投降見底，不會因為頂部冷漠就沒有爆量低點",
+          "how": "read"
         }
       ]
     },
@@ -4573,6 +4632,12 @@
           "videoId": "HqfuQ7TZhDM",
           "date": "2026-12-03",
           "note": "美元已到 105，目標 105～106；期中選舉年美元走強",
+          "how": "read"
+        },
+        {
+          "videoId": "2dQr6DTwdho",
+          "date": "2026-12-05",
+          "note": "說美元指數漲向 105～106，2022 年比特幣低點出現在美元碰到這附近之後",
           "how": "read"
         }
       ]
@@ -6190,6 +6255,70 @@
         "btc-dominance",
         "liquidity"
       ]
+    },
+    {
+      "id": "cmp-2026-12-06-2dQr6DTwdho",
+      "date": "2026-12-06",
+      "videoId": "2dQr6DTwdho",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "說比特幣正在爆量投降、已跌到約 41k，也說可能再跌到 3 萬～4 萬；和「再創新低」一致。本站資料 12/3 已跌破 55,149（說對了）。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "說比特幣已經跌破實現價格；和這個預測一致。他的實現價格數字和本站 11/28 的 52,970 不一定相同。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "沒提第一次升息之後的對照。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "說比特幣跌到 3 萬～4 萬美元他不會意外（走勢像白銀），37,860 在這個區間內；但他是說「有可能」，不是主要預期。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "說現在在見底的時間窗內，低點在幾天到幾週內，可能是四年週期低點；和「低點在 1/15 前」一致，沒有說確切日期。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "沒提 82,800；只說 2027 年打算轉成多頭心態，沒有說 1/15 前會漲到哪裡。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "說美股和那斯達克正在修正、像 2018 年；方向一致，但沒說會不會跌破 11/20 低點。本站資料 VOO 快照後最低 667.06（12/4），還沒碰到。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "沒提美股跌幅。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "capitulation-volume",
+        "onchain-risk",
+        "realized-price",
+        "midterm-lows",
+        "analog-2018",
+        "dxy-midterm",
+        "stocks-lead",
+        "metals-lead",
+        "apathetic-top",
+        "narrative-follows-price"
+      ],
+      "newMethods": [
+        "平衡價格（balance price）：他說在實現價格下面，當作更低的參考價位",
+        "大戶活動指標到 0.9 和爆量同時出現，當作四年週期低點的確認（2018 年碰到 0.9 時離低點約一週）"
+      ]
     }
   ],
   "changelog": [
@@ -6406,6 +6535,24 @@
       "rules": [
         "btc-dominance",
         "liquidity"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "type": "rule",
+      "what": "新影片 2dQr6DTwdho（2026-12-05「Bitcoin Capitulation Volume Crescendo」）和快照 v3 的 8 個預測對照：一致 3、部分一致 2、沒提到 3、不一致 0，不用出新快照。方法庫 10 條規則加上這支的出處（how: read）。他提到的「平衡價格」和「大戶活動 0.9＋爆量」先記在對照的 newMethods，之後的影片再用到才加規則。",
+      "why": "例行整理新影片。",
+      "rules": [
+        "capitulation-volume",
+        "onchain-risk",
+        "realized-price",
+        "midterm-lows",
+        "analog-2018",
+        "dxy-midterm",
+        "stocks-lead",
+        "metals-lead",
+        "apathetic-top",
+        "narrative-follows-price"
       ]
     }
   ]
