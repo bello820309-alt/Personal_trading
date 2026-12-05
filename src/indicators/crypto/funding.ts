@@ -51,7 +51,16 @@ export const fundingIndicator: IndicatorDef<FundingParams> = {
   },
   describe(candles, r, p) {
     const x = freshLast(getLine(r, 'avg'), candles.length);
-    if (x === null) return staleSummary(getLine(r, 'funding'), candles, FUNDING_STALE_REASON, r.dataEnd);
+    if (x === null) {
+      return (
+        staleSummary(getLine(r, 'funding'), candles, FUNDING_STALE_REASON, r.dataEnd) ?? {
+          tone: 'neutral',
+          stale: true,
+          headline: '暫無資料',
+          detail: '還沒有資金費率資料，網站更新行情時會再抓。這裡不顯示數字，避免看出錯的值。',
+        }
+      );
+    }
     const v = `${fmtNum(x, 3)}%`;
     // 過去到過這麼極端之後怎麼走：用資料算，不憑印象
     const avg = getLine(r, 'avg');

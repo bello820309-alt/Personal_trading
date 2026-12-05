@@ -1,6 +1,8 @@
 import { deflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
+  BINANCE_FUNDING_API_BASES,
+  binanceFundingApiUrl,
   dailyAverage,
   mergeDaily,
   monthsBetween,
@@ -98,6 +100,28 @@ describe('資金費率', () => {
     ]);
     expect(dailyAverage(pts).t).toEqual(['2024-01-01']);
     expect(parseBinanceFundingApi({ code: 0, msg: 'restricted' } as unknown as unknown[])).toEqual([]);
+  });
+
+  it('www.binance.com 同一支 API 多一個 rateType 欄位時，仍算出和官方一致的日平均', () => {
+    // 2026-11-30 三筆，數字來自幣安官方 API；日平均應等於本站月檔同一天的 0.0000513667
+    const pts = parseBinanceFundingApi([
+      { symbol: 'BTCUSDT', fundingTime: 1795996800000, fundingRate: '0.00006536', markPrice: '59985.82', rateType: 'Regular' },
+      { symbol: 'BTCUSDT', fundingTime: 1796025600000, fundingRate: '0.00004908', markPrice: '59000', rateType: 'Regular' },
+      { symbol: 'BTCUSDT', fundingTime: 1796054400000, fundingRate: '0.00003966', markPrice: '58000', rateType: 'Regular' },
+    ]);
+    const day = dailyAverage(pts);
+    expect(day.t).toEqual(['2026-11-30']);
+    expect(Number(day.v[0]!.toPrecision(6))).toBe(0.0000513667);
+  });
+
+  it('幣安資金費率 API：美國會被擋時改走 www.binance.com', () => {
+    expect([...BINANCE_FUNDING_API_BASES]).toEqual([
+      'https://fapi.binance.com/fapi/v1/fundingRate',
+      'https://www.binance.com/fapi/v1/fundingRate',
+    ]);
+    expect(binanceFundingApiUrl(BINANCE_FUNDING_API_BASES[1], 1795996800000)).toBe(
+      'https://www.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1795996800000&limit=1000',
+    );
   });
   it('Coin Metrics 的格式', () => {
     const pts = parseCoinMetricsFunding([{ market: 'binance-BTCUSDT-future', time: '2024-01-01T08:00:00.000000000Z', rate: '0.0001' }]);

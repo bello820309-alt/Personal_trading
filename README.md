@@ -89,7 +89,7 @@
 - 資料存在 `public/data/*.json`，每次更新都會 commit，所以可以追蹤歷史。
 - **比特幣的額外資料**（`public/data/BTC_extra.json`，每天和行情一起更新，任何一項失敗都保留上一版）：
   - 恐懼貪婪指數：[alternative.me](https://alternative.me/crypto/fear-and-greed-index/)（2018 年起）
-  - 資金費率：[幣安公開資料](https://data.binance.vision/)的 BTCUSDT 永續合約月檔（2020 年起；每個月初補上上個月。幣安的 API 會擋美國的伺服器，所以不直接呼叫）
+  - 資金費率：[幣安公開資料](https://data.binance.vision/)的 BTCUSDT 永續合約月檔（2020 年起），這個月尚未入檔的部分在更新行情時用幣安官方 API（`www.binance.com/fapi/v1/fundingRate`，與 fapi 同一份數字）補上。`fapi.binance.com` 在美國會回 HTTP 451，所以不走那個網域。
   - 活躍地址數、交易筆數、算力、MVRV：[Coin Metrics 社群版 API](https://docs.coinmetrics.io/packages/coin-metrics-community-data)（免費、限非商業用途）
   - 合約爆倉量的歷史資料幾乎都要付費（例如 CoinGlass API），目前沒有收錄。
 - **美元兌新台幣匯率**（`public/data/USDTWD.json`，Yahoo 代號 `TWD=X`，2010 年起每天的收盤匯率）：給 AI 模擬交易把 VOO、比特幣換算成台幣。和行情一起更新，失敗時保留上一版，只顯示警告。

@@ -22,9 +22,9 @@ export function freshLast(values: Series, n: number, maxLagBars = 7): number | n
   return last.value;
 }
 
-/** 資金費率為什麼會停在上個月底 */
+/** 資金費率檔案還沒有最近幾天時，卡片上的說明 */
 export const FUNDING_STALE_REASON =
-  '幣安的資金費率公開檔案一個月一份，那個月過完才有；網站抓資料的伺服器在美國，幣安 API 不回應。瀏覽器會試著直接向幣安補最近幾天，這次沒有補到。';
+  '資金費率在更新行情時一併向幣安抓取並存成檔案。這次檔案還沒有最近幾天的資料，下次更新時會再試。';
 
 /**
  * 資料停更時（最新資料離最後一根 K 棒超過 maxLagBars 根），卡片不要只顯示「—」，

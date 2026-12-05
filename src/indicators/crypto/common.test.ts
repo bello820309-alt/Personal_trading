@@ -30,4 +30,14 @@ describe('比特幣額外資料停更時', () => {
     expect(staleSummary(vals, candles)).toBeNull();
     expect(staleSummary(candles.map(() => null), candles)).toBeNull();
   });
+
+  it('完全沒有資金費率時，卡片寫「暫無資料」，不顯示數字', () => {
+    const def = getIndicator('funding')!;
+    const empty = { extra: { schemaVersion: 1 as const, asset: 'BTC', updatedAt: '', series: {} } };
+    const d = describeOf({ def, params: def.defaults, result: def.compute(candles, def.defaults, empty) }, candles)!;
+    expect(d.headline).toBe('暫無資料');
+    expect(d.stale).toBe(true);
+    expect(d.tone).toBe('neutral');
+    expect(d.detail).toContain('不顯示數字');
+  });
 });

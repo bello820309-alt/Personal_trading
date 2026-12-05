@@ -89,6 +89,19 @@ export function parseBinanceFundingApi(rows: unknown[]): [number, number][] {
   });
 }
 
+/**
+ * 幣安資金費率 API 位址。fapi.binance.com 在美國（GitHub Actions 所在地）會回 HTTP 451；
+ * www.binance.com 是同一支官方 API、同一份數字，美國可以讀。
+ */
+export const BINANCE_FUNDING_API_BASES = [
+  'https://fapi.binance.com/fapi/v1/fundingRate',
+  'https://www.binance.com/fapi/v1/fundingRate',
+] as const;
+
+export function binanceFundingApiUrl(base: string, startTime: number): string {
+  return `${base}?symbol=BTCUSDT&startTime=${startTime}&limit=1000`;
+}
+
 /** Coin Metrics 的資金費率：{ time, rate }，rate 是每一期（通常 8 小時）的費率 */
 export function parseCoinMetricsFunding(rows: unknown[]): [number, number][] {
   return rows.map((r) => {

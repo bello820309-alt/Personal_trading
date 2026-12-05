@@ -4,8 +4,8 @@
  *
  * - 恐懼貪婪指數：alternative.me（免費、不需金鑰，2018 年起）
  * - 資金費率：Coin Metrics 社群版（2026/11 起免費版已不提供）；再用幣安公開資料的月檔（data.binance.vision）。
- *   月檔要那個月過完才有，這個月的部分先試日檔，再試幣安 API（幣安 API 可能會擋美國的伺服器，
- *   GitHub Actions 的伺服器在美國；擋掉就只到上個月底，網站上的卡片會寫「資料停在 …」）
+ *   月檔要那個月過完才有，這個月的部分先試日檔，再試幣安官方 API
+ *   （先 fapi.binance.com，在美國會被擋時改走 www.binance.com，同一份官方數字）。
  * - 鏈上資料：Coin Metrics 社群版 API（免費、不需金鑰，非商業用途）
  *
  * 任何一項抓取或檢查失敗，都保留上一版的那一項資料，不會影響其他項目。
@@ -18,6 +18,8 @@ import {
   dailyAverage,
   mergeDaily,
   monthsBetween,
+  BINANCE_FUNDING_API_BASES,
+  binanceFundingApiUrl,
   parseBinanceFundingApi,
   parseBinanceFundingCsv,
   parseCoinMetrics,
@@ -152,7 +154,7 @@ async function fetchFunding(prev: DailySeries | null): Promise<Fetched> {
       sources.push('幣安公開資料（data.binance.vision 月檔）');
     }
   }
-  // 月檔只到上個月底：這個月的部分先試幣安公開資料的日檔，再試幣安 API（API 可能擋美國的伺服器）
+  // 月檔只到上個月底：這個月的部分先試幣安公開資料的日檔，再試幣安官方 API
   if (series.t.length) {
     const tail = await fundingTail(series.t[series.t.length - 1]!);
     if (tail) {
@@ -198,25 +200,30 @@ async function fundingTail(after: string): Promise<Fetched | null> {
     return { series: daily, source: '幣安公開資料（日檔）' };
   }
 
-  // 2. 幣安 API：一次最多 1000 筆（每 8 小時一筆，約 333 天）
-  try {
-    const rows = (await get(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=${from}&limit=1000`, 'json')) as unknown[];
-    const s = dailyAverage(parseBinanceFundingApi(rows));
-    // 只用已經過完的日子（今天還沒收完三筆）
-    const done = { t: [] as string[], v: [] as number[] };
-    s.t.forEach((t, i) => {
-      if (Date.parse(`${t}T00:00:00Z`) < today) {
-        done.t.push(t);
-        done.v.push(s.v[i]!);
+  // 2. 幣安官方 API：一次最多 1000 筆（每 8 小時一筆，約 333 天）
+  // fapi 網域在美國會回 451，改試 www.binance.com（同一份官方資料）
+  for (const base of BINANCE_FUNDING_API_BASES) {
+    const host = new URL(base).host;
+    try {
+      const rows = (await get(binanceFundingApiUrl(base, from), 'json')) as unknown[];
+      const s = dailyAverage(parseBinanceFundingApi(rows));
+      // 只用已經過完的日子（今天還沒收完三筆）
+      const done = { t: [] as string[], v: [] as number[] };
+      s.t.forEach((t, i) => {
+        if (Date.parse(`${t}T00:00:00Z`) < today) {
+          done.t.push(t);
+          done.v.push(s.v[i]!);
+        }
+      });
+      if (done.t.length) {
+        console.log(`  · 幣安 API（${host}）：補了 ${done.t.length} 天（到 ${done.t[done.t.length - 1]}）`);
+        return { series: done, source: `幣安 API（${host}，最近幾天）` };
       }
-    });
-    if (done.t.length) {
-      console.log(`  · 幣安 API：補了 ${done.t.length} 天（到 ${done.t[done.t.length - 1]}）`);
-      return { series: done, source: '幣安 API（最近幾天）' };
+      console.log(`  · 幣安 API（${host}）：沒有新的資料`);
+      return null;
+    } catch (e) {
+      console.log(`  · 幣安 API（${host}）無法取得：${describeError(e)}`);
     }
-    console.log('  · 幣安 API：沒有新的資料');
-  } catch (e) {
-    console.log(`  · 幣安 API 無法取得：${describeError(e)}`);
   }
   return null;
 }
