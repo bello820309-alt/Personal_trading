@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-05T06:50:00+08:00",
+  "updatedAt": "2026-12-05T10:05:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -391,6 +391,11 @@
       "videoId": "No0vAtraNq0",
       "date": "2026-12-04",
       "title": "Bitcoin Drops Below the Realized Price"
+    },
+    {
+      "videoId": "RXdyoj1V_mA",
+      "date": "2026-12-04",
+      "title": "Bitcoin: Guess Who Just Woke Up"
     }
   ],
   "rules": [
@@ -667,6 +672,12 @@
           "videoId": "HqfuQ7TZhDM",
           "date": "2026-12-03",
           "note": "年初說的 2 月、夏天低點都出現了，現在找第四季低點，可能拖到 1 月（像 2015 年）",
+          "how": "read"
+        },
+        {
+          "videoId": "RXdyoj1V_mA",
+          "date": "2026-12-04",
+          "note": "說正在投降螺旋，但「不代表低點已經在這裡」；2022 年先在 11 月初見低、再稍微更低，2018、2014/15 也是低點附近還有一段",
           "how": "read"
         }
       ]
@@ -1437,6 +1448,12 @@
           "date": "2026-12-04",
           "note": "鏈上風險快到以前大底的 0.1 以下，還沒到",
           "how": "read"
+        },
+        {
+          "videoId": "RXdyoj1V_mA",
+          "date": "2026-12-04",
+          "note": "介紹團隊做的「大戶活動分數」（約 0.6）；過去三次四年週期低點（2014/15、2018、2022）這個分數都衝到約 0.9，現在還沒到；2 月到 0.7 沒標出低點，要和爆量、四年週期低點同時出現才算",
+          "how": "read"
         }
       ]
     },
@@ -1506,6 +1523,12 @@
           "videoId": "HqfuQ7TZhDM",
           "date": "2026-12-03",
           "note": "過去空頭最後一跌：2014 年約 3 週跌 50%、2018 年約 4～5 週跌 50%、2019 年約 3 週跌 60%",
+          "how": "read"
+        },
+        {
+          "videoId": "RXdyoj1V_mA",
+          "date": "2026-12-04",
+          "note": "說成交量開始上升，過去主要低點都伴隨爆量，現在是「可能在爆量下投降」的階段；2018、2022、2014/15 年底都有大量成交",
           "how": "read"
         }
       ]
@@ -1900,6 +1923,12 @@
           "date": "2026-12-03",
           "note": "2018 年 6,000 地板跌破後到 3,000～4,000，這次是 10 倍；那斯達克今年和 2018 年一樣",
           "how": "read"
+        },
+        {
+          "videoId": "RXdyoj1V_mA",
+          "date": "2026-12-04",
+          "note": "拿 2018、2022、2014/15 三次四年週期低點對照大戶活動分數和成交量，2026 年對應的位置是分數約 0.6、還沒到 0.9",
+          "how": "read"
         }
       ]
     },
@@ -2177,6 +2206,12 @@
           "videoId": "No0vAtraNq0",
           "date": "2026-12-04",
           "note": "比特幣照著白銀走：同樣的低點結構，白銀已經跌到 38",
+          "how": "read"
+        },
+        {
+          "videoId": "RXdyoj1V_mA",
+          "date": "2026-12-04",
+          "note": "說白銀和黃金的走法（2 月低點、夏天低點、守不住支撐、直接下跌）比特幣現在在重演，「白銀早就告訴你比特幣會怎麼走」",
           "how": "read"
         }
       ]
@@ -3445,6 +3480,12 @@
           "date": "2026-12-04",
           "note": "說大家都在找下跌的故事（量子、AI、關門），追著新聞交易會被洗出去；故事是跟著價格來的",
           "how": "read"
+        },
+        {
+          "videoId": "RXdyoj1V_mA",
+          "date": "2026-12-04",
+          "note": "說大約每 4 年就有一個讓人信服的下跌說法（這次是「AI 會殺死這個產業」），整年不相信空頭的人最後賣出才造成崩盤",
+          "how": "read"
         }
       ]
     },
@@ -4304,6 +4345,12 @@
           "videoId": "L62dFZxfjEk",
           "date": "2026-11-24",
           "note": "下半年定期定額，加上風險低的時候多買",
+          "how": "read"
+        },
+        {
+          "videoId": "RXdyoj1V_mA",
+          "date": "2026-12-04",
+          "note": "說定期定額是最好的策略，因為沒有人能買在最低點；不用執著找到最低點",
           "how": "read"
         }
       ]
@@ -5785,6 +5832,66 @@
       "newMethods": [
         "價格／平衡價格的比值一輪比一輪高，平衡價格不要看太死"
       ]
+    },
+    {
+      "id": "cmp-2026-12-05-RXdyoj1V_mA",
+      "date": "2026-12-05",
+      "videoId": "RXdyoj1V_mA",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "說比特幣正在投降螺旋，繼續破底「看起來是相當可能的結果」，但沒有給價位；和「再創新低」同方向。本站資料到 12/3 已跌破 55,149。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "沒提實現價格。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "沒提升息對照。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "沒提跌幅或價位。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "說「不代表低點已經在這裡」，要等大戶活動分數升到約 0.9 並伴隨爆量；沒有給時間窗，沒提 1/15。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "沒提 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "沒提美股。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "沒提美股。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "onchain-risk",
+        "capitulation-volume",
+        "midterm-lows",
+        "analog-2018",
+        "metals-lead",
+        "narrative-follows-price",
+        "risk-dca"
+      ],
+      "newMethods": [
+        "大戶活動分數要和爆量、四年週期低點「共振」才算數：2018、2022 年約 0.9、2014/15 年約 0.88 都在低點附近，但 2022 年 1 月和 2026 年 2 月分數高也沒標出低點"
+      ]
     }
   ],
   "changelog": [
@@ -5944,6 +6051,21 @@
         "apathetic-top",
         "metals-lead",
         "onchain-risk"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "type": "rule",
+      "what": "新影片 RXdyoj1V_mA（12/4「Bitcoin: Guess Who Just Woke Up」）和快照 v3 的 8 個預測對照：一致 1 個（btc-lower-low：他說繼續破底看起來相當可能）、部分一致 0、沒提到 7 個，沒有不一致，不用出新快照。方法庫 7 條規則加上這支的出處（how: read）。他提到的「大戶活動分數」本來就在 onchain-risk 規則裡，這支補上它的組成、目前數值（約 0.6）和三次大底的數值（約 0.9），沒有改變方法，所以不出新快照。",
+      "why": "例行整理新影片。",
+      "rules": [
+        "onchain-risk",
+        "capitulation-volume",
+        "midterm-lows",
+        "analog-2018",
+        "metals-lead",
+        "narrative-follows-price",
+        "risk-dca"
       ]
     }
   ]
