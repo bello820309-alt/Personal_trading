@@ -15,6 +15,7 @@ import {
   LabIcon,
   LogoMark,
   MoreIcon,
+  ReadingIcon,
   RouteIcon,
 } from './icons';
 
@@ -43,6 +44,7 @@ const SETTINGS: NavItem = { to: '/settings', label: '設定與關於', short: '�
 const LEARN_NAV: NavItem[] = [HOME, ROUTE, CHART, LEARN, BACKTEST];
 /** 研究區：進階、參考用的，預設收合 */
 const RESEARCH_NAV: NavItem[] = [
+  { to: '/reading', label: '比特幣綜合判讀', short: '判讀', icon: ReadingIcon, match: (p) => p.startsWith('/reading') },
   { to: '/forecast', label: '走勢預測', short: '預測', icon: ForecastIcon, match: (p) => p.startsWith('/forecast') },
   { to: '/lab', label: 'AI 實驗', short: '實驗', icon: LabIcon, match: (p) => p.startsWith('/lab') },
   { to: '/analysts', label: '分析師追蹤', short: '分析師', icon: AnalystIcon, match: (p) => p.startsWith('/analysts') },

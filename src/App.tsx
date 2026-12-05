@@ -13,6 +13,7 @@ import { RankPage } from './pages/RankPage';
 import { EventsPage } from './pages/EventsPage';
 import { DcaPage } from './pages/DcaPage';
 import { ForecastPage } from './pages/ForecastPage';
+import { ReadingPage } from './pages/ReadingPage';
 import { LabPage } from './pages/LabPage';
 import { AnalystsPage } from './pages/AnalystsPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -33,6 +34,7 @@ const ROUTES: { pattern: string; render: (p: Record<string, string>) => ReactEle
   { pattern: '/backtest/rank', render: () => <RankPage /> },
   { pattern: '/backtest/events', render: () => <EventsPage /> },
   { pattern: '/backtest/dca', render: () => <DcaPage /> },
+  { pattern: '/reading', render: () => <ReadingPage /> },
   { pattern: '/forecast', render: () => <ForecastPage /> },
   { pattern: '/analysts', render: () => <AnalystsPage /> },
   { pattern: '/lab', render: () => <LabPage /> },
