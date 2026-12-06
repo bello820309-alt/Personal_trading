@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-06T12:00:00+08:00",
+  "updatedAt": "2026-12-07T01:55:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -426,6 +426,11 @@
       "videoId": "5q_YyGSPpf8",
       "date": "2026-12-06",
       "title": "Bitcoin On-Chain Indicators are Resetting"
+    },
+    {
+      "videoId": "71R8qEDFxgU",
+      "date": "2026-12-06",
+      "title": "On-Chain Risk This Cycle, Compared To Others"
     }
   ],
   "rules": [
@@ -1537,6 +1542,12 @@
           "videoId": "5q_YyGSPpf8",
           "date": "2026-12-06",
           "note": "綜合鏈上風險約 0.081，和過去每次空頭一樣跌破 0.1；MVRV Z 分數風險約 0.034、MVRV 風險跌破 0.1，Puell 倍數和 RHODL（約 0.24）還沒完全重置",
+          "how": "read"
+        },
+        {
+          "videoId": "71R8qEDFxgU",
+          "date": "2026-12-06",
+          "note": "短片（取自 5q_YyGSPpf8）：綜合鏈上風險約 0.082，上一輪低點約 0.065、更早約 0.01～0.02，說已經在鏈上指標重置的時間窗裡，但不知道重置前還會跌多低",
           "how": "read"
         }
       ]
@@ -6406,6 +6417,57 @@
         "鏈上風險跌破 0.1 之後會在那附近待一段時間（他舉 2018 年 11 月底到 2019 年 2 月、2015 年 1 月到 10 月）",
         "鏈上綜合風險的子指標：MVRV Z、MVRV、Puell 倍數、礦工市值／熱度市值、手續費、終端價格、供給獲利比（RHODL 沒算進去）"
       ]
+    },
+    {
+      "id": "cmp-2026-12-06-71R8qEDFxgU",
+      "date": "2026-12-06",
+      "videoId": "71R8qEDFxgU",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "說已經在鏈上指標重置的時間窗裡，但很難知道重置前還會跌多低；沒有明說會再創新低。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "短片沒提實現價格。本站資料 12/3 最低 50,785 已低於 52,970（說對了），MVRV 12/5 是 0.827。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "短片只講鏈上風險，沒提這個預測。本站資料 12/3 最低 50,785 已低於 51,780。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "沒提價位或跌幅。本站資料快照後最低 40,864（12/5），還沒碰到 37,860。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "說現在已經在鏈上指標重置的時間窗裡，一兩年後回頭看會說這是重置的時候；方向和「低點在 1/15 前」一致，但短片沒有說日期（長片說基本情境是 2026 年 12 月）。這個時間窗到 2027/6/30 才能判斷。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "短片只講鏈上風險，沒提這個預測。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "這支沒有談美股。本站資料 VOO 快照後最低 667.06（12/4），還沒跌破 631.23。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "這支沒有談美股。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "onchain-risk"
+      ]
     }
   ],
   "changelog": [
@@ -6652,6 +6714,15 @@
         "realized-price",
         "midterm-lows",
         "risk-dca"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "rule",
+      "what": "新影片 71R8qEDFxgU（2026-12-06 短片「On-Chain Risk This Cycle, Compared To Others」，取自同一天的長片 5q_YyGSPpf8）和快照 v3 的 8 個預測對照：部分一致 2、沒提到 6、不一致 0，不用出新快照。onchain-risk 加上這支的出處（how: read）。短片最後提到「重置時會在 0.1 以下待一段時間」，和長片是同一段話，不算第二支影片出現，所以還不加規則。",
+      "why": "例行整理新影片（Shorts 短片）。",
+      "rules": [
+        "onchain-risk"
       ]
     }
   ]
