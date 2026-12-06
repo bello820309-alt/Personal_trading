@@ -1,8 +1,13 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-06T19:16:28.747Z",
+ "fetchedAt": "2026-12-06T21:37:59.347Z",
  "videos": [
+  {
+   "id": "oGzMA9J2Qr0",
+   "title": "Bitcoin: The Bottoming Process",
+   "published": "2026-12-06T19:43:19.000Z"
+  },
   {
    "id": "71R8qEDFxgU",
    "title": "On-Chain Risk This Cycle, Compared To Others",
