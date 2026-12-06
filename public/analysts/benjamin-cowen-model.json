@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-07T01:55:00+08:00",
+  "updatedAt": "2026-12-07T06:39:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -431,6 +431,11 @@
       "videoId": "71R8qEDFxgU",
       "date": "2026-12-06",
       "title": "On-Chain Risk This Cycle, Compared To Others"
+    },
+    {
+      "videoId": "oGzMA9J2Qr0",
+      "date": "2026-12-06",
+      "title": "Bitcoin: The Bottoming Process"
     }
   ],
   "rules": [
@@ -737,6 +742,12 @@
           "videoId": "5q_YyGSPpf8",
           "date": "2026-12-06",
           "note": "基本情境改成低點出現在 2026 年 12 月，不再說可能拖到 2027 年；像 2015 年拖到減半前一年有可能，但不是基本情境",
+          "how": "read"
+        },
+        {
+          "videoId": "oGzMA9J2Qr0",
+          "date": "2026-12-06",
+          "note": "說在期中選舉年 12 月（第四季）賣出比特幣多半不是對的做法，猜到 2027 年年中回頭看會顯得不明智",
           "how": "read"
         }
       ]
@@ -1549,6 +1560,12 @@
           "date": "2026-12-06",
           "note": "短片（取自 5q_YyGSPpf8）：綜合鏈上風險約 0.082，上一輪低點約 0.065、更早約 0.01～0.02，說已經在鏈上指標重置的時間窗裡，但不知道重置前還會跌多低",
           "how": "read"
+        },
+        {
+          "videoId": "oGzMA9J2Qr0",
+          "date": "2026-12-06",
+          "note": "說綜合鏈上風險約 0.09（最低到過約 0.079），已跌破 0.1；大戶活動分數到約 0.9 時離低點不遠（2022、2018、2014 年），說四年週期低點要看到的條件「都在發生的過程中」，但不要只看單一指標",
+          "how": "read"
         }
       ]
     },
@@ -1630,6 +1647,12 @@
           "videoId": "2dQr6DTwdho",
           "date": "2026-12-05",
           "note": "說狂熱或冷漠的頂部都會在爆量時見底（2018、2022 年第四季、2015 年初）；這週週成交量在收盤前就超過 2 月那週，他說這是他要找的爆量",
+          "how": "read"
+        },
+        {
+          "videoId": "oGzMA9J2Qr0",
+          "date": "2026-12-06",
+          "note": "說除了鏈上風險和大戶活動，成交量也開始明顯放大，是他要看到的四年週期低點條件之一",
           "how": "read"
         }
       ]
@@ -3541,6 +3564,12 @@
           "date": "2026-12-04",
           "note": "說不喜歡 RSI、隨機 RSI 這類指標，「留給技術分析師」",
           "how": "read"
+        },
+        {
+          "videoId": "oGzMA9J2Qr0",
+          "date": "2026-12-06",
+          "note": "說動能很強：在漲的最可能繼續漲、在跌的最可能繼續跌，直到某個時候改變",
+          "how": "read"
         }
       ]
     },
@@ -3616,6 +3645,12 @@
           "videoId": "2dQr6DTwdho",
           "date": "2026-12-05",
           "note": "說 AI 威脅的說法是讓多頭賣出比特幣的完美故事；他預期一兩年後回頭看，會記得大家以為 AI 會殺死加密貨幣的時候",
+          "how": "read"
+        },
+        {
+          "videoId": "oGzMA9J2Qr0",
+          "date": "2026-12-06",
+          "note": "說見底是一個過程，過程中會有大反彈，大反彈是空頭市場的特徵，不是多頭市場的",
           "how": "read"
         }
       ]
@@ -4513,6 +4548,12 @@
           "date": "2026-12-06",
           "note": "說比特幣上可行的是定期定額，而不是想剛好買在最低點",
           "how": "read"
+        },
+        {
+          "videoId": "oGzMA9J2Qr0",
+          "date": "2026-12-06",
+          "note": "說比特幣的做法是定期定額、風險越低買越多；比特幣風險約 0.3，以前說過 0.3 以下開始買，0.25 約 4 萬、0.2 約 3.6 萬",
+          "how": "read"
         }
       ]
     },
@@ -5120,6 +5161,39 @@
           "videoId": "Kx7sy1Evczk",
           "date": "2026-11-30",
           "note": "年初發表這個模型時就說第四季會有一次錯位、跌進 golden pocket，「現在正是在那裡」",
+          "how": "read"
+        }
+      ]
+    },
+    {
+      "id": "onchain-bottoming-window",
+      "name": "鏈上風險跌破 0.1：見底過程開始",
+      "statement": "他的綜合鏈上風險跌破 0.1，代表見底過程開始，但不告訴你最低價或要多久：有時只待幾天到一兩週（2020 年 3 月），有時待幾週到幾個月（2018 年 11 月底到 2019 年 2 月、2015 年 1 月到 10 月、2022 年 6 月起幾個月）；跌破時的價格到最低點，他舉的例子從再低約 25%（2018 年）到約 50%（2011 年）不等。",
+      "indicators": [
+        "綜合鏈上風險"
+      ],
+      "trigger": "綜合鏈上風險跌破 0.1 時，判斷見底過程是不是開始、可能要多久",
+      "assets": [
+        "BTC"
+      ],
+      "status": "unverified",
+      "noCheckReason": "綜合鏈上風險是他網站的指標，本站沒有這個資料",
+      "keywords": [
+        "bottoming process",
+        "below 0\\.1",
+        "under 0\\.1"
+      ],
+      "sources": [
+        {
+          "videoId": "5q_YyGSPpf8",
+          "date": "2026-12-06",
+          "note": "說跌破 0.1 之後會在那附近待一段時間：2018 年 11 月底到 2019 年 2 月、2015 年 1 月到 10 月都在 0.1 以下",
+          "how": "read"
+        },
+        {
+          "videoId": "oGzMA9J2Qr0",
+          "date": "2026-12-06",
+          "note": "說鏈上風險跌破 0.1 代表見底過程開始，但不告訴你最低價；2020 年 3 月只待很短，其他幾次待幾週到幾個月；跌破時價格到最低點：2015 年約 270→170、2018 年約 4,300→3,100～3,200、2022 年只再低幾千美元、2011 年約 4→2 美元",
           "how": "read"
         }
       ]
@@ -6468,6 +6542,63 @@
       "rulesUsed": [
         "onchain-risk"
       ]
+    },
+    {
+      "id": "cmp-2026-12-06-oGzMA9J2Qr0",
+      "date": "2026-12-06",
+      "videoId": "oGzMA9J2Qr0",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "說比特幣現在在 4 萬多、見底過程已經開始，0.25 風險約 4 萬「已經跌到過」；沒有說還會再創新低。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "這支沒提實現價格。本站資料 12/3 最低 50,785 已低於 52,970（說對了），MVRV 12/5 是 0.827。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "這支沒提這個預測。本站資料 12/3 最低 50,785 已低於 51,780（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "說風險 0.2 約 3.6 萬、更低到 2 萬多，但說不是說一定會跌到那裡；沒有給跌幅。本站資料快照後最低 40,864（12/5），還沒碰到 37,860。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "說見底過程已經開始、期中選舉年 12 月賣出多半不對、到 2027 年年中回頭看在這時賣出會顯得不明智；和「低點在 1/15 前」同方向，但他說不知道最低點在哪裡、沒有給日期。這個時間窗到 2027/6/30 才能判斷。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "這支沒提這個預測。只說見底過程中會有大反彈，沒有提價位。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "這支沒有談美股。本站資料 VOO 快照後最低 667.06（12/4），還沒跌破 631.23。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "這支沒有談美股。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "onchain-risk",
+        "capitulation-volume",
+        "midterm-lows",
+        "risk-dca",
+        "no-oscillators",
+        "narrative-follows-price",
+        "onchain-bottoming-window"
+      ]
     }
   ],
   "changelog": [
@@ -6723,6 +6854,21 @@
       "why": "例行整理新影片（Shorts 短片）。",
       "rules": [
         "onchain-risk"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "rule",
+      "what": "新影片 oGzMA9J2Qr0（2026-12-06「Bitcoin: The Bottoming Process」）和快照 v3 的 8 個預測對照：一致 2、部分一致 1、沒提到 5、不一致 0，不用出新快照。方法庫 6 條規則加上這支的出處（how: read）。5q_YyGSPpf8 記在 newMethods 的「鏈上風險跌破 0.1 之後會待一段時間」在這支（不同的影片）又出現，所以新增規則 onchain-bottoming-window（出處 2 支，待驗證；本站沒有鏈上風險資料，不能寫檢查）。待驗證的規則沒有用在快照 v3 的預測，所以不出新快照。",
+      "why": "例行整理新影片；同一個方法出現在第二支影片，照規定加規則。",
+      "rules": [
+        "onchain-risk",
+        "onchain-bottoming-window",
+        "capitulation-volume",
+        "midterm-lows",
+        "risk-dca",
+        "no-oscillators",
+        "narrative-follows-price"
       ]
     }
   ]
