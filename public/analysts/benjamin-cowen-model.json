@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-07T06:39:00+08:00",
+  "updatedAt": "2026-12-07T19:54:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -436,6 +436,11 @@
       "videoId": "oGzMA9J2Qr0",
       "date": "2026-12-06",
       "title": "Bitcoin: The Bottoming Process"
+    },
+    {
+      "videoId": "wts_fE_rfDU",
+      "date": "2026-12-07",
+      "title": "Bitcoin Dynamic DCA"
     }
   ],
   "rules": [
@@ -748,6 +753,12 @@
           "videoId": "oGzMA9J2Qr0",
           "date": "2026-12-06",
           "note": "說在期中選舉年 12 月（第四季）賣出比特幣多半不是對的做法，猜到 2027 年年中回頭看會顯得不明智",
+          "how": "read"
+        },
+        {
+          "videoId": "wts_fE_rfDU",
+          "date": "2026-12-07",
+          "note": "說 0.4 風險以下買的人會買到 2 月和夏天的低點，在期中選舉年年底跌下來時定期定額對他來說合理",
           "how": "read"
         }
       ]
@@ -2058,6 +2069,12 @@
           "videoId": "2dQr6DTwdho",
           "date": "2026-12-05",
           "note": "拿 2018 年對照：底部前低量、最後爆量；美股修正像 2018 年；2018 年大戶指標 0.9 時離低點約一週",
+          "how": "read"
+        },
+        {
+          "videoId": "wts_fE_rfDU",
+          "date": "2026-12-07",
+          "note": "舉 2018 年跌破 6,000 後有 5,200、4,000、3,400、3,200 幾個低點，最後 3,100 見底，中間 9%、15%、27%、13% 的反彈都不是底；說不知道這次會像 2018 年一路階梯往下，還是像 2020 年 3 月直接見底",
           "how": "read"
         }
       ]
@@ -3652,6 +3669,12 @@
           "date": "2026-12-06",
           "note": "說見底是一個過程，過程中會有大反彈，大反彈是空頭市場的特徵，不是多頭市場的",
           "how": "read"
+        },
+        {
+          "videoId": "wts_fE_rfDU",
+          "date": "2026-12-07",
+          "note": "說不追新聞、只看風險指標；12/5 以前喊底的人都錯了，有把握喊底不代表底到了；抓底很難，所以要先有計畫、照計畫做",
+          "how": "read"
         }
       ]
     },
@@ -4418,6 +4441,12 @@
           "date": "2026-12-05",
           "note": "說冷漠的頂部也會以爆量投降見底，不會因為頂部冷漠就沒有爆量低點",
           "how": "read"
+        },
+        {
+          "videoId": "wts_fE_rfDU",
+          "date": "2026-12-07",
+          "note": "說這一輪風險走法像 2019 年，2025 年底就說狂熱上漲的時間已經過了、改成以時間為主賣出；2019 年聯準會 8 月結束縮表、比特幣 6 月底見頂，2025 年 12 月結束縮表、比特幣約兩個月前見頂",
+          "how": "read"
         }
       ]
     },
@@ -4553,6 +4582,12 @@
           "videoId": "oGzMA9J2Qr0",
           "date": "2026-12-06",
           "note": "說比特幣的做法是定期定額、風險越低買越多；比特幣風險約 0.3，以前說過 0.3 以下開始買，0.25 約 4 萬、0.2 約 3.6 萬",
+          "how": "read"
+        },
+        {
+          "videoId": "wts_fE_rfDU",
+          "date": "2026-12-07",
+          "note": "整支在講動態定期定額：每週一買，風險 0.4～0.5 買 X、0.3～0.4 買 2X、0.2～0.3 買 3X；0.4～0.6 灰色區不動、0.6 以上分段賣；現在風險約 0.3，說在期中選舉年年底定期定額對他合理，再跌會加重買的金額，不去猜底",
           "how": "read"
         }
       ]
@@ -6599,6 +6634,65 @@
         "narrative-follows-price",
         "onchain-bottoming-window"
       ]
+    },
+    {
+      "id": "cmp-2026-12-07-wts_fE_rfDU",
+      "date": "2026-12-07",
+      "videoId": "wts_fE_rfDU",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "說 12/5 以前喊底的人全都錯了（等於說到 12/5 都還在跌出新低），也說不知道底在哪裡；沒有說還會再創新低。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "這支沒提實現價格。本站資料 12/3 已跌到 52,970 以下（說對了），MVRV 12/6 是 0.895。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "這支沒提這個預測。他談的是 2019 年的降息和結束縮表，不是升息。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "說風險約 0.3、上一輪跌得更低，但這次不一定要跌到那裡；等到 0.2、0.1 才買有風險，因為不知道會不會跌到。沒有給跌幅或價位。本站資料快照後最低 40,864（12/5），還沒碰到 37,860。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "說期中選舉年年底跌下來時定期定額對他來說合理，再跌會加重買；但說沒有人知道底在哪裡、事先不知道會像 2018 年一路階梯往下還是像 2020 年直接見底，沒有給低點的時間。這個時間窗到 2027/6/30 才能判斷。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "這支沒提這個預測。只說 2018 年下跌途中有 9%～27% 的反彈都不是底。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "這支沒有談美股。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "這支沒有談美股。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "risk-dca",
+        "apathetic-top",
+        "midterm-lows",
+        "analog-2018",
+        "narrative-follows-price"
+      ],
+      "newMethods": [
+        "動態定期定額的分段：風險 0.4～0.5 買 X、0.3～0.4 買 2X、0.2～0.3 買 3X；0.4～0.6 設灰色區不買不賣，避免在界線上下反覆買賣；0.6 以上分段賣",
+        "行情像 2019 年（沒有狂熱上漲）時，改用時間而不是風險高低來決定賣出"
+      ]
     }
   ],
   "changelog": [
@@ -6868,6 +6962,19 @@
         "midterm-lows",
         "risk-dca",
         "no-oscillators",
+        "narrative-follows-price"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "rule",
+      "what": "新影片 wts_fE_rfDU（2026-12-07「Bitcoin Dynamic DCA」）和快照 v3 的 8 個預測對照：一致 1、部分一致 2、沒提到 5、不一致 0，不用出新快照。方法庫 5 條規則加上這支的出處（how: read）。動態定期定額的分段金額、灰色區和「2019 型行情改用時間決定賣出」先記在 newMethods。",
+      "why": "例行整理新影片；他這支講的是自己的定期定額做法，沒有給新的價位或期限，和快照 v3 沒有歧異。",
+      "rules": [
+        "risk-dca",
+        "apathetic-top",
+        "midterm-lows",
+        "analog-2018",
         "narrative-follows-price"
       ]
     }
