@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T07:33:47.853Z",
+  "generatedAt": "2026-12-07T21:41:22.617Z",
   "assets": [
     {
       "id": "0050",
       "symbol": "0050.TW",
       "status": "ok",
-      "updatedAt": "2026-12-07T07:33:47.853Z",
+      "updatedAt": "2026-12-07T21:41:22.617Z",
       "lastDate": "2026-12-07",
       "bars": 3137
     },
@@ -14,9 +14,9 @@
       "id": "VOO",
       "symbol": "VOO",
       "status": "ok",
-      "updatedAt": "2026-12-05T07:34:02.372Z",
-      "lastDate": "2026-12-04",
-      "bars": 4085
+      "updatedAt": "2026-12-07T21:41:22.617Z",
+      "lastDate": "2026-12-07",
+      "bars": 4086
     },
     {
       "id": "BTC",
