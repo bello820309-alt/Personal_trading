@@ -1,11 +1,22 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-08T01:59:09.350Z",
+ "fetchedAt": "2026-12-08T21:36:05.103Z",
  "videos": [
   {
+   "id": "te7HLxlUhx8",
+   "title": "“We didn’t have that final euphoric peak.”",
+   "published": "2026-12-08T18:41:40.000Z",
+   "short": true
+  },
+  {
+   "id": "hxWHVkGOnIo",
+   "title": "Is Bitcoin Still Following the Four-Year Cycle? ITC Conference 2026",
+   "published": "2026-12-08T18:30:03.000Z"
+  },
+  {
    "id": "ZOhxuPP4Hk0",
-   "title": "Benjamin Cowen: Investing Through the Cycles Keynote - ITC Conference 2026",
+   "title": "Benjamin Cowen: Investing Through the Cycles Keynote - ITC Conference 2026 (AI, Bitcoin, Macro)",
    "published": "2026-12-07T17:46:23.000Z"
   },
   {
