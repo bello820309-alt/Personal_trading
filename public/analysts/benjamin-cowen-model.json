@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-09T06:43:00+08:00",
+  "updatedAt": "2026-12-09T19:54:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -453,6 +453,12 @@
       "date": "2026-12-08",
       "title": "Is Bitcoin Still Following the Four-Year Cycle? ITC Conference 2026",
       "excluded": "研討會座談（11 月邁阿密 ITC 研討會，他和其他講者同台，約 11/20 錄、12/8 UTC 上傳），照規定標 excluded，不算進方法庫出處"
+    },
+    {
+      "videoId": "eJ3ujlVlI4w",
+      "date": "2026-12-09",
+      "title": "The Macro Outlook: What Comes Next? - ITC Conference 2026",
+      "excluded": "研討會座談（11 月邁阿密 ITC 研討會最後一場，講者是 Mark Yusko、Gareth Soloway、Jason Pizzino，主持人 David Lin；他本人沒有發言，約 11/20 錄、12/9 UTC 上傳），照規定標 excluded，不算進方法庫出處"
     }
   ],
   "rules": [
@@ -6803,6 +6809,55 @@
         }
       ],
       "rulesUsed": []
+    },
+    {
+      "id": "cmp-2026-12-09-eJ3ujlVlI4w",
+      "date": "2026-12-09",
+      "videoId": "eJ3ujlVlI4w",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。本站資料 12/3 已跌到 52,970 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。本站資料快照後最低 40,864（12/5），還沒碰到 37,860；12/8 日 K 結束價 47,298。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。到 12/8 為止最低 40,864（12/5），要到 2027/6/30 才能判斷。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。座談裡 Soloway、Pizzino 談的是標普 500 在 7,000 附近，這是其他講者的看法，不算他的。本站資料快照後最低 660.86（12/7），還沒碰到 631.23。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "他本人在這場座談沒有發言（講者是 Yusko、Soloway、Pizzino），沒有提到這個預測。本站資料快照後最低 660.86（12/7），還沒碰到 574.78。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": []
     }
   ],
   "changelog": [
@@ -7099,6 +7154,12 @@
       "type": "rule",
       "what": "新影片 hxWHVkGOnIo（2026-12-08 UTC 上傳「Is Bitcoin Still Following the Four-Year Cycle? ITC Conference 2026」，11 月邁阿密研討會的座談，他和其他講者同台）加進 videos 並標 excluded，方法庫不加出處。和快照 v3 的 8 個預測對照：一致 2、部分一致 3、沒提到 3、不一致 0，不用出新快照。座談提到的冷淡頂部後的假突破、空頭長度、第四季跟著美股跌、實現價格、平衡價格、鏈上風險跌破 0.1 等，方法庫都已經有對應規則；因為是研討會影片，rulesUsed 留空，不算進規則的重複使用次數。",
       "why": "例行整理新影片；研討會影片照規定不當方法庫出處。座談約在 11/20 錄的（快照 v3 之前），他說的底部區間（實現價格到平衡價格）和 4～7 週時間窗與快照 v3 方向一致，沒有歧異。"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "rule",
+      "what": "新影片 eJ3ujlVlI4w（2026-12-09 UTC 上傳「The Macro Outlook: What Comes Next? - ITC Conference 2026」，11 月邁阿密研討會最後一場座談，講者是 Mark Yusko、Gareth Soloway、Jason Pizzino，他本人沒有發言）加進 videos 並標 excluded，方法庫不加出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 0、沒提到 8、不一致 0，不用出新快照。",
+      "why": "例行整理新影片；研討會影片照規定不當方法庫出處。這場他本人沒有發言，其他講者的看法不能當成他的方法或看法，所以 rulesUsed 留空、沒有歧異。"
     }
   ]
 }
