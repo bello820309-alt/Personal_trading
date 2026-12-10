@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-09T19:54:00+08:00",
+  "updatedAt": "2026-12-10T19:58:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -459,6 +459,12 @@
       "date": "2026-12-09",
       "title": "The Macro Outlook: What Comes Next? - ITC Conference 2026",
       "excluded": "研討會座談（11 月邁阿密 ITC 研討會最後一場，講者是 Mark Yusko、Gareth Soloway、Jason Pizzino，主持人 David Lin；他本人沒有發言，約 11/20 錄、12/9 UTC 上傳），照規定標 excluded，不算進方法庫出處"
+    },
+    {
+      "videoId": "w_D7oCravg0",
+      "date": "2026-12-10",
+      "title": "NFA Live with Benjamin Cowen, Rob Wolff, Guy Turner - ITC Conference 2026",
+      "excluded": "研討會觀眾問答（11 月邁阿密 ITC 研討會的 NFA Live 現場版，他和 Rob Wolff、Guy Turner 回答觀眾問題，約 11/21 錄、12/10 UTC 上傳），照規定標 excluded，不算進方法庫出處"
     }
   ],
   "rules": [
@@ -6858,6 +6864,55 @@
         }
       ],
       "rulesUsed": []
+    },
+    {
+      "id": "cmp-2026-12-10-w_D7oCravg0",
+      "date": "2026-12-10",
+      "videoId": "w_D7oCravg0",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。他只說前一晚比特幣已經跌到 5.5 萬（本站 11/21 最低 55,149.57，就是這個低點），沒有說之後會不會再創新低。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。沒提實現價格。本站資料 12/3 已跌到 52,970 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。沒提升息後的跌幅對照；他談的是衰退之後可能有貨幣政策回應。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。沒提跌幅或價位（說「不認為很快會到 1～2 萬」的是 Rob Wolff，不是他）。本站資料快照後最低 40,864（12/5），還沒碰到 37,860；12/9 日 K 結束價 50,420。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。他說衰退來臨、失業率非線性上升時，可能接近比特幣「表現落後」的尾聲，但沒有說衰退什麼時候來，也沒有說比特幣的低點時間；講的是相對其他資產的表現，不是價格低點，所以不算矛盾。到 12/9 為止最低 40,864（12/5），要到 2027/6/30 才能判斷。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。沒提 82,800 或 5 月高點（觀眾提到 5 月高點，是在問要不要扣通膨）。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。沒提 VOO 會不會跌破 11/20 低點；他說景氣循環尾聲會有衰退，但生產力浪潮會讓循環拖得更久，沒有給時間。本站資料快照後最低 656.83（12/9），還沒碰到 631.23。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "問答約在 11/21 錄（快照 v3 之前）。他說歷史上有不少衰退只對應約 20% 的下跌（1980、1981、1990 年），但這是在講衰退的一般情況，沒有說這次美股會不會在 12/31 前跌 20%。本站資料快照後最低 656.83（12/9），還沒碰到 574.78。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": []
     }
   ],
   "changelog": [
@@ -7160,6 +7215,12 @@
       "type": "rule",
       "what": "新影片 eJ3ujlVlI4w（2026-12-09 UTC 上傳「The Macro Outlook: What Comes Next? - ITC Conference 2026」，11 月邁阿密研討會最後一場座談，講者是 Mark Yusko、Gareth Soloway、Jason Pizzino，他本人沒有發言）加進 videos 並標 excluded，方法庫不加出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 0、沒提到 8、不一致 0，不用出新快照。",
       "why": "例行整理新影片；研討會影片照規定不當方法庫出處。這場他本人沒有發言，其他講者的看法不能當成他的方法或看法，所以 rulesUsed 留空、沒有歧異。"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "rule",
+      "what": "新影片 w_D7oCravg0（2026-12-10 UTC 上傳「NFA Live with Benjamin Cowen, Rob Wolff, Guy Turner - ITC Conference 2026」，11 月邁阿密研討會的觀眾問答）加進 videos 並標 excluded，方法庫不加出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 0、沒提到 8、不一致 0，不用出新快照。",
+      "why": "例行整理新影片；研討會影片照規定不當方法庫出處。他在問答裡談的是說錯的態度、比特幣和美元、衰退和貨幣政策的順序，沒有提到快照的價位或期限，所以 rulesUsed 留空、沒有歧異。"
     }
   ]
 }
