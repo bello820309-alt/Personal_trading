@@ -1,12 +1,24 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-09T21:39:55.241Z",
+ "fetchedAt": "2026-12-10T07:36:30.583Z",
  "videos": [
+  {
+   "id": "D04zbG0MW-Y",
+   "title": "“If you disagree… just call each other out.”",
+   "published": "2026-12-10T04:53:48.000Z",
+   "short": true
+  },
   {
    "id": "eJ3ujlVlI4w",
    "title": "The Macro Outlook: What Comes Next? - ITC Conference 2026",
    "published": "2026-12-09T11:18:46.000Z"
+  },
+  {
+   "id": "jAnTd9nBcsU",
+   "title": "“Is this on-chain thing bullish or bearish?”",
+   "published": "2026-12-08T21:19:18.000Z",
+   "short": true
   },
   {
    "id": "te7HLxlUhx8",
