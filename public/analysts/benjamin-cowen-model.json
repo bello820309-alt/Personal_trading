@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-10T19:58:00+08:00",
+  "updatedAt": "2026-12-11T06:31:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -465,6 +465,12 @@
       "date": "2026-12-10",
       "title": "NFA Live with Benjamin Cowen, Rob Wolff, Guy Turner - ITC Conference 2026",
       "excluded": "研討會觀眾問答（11 月邁阿密 ITC 研討會的 NFA Live 現場版，他和 Rob Wolff、Guy Turner 回答觀眾問題，約 11/21 錄、12/10 UTC 上傳），照規定標 excluded，不算進方法庫出處"
+    },
+    {
+      "videoId": "_ceE_4LS4cQ",
+      "date": "2026-12-10",
+      "title": "Cem Karsan: Fireside Chat with David Lin - ITC Conference 2026",
+      "excluded": "研討會爐邊對談（11 月邁阿密 ITC 研討會，講者 Cem Karsan，主持人 David Lin；他本人沒有發言，約 11/20 前後錄、12/10 UTC 上傳），照規定標 excluded，不算進方法庫出處"
     }
   ],
   "rules": [
@@ -6913,6 +6919,55 @@
         }
       ],
       "rulesUsed": []
+    },
+    {
+      "id": "cmp-2026-12-10-_ceE_4LS4cQ",
+      "date": "2026-12-10",
+      "videoId": "_ceE_4LS4cQ",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。本站資料 12/3 已跌到 52,970 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。本站資料快照後最低 40,864（12/5），還沒碰到 37,860；12/9 日 K 結束價 50,420。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。Karsan 說比特幣在等量化寬鬆，這是其他講者的看法，不算他的。到 12/9 為止最低 40,864（12/5），要到 2027/6/30 才能判斷。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。Karsan 說期中選舉後 6 個月內標普 500 可能跌 25%～40%，這是其他講者的看法，不算他的。本站資料快照後最低 645.92（12/10），還沒碰到 631.23。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "他本人在這場對談沒有發言（講者是 Cem Karsan），沒有提到這個預測。本站資料快照後最低 645.92（12/10），還沒碰到 574.78。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": []
     }
   ],
   "changelog": [
@@ -7221,6 +7276,12 @@
       "type": "rule",
       "what": "新影片 w_D7oCravg0（2026-12-10 UTC 上傳「NFA Live with Benjamin Cowen, Rob Wolff, Guy Turner - ITC Conference 2026」，11 月邁阿密研討會的觀眾問答）加進 videos 並標 excluded，方法庫不加出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 0、沒提到 8、不一致 0，不用出新快照。",
       "why": "例行整理新影片；研討會影片照規定不當方法庫出處。他在問答裡談的是說錯的態度、比特幣和美元、衰退和貨幣政策的順序，沒有提到快照的價位或期限，所以 rulesUsed 留空、沒有歧異。"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "rule",
+      "what": "新影片 _ceE_4LS4cQ（2026-12-10 UTC 上傳「Cem Karsan: Fireside Chat with David Lin - ITC Conference 2026」，11 月邁阿密研討會的爐邊對談，講者 Cem Karsan，他本人沒有發言）加進 videos 並標 excluded，方法庫不加出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 0、沒提到 8、不一致 0，不用出新快照。",
+      "why": "例行整理新影片；研討會影片照規定不當方法庫出處。這場他本人沒有發言，其他講者的看法不能當成他的方法或看法，所以 rulesUsed 留空、沒有歧異。"
     }
   ]
 }
