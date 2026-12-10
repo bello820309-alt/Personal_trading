@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-10T07:36:30.583Z",
+ "fetchedAt": "2026-12-10T18:08:58.207Z",
  "videos": [
+  {
+   "id": "uC_GdW8Ixy8",
+   "title": "“Jumping back into the Cryptoverse.”",
+   "published": "2026-12-10T14:00:25.000Z",
+   "short": true
+  },
+  {
+   "id": "w_D7oCravg0",
+   "title": "NFA Live with Benjamin Cowen, Rob Wolff, Guy Turner - ITC Conference 2026",
+   "published": "2026-12-10T10:36:14.000Z"
+  },
   {
    "id": "D04zbG0MW-Y",
    "title": "“If you disagree… just call each other out.”",
