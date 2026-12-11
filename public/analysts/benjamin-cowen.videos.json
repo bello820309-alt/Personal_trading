@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-10T18:08:58.207Z",
+ "fetchedAt": "2026-12-11T07:41:35.863Z",
  "videos": [
+  {
+   "id": "Q8Gg5Jz10H4",
+   "title": "“This is an opportunity.”",
+   "published": "2026-12-11T02:55:35.000Z",
+   "short": true
+  },
+  {
+   "id": "_ceE_4LS4cQ",
+   "title": "Cem Karsan: An Opportunity is Coming -  Fireside Chat with David Lin - ITC Conference 2026",
+   "published": "2026-12-10T21:52:19.000Z"
+  },
   {
    "id": "uC_GdW8Ixy8",
    "title": "“Jumping back into the Cryptoverse.”",
