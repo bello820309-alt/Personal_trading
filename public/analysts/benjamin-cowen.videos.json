@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-11T07:41:35.863Z",
+ "fetchedAt": "2026-12-11T21:34:21.175Z",
  "videos": [
+  {
+   "id": "QaovBQ64T_4",
+   "title": "“Listen to other people’s opinions as well.”",
+   "published": "2026-12-11T14:42:17.000Z",
+   "short": true
+  },
+  {
+   "id": "qPDybUrE06k",
+   "title": "Bitcoin: Dubious Speculation",
+   "published": "2026-12-11T13:00:05.000Z"
+  },
   {
    "id": "Q8Gg5Jz10H4",
    "title": "“This is an opportunity.”",
