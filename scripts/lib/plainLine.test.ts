@@ -36,7 +36,11 @@ describe('指標卡第一行的白話', () => {
     const d = describeOf({ def, params: def.defaults, result: r }, candles)!;
     const dif = v('dif')[n - 1]!;
     const sig = v('macd')[n - 1]!;
-    const faster = Math.abs(v('osc')[n - 1]!) > Math.abs(v('osc')[n - 2]!);
-    if (dif < sig && dif < 0) expect(d.plain).toBe(faster ? '短期在跌，而且跌勢變快' : '短期在跌，但跌勢變慢');
+    const o1 = v('osc')[n - 1]!;
+    const o0 = v('osc')[n - 2]!;
+    // 柱狀體今天剛換邊：不比長短，不能說變快或變慢
+    const flipped = o0 >= 0 !== o1 >= 0;
+    const faster = !flipped && Math.abs(o1) > Math.abs(o0);
+    if (dif < sig && dif < 0) expect(d.plain).toBe(flipped ? '短期剛轉成下跌，今天才剛交叉' : faster ? '短期在跌，而且跌勢變快' : '短期在跌，但跌勢變慢');
   });
 });
