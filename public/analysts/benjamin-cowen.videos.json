@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-11T21:34:21.175Z",
+ "fetchedAt": "2026-12-12T19:39:17.648Z",
  "videos": [
+  {
+   "id": "v2Jy621Ay1Q",
+   "title": "“It is what it is.”",
+   "published": "2026-12-12T04:41:08.000Z",
+   "short": true
+  },
+  {
+   "id": "172gvF8F7Yo",
+   "title": "What Does Technical Analysis Tell Us About Bitcoin? - ITC Conference 2026",
+   "published": "2026-12-12T03:32:40.000Z"
+  },
   {
    "id": "QaovBQ64T_4",
    "title": "“Listen to other people’s opinions as well.”",
