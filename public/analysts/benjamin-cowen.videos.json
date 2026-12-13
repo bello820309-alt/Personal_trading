@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-12T19:39:17.648Z",
+ "fetchedAt": "2026-12-13T08:34:52.762Z",
  "videos": [
+  {
+   "id": "BgIZGStJ6CU",
+   "title": "“Something we talk about next year.”",
+   "published": "2026-12-12T23:15:24.000Z",
+   "short": true
+  },
+  {
+   "id": "T5fPX-aqkjc",
+   "title": "Stock Weakness Through End of Year",
+   "published": "2026-12-12T22:00:23.000Z"
+  },
   {
    "id": "v2Jy621Ay1Q",
    "title": "“It is what it is.”",
