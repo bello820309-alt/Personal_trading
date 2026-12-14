@@ -1,8 +1,30 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-13T21:37:52.009Z",
+ "fetchedAt": "2026-12-14T15:38:49.247Z",
  "videos": [
+  {
+   "id": "Ynh26rnrkGQ",
+   "title": "“This is your risk.”",
+   "published": "2026-12-14T15:03:55.000Z",
+   "short": true
+  },
+  {
+   "id": "kq2iR-wKU7k",
+   "title": "Mike McGlone: The Great Reversion: A Macro Outlook - ITC Conference 2026",
+   "published": "2026-12-14T13:46:50.000Z"
+  },
+  {
+   "id": "zDHVOna-ER0",
+   "title": "“Building a better internet for everyone.”",
+   "published": "2026-12-14T02:27:24.000Z",
+   "short": true
+  },
+  {
+   "id": "rL70pnGc0uA",
+   "title": "Guy Turner: Machine-to-Machine Economy - ITC Conference 2026",
+   "published": "2026-12-14T01:07:43.000Z"
+  },
   {
    "id": "sRIX9KQTYHw",
    "title": "“You guys need to put more orders in.”",
