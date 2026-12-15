@@ -1,8 +1,24 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-14T15:38:49.247Z",
+ "fetchedAt": "2026-12-15T12:40:18.253Z",
  "videos": [
+  {
+   "id": "kPUa6jnTyts",
+   "title": "Bitcoin: Dubious Speculation",
+   "published": "2026-12-15T11:30:09.000Z"
+  },
+  {
+   "id": "L9k8o2hECjw",
+   "title": "“The three generational trades.”",
+   "published": "2026-12-14T23:55:14.000Z",
+   "short": true
+  },
+  {
+   "id": "r1f74qZpqYc",
+   "title": "Jason Pizzino: Three Generational Trades - ITC Conference 2026",
+   "published": "2026-12-14T23:13:05.000Z"
+  },
   {
    "id": "Ynh26rnrkGQ",
    "title": "“This is your risk.”",
