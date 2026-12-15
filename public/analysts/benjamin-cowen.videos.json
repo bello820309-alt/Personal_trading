@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-15T12:40:18.253Z",
+ "fetchedAt": "2026-12-15T21:36:47.392Z",
  "videos": [
+  {
+   "id": "Fky5pOl-lsc",
+   "title": "Rob Wolff: It’s Not How Much You Make, It’s How Much You Keep - ITC Conference 2026",
+   "published": "2026-12-15T20:40:04.000Z"
+  },
+  {
+   "id": "QV67wHPTy2s",
+   "title": "“A risk-off environment.”",
+   "published": "2026-12-15T15:26:30.000Z",
+   "short": true
+  },
   {
    "id": "kPUa6jnTyts",
    "title": "Bitcoin: Dubious Speculation",
