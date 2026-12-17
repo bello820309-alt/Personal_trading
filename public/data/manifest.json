@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T05:50:52.149Z",
+  "generatedAt": "2026-12-17T07:37:20.177Z",
   "assets": [
     {
       "id": "0050",
@@ -22,9 +22,9 @@
       "id": "BTC",
       "symbol": "BTC-USD",
       "status": "ok",
-      "updatedAt": "2026-12-16T07:37:26.594Z",
-      "lastDate": "2026-12-15",
-      "bars": 4473
+      "updatedAt": "2026-12-17T07:37:20.177Z",
+      "lastDate": "2026-12-16",
+      "bars": 4474
     }
   ]
 }
