@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-16T17:57:25.169Z",
+ "fetchedAt": "2026-12-17T05:50:59.167Z",
  "videos": [
+  {
+   "id": "Sd6pFoy4UQc",
+   "title": "“What’s happening is normal.”",
+   "published": "2026-12-17T01:44:42.000Z",
+   "short": true
+  },
+  {
+   "id": "-3PlpRFHHnY",
+   "title": "Bitcoin: The Nature of Capitulations",
+   "published": "2026-12-17T01:03:35.000Z"
+  },
   {
    "id": "3dueKjG3bXo",
    "title": "Preparing for the Next Major Collapse - ITC Conference 2026",
