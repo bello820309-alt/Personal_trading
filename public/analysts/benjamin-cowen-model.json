@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-17T01:50:00+08:00",
+  "updatedAt": "2026-12-17T11:59:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -528,6 +528,11 @@
       "date": "2026-12-16",
       "title": "Preparing for the Next Major Collapse - ITC Conference 2026",
       "excluded": "研討會座談（11 月邁阿密 ITC 研討會，講者是 Alessio Rastani 和 Gareth Soloway，主持人 Matt Crosby；Ben 沒有發言，推定約 11/20 錄、12/16 UTC 上傳），照規定標 excluded，不算進方法庫出處"
+    },
+    {
+      "videoId": "-3PlpRFHHnY",
+      "date": "2026-12-17",
+      "title": "Bitcoin: The Nature of Capitulations"
     }
   ],
   "rules": [
@@ -859,6 +864,12 @@
           "date": "2026-12-15",
           "note": "說過去三次四年週期低點在 2015 年 1 月、2018 年 12 月、2022 年 11 月，落在 11 月到 1 月之間；之後可能再回測低點",
           "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說弱勢可能延續到年底，2015 年有延續到隔年初的先例；也說現在是期中選舉年第四季，四年週期看起來還完整",
+          "how": "read"
         }
       ]
     },
@@ -1057,6 +1068,12 @@
           "date": "2026-12-15",
           "note": "說期中選舉年第四季會有下跌，很多人說不會發生，發生後才找理由",
           "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說現在是期中選舉年第四季，2018 年美股到 12/25 左右才見底",
+          "how": "read"
         }
       ]
     },
@@ -1234,6 +1251,12 @@
           "date": "2026-12-03",
           "note": "和 2022 年 3 月第一次升息後幾乎一樣：反彈、下跌、盤整、再下跌；以太幣也一樣",
           "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說升息循環第一次升息之後，比特幣先跌、盤整、再跌一次，問這次是不是在第二次下跌的中間，但也說不代表之後一定還有一次下跌",
+          "how": "read"
         }
       ]
     },
@@ -1398,6 +1421,12 @@
           "videoId": "7Y5evXvChrM",
           "date": "2026-12-04",
           "note": "說期中選舉年 9 月升息之後比特幣的走法低於平均走法，最像 2018 年",
+          "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說以升息後經過的時間來看，比特幣的估值和 2018 年 9 月升息後差不多，只是還沒跌得那麼低",
           "how": "read"
         }
       ]
@@ -1812,6 +1841,12 @@
           "date": "2026-12-15",
           "note": "說這次大跌有很大的成交量；2018、2022 年爆量的週 K 都不是最低點（分別約三週、兩週後才見底），2020 年爆量那根就是最低點",
           "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說爆量的投降週 K 不一定是最低點（2022 年最後一根之後兩週才見底）；除了 2020 年，爆量投降之後比特幣至少還會弱幾週，也可能在較小的成交量下再創新低",
+          "how": "read"
         }
       ]
     },
@@ -1843,6 +1878,12 @@
           "videoId": "Ta3ZE0k3XgA",
           "date": "2026-11-27",
           "note": "94、87、84、77，這次 56；他之前說 67%～74% 比較符合過去",
+          "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說如果一個月內守不住 4 萬美元，可能進入 3～4 萬美元的區間；2018、2019 年跌破 6,000 美元後兩次都到 3,000～4,000 美元",
           "how": "read"
         }
       ]
@@ -2246,6 +2287,12 @@
           "videoId": "kPUa6jnTyts",
           "date": "2026-12-15",
           "note": "說標普 500、那斯達克今年報酬走勢和 2018 年幾乎一樣；川普總統、期中選舉年、貿易戰、鷹派聯準會，12 月都預估隔年升息兩次",
+          "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說 2026 年從基本面看是比 2018 年更糟的版本（七巨頭監管、對各國關稅、鷹派聯準會配 3.7% 通膨、伊朗戰爭），但從價格看沒有比較糟；2018 年美股到 12/25 左右才見底",
           "how": "read"
         }
       ]
@@ -2756,6 +2803,12 @@
           "date": "2026-12-15",
           "note": "說比特幣的主要風險之一是美股一路弱到年底，期中選舉年第四季讓比特幣下跌的主因之一是美股修正",
           "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說美股偏弱是第四季市場偏弱的原因之一；也說比特幣和美股的短期相關性可能因為 ETF 而變高一些",
+          "how": "read"
         }
       ]
     },
@@ -3038,6 +3091,12 @@
           "date": "2026-12-15",
           "note": "說聯準會準備再升息，現在升息的可能性比 2019 年當時高，因為通膨較高；股市年底大跌時機率可能改變",
           "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說市場目前預期還會再升息兩次，股市下跌時升息機率會下降；2019 年沒有照預估升息，不代表 2027 年不會升",
+          "how": "read"
         }
       ]
     },
@@ -3181,6 +3240,12 @@
           "videoId": "kPUa6jnTyts",
           "date": "2026-12-15",
           "note": "說標普 500 目前約 7,000，200 週均線還在往下約 17%；2018、2022 年標普在 200 週均線附近止跌",
+          "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說 2022 年第一次升息時站上 50 週均線之後，先跌、盤整、再跌一次",
           "how": "read"
         }
       ]
@@ -5039,6 +5104,12 @@
           "videoId": "kPUa6jnTyts",
           "date": "2026-12-15",
           "note": "說美元指數已經快到他整年講的 106～107",
+          "how": "read"
+        },
+        {
+          "videoId": "-3PlpRFHHnY",
+          "date": "2026-12-17",
+          "note": "說美元指數現在在他整年講的 106～107，美元走強是市場偏弱的原因之一",
           "how": "read"
         }
       ]
@@ -7794,6 +7865,70 @@
         }
       ],
       "rulesUsed": []
+    },
+    {
+      "id": "cmp-2026-12-17--3PlpRFHHnY",
+      "date": "2026-12-17",
+      "videoId": "-3PlpRFHHnY",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "說弱勢可能延續到年底，爆量的大跌之後兩三週多半還會偏弱，也可能在較小的成交量下再創新低；方向和快照一致。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "這支沒提實現價格。本站資料 12/3 已跌到 52,970 以下（說對了），MVRV 12/15 是 0.875。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "說升息循環第一次升息之後比特幣先跌、盤整、再跌一次，這次比較像 2022 年；沒有提 0.68 倍或 51,780。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "說如果一個月內守不住 4 萬美元，可能進入 3～4 萬美元的區間，已經碰到 4 萬美元；37,860 在這個區間內，但他說的是條件，沒有說一定會到。本站資料快照後最低 40,864（12/5），還沒碰到 37,860；12/15 日 K 結束價 44,234。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "說弱勢可能延續到年底，2015 年有延續到隔年初的先例；也說沒有人知道底在哪裡。延續到隔年初可能超過 1/15，所以只算部分一致。這個時間窗到 2027/6/30 才能判斷。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "這支沒提 5 月高點。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "說美股偏弱，2026 年從基本面看是比 2018 年更糟的版本，2018 年美股到 12/25 左右才見底；但沒有提 11/20 的低點。方向一致。本站資料快照後最低 632.16（12/16），還沒碰到 631.23。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "說美股偏弱、可能還會弱一段，但沒有給 20% 的目標。本站資料快照後最低 632.16（12/16），還沒碰到 574.78。",
+          "agreement": "partial"
+        }
+      ],
+      "rulesUsed": [
+        "capitulation-volume",
+        "analog-2018",
+        "stocks-lead",
+        "midterm-stocks",
+        "hawkish-fed",
+        "first-hike",
+        "sept-hike-day",
+        "ma-50w-200w",
+        "dxy-midterm",
+        "midterm-lows",
+        "bear-drawdown"
+      ],
+      "newMethods": [
+        "冷清的投降：他說有時投降時社群熱度很低（這次 0.099），價格在沒人注意的情況下慢慢往下，不一定要再有爆量的大跌（他的說法，本站還沒有檢查）"
+      ]
     }
   ],
   "changelog": [
@@ -8195,6 +8330,25 @@
       "type": "rule",
       "what": "新影片 3dueKjG3bXo（2026-12-16 UTC 上傳「Preparing for the Next Major Collapse - ITC Conference 2026」，11 月邁阿密研討會的座談，講者 Alessio Rastani 和 Gareth Soloway，主持人 Matt Crosby，Ben 沒有發言）加進 videos 並標 excluded，方法庫不加出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 0、沒提到 8、不一致 0，不用出新快照。",
       "why": "例行整理新影片；研討會影片照規定不當方法庫出處。講者的看法和預測（包括比特幣可能先跌到 1 萬～2 萬美元的說法）不能當成 Ben 的方法或看法，所以 rulesUsed 留空、沒有歧異；片中沒有 Ben 本人說出的風險指標讀數，沒有新增風險紀錄。"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "rule",
+      "what": "新影片 -3PlpRFHHnY（2026-12-17 UTC 上傳「Bitcoin: The Nature of Capitulations」，他本人講的一般影片）加進 videos；capitulation-volume、analog-2018、stocks-lead、midterm-stocks、hawkish-fed、first-hike、sept-hike-day、ma-50w-200w、dxy-midterm、midterm-lows、bear-drawdown 各加一筆出處。和快照 v3 的 8 個預測對照：一致 2、部分一致 4、沒提到 2、不一致 0，不用出新快照。",
+      "why": "例行整理新影片；他的看法和快照方向一致，沒有歧異，也沒有改變看法。",
+      "rules": [
+        "capitulation-volume",
+        "analog-2018",
+        "stocks-lead",
+        "midterm-stocks",
+        "hawkish-fed",
+        "first-hike",
+        "sept-hike-day",
+        "ma-50w-200w",
+        "dxy-midterm",
+        "midterm-lows",
+        "bear-drawdown"
+      ]
     }
   ]
 }
