@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T21:41:56.876Z",
+  "generatedAt": "2026-12-19T00:29:25.854Z",
   "assets": [
     {
       "id": "0050",
@@ -14,7 +14,7 @@
       "id": "VOO",
       "symbol": "VOO",
       "status": "ok",
-      "updatedAt": "2026-12-18T21:41:56.876Z",
+      "updatedAt": "2026-12-19T00:29:25.854Z",
       "lastDate": "2026-12-18",
       "bars": 4095
     },
