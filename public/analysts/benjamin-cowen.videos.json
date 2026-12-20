@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-19T17:37:38.297Z",
+ "fetchedAt": "2026-12-20T00:56:48.421Z",
  "videos": [
+  {
+   "id": "xuXQUL43tgs",
+   "title": "“The most likely outcome.”",
+   "published": "2026-12-19T23:31:27.000Z",
+   "short": true
+  },
+  {
+   "id": "Dv02OZrMesc",
+   "title": "Bitcoin Market Cycles",
+   "published": "2026-12-19T23:00:13.000Z"
+  },
   {
    "id": "aILbj3WupEo",
    "title": "Michael Saylor: Closing Keynote - ITC Conference 2026",
