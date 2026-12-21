@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-21T19:58:00+08:00",
+  "updatedAt": "2026-12-22T06:38:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -579,6 +579,11 @@
       "videoId": "M8SuPxnk5Cw",
       "date": "2026-12-21",
       "title": "DXY Faces Resistance"
+    },
+    {
+      "videoId": "2PoKzD_fWJQ",
+      "date": "2026-12-21",
+      "title": "Bitcoin: The Capitulation Process"
     }
   ],
   "rules": [
@@ -1650,6 +1655,12 @@
           "date": "2026-12-15",
           "note": "說比特幣仍在實現價格之下，反彈到實現價格附近被壓回；2018、2022、2014～2015 年跌破後都在下面待了一段時間，只有 2020 年很短",
           "how": "read"
+        },
+        {
+          "videoId": "2PoKzD_fWJQ",
+          "date": "2026-12-21",
+          "note": "說比特幣剛跌破實現價格；除了疫情那次，跌破之後會在下面待一段時間，2018 年到隔年 4 月才站回",
+          "how": "read"
         }
       ]
     },
@@ -1899,6 +1910,12 @@
           "date": "2026-12-17",
           "note": "說爆量的投降週 K 不一定是最低點（2022 年最後一根之後兩週才見底）；除了 2020 年，爆量投降之後比特幣至少還會弱幾週，也可能在較小的成交量下再創新低",
           "how": "read"
+        },
+        {
+          "videoId": "2PoKzD_fWJQ",
+          "date": "2026-12-21",
+          "note": "說投降過程第一個要看的是成交量放大；2018、2022 年爆量那根之後還再低一點，所以不一定要再有一根爆量週 K",
+          "how": "read"
         }
       ]
     },
@@ -1914,7 +1931,7 @@
       "assets": [
         "BTC"
       ],
-      "status": "unverified",
+      "status": "active",
       "check": "bear-drawdown-diminishing",
       "keywords": [
         "diminishing (returns|draw ?downs?)"
@@ -1942,6 +1959,12 @@
           "videoId": "Dv02OZrMesc",
           "date": "2026-12-19",
           "note": "說比特幣現在的走法和過去差不多，只是把報酬遞減算進去；感覺比較糟是因為大家原本期待更多",
+          "how": "read"
+        },
+        {
+          "videoId": "2PoKzD_fWJQ",
+          "date": "2026-12-21",
+          "note": "說今年他認為這次空頭會跌 66%～74%，現在已經跌了 67%，進入這個範圍，但不代表不能再跌",
           "how": "read"
         }
       ]
@@ -2041,6 +2064,12 @@
           "videoId": "Dv02OZrMesc",
           "date": "2026-12-19",
           "note": "說這一輪就算最低點已經出現，從低點到低點也已經比前兩輪長；認為時間拉長是因為多頭持續比較久",
+          "how": "read"
+        },
+        {
+          "videoId": "2PoKzD_fWJQ",
+          "date": "2026-12-21",
+          "note": "說從高點到高點算，這一輪已經超過過去幾輪見底的時間點；2013～2015 年那次空頭也比較長",
           "how": "read"
         }
       ]
@@ -2879,6 +2908,12 @@
           "date": "2026-12-17",
           "note": "說美股偏弱是第四季市場偏弱的原因之一；也說比特幣和美股的短期相關性可能因為 ETF 而變高一些",
           "how": "read"
+        },
+        {
+          "videoId": "2PoKzD_fWJQ",
+          "date": "2026-12-21",
+          "note": "說短期最主要的風險是標普 500 接下來兩到四週會不會繼續跌；如果標普跌到 200 週均線附近，比特幣可能進入 3～4 萬美元",
+          "how": "read"
         }
       ]
     },
@@ -3172,6 +3207,12 @@
           "videoId": "M8SuPxnk5Cw",
           "date": "2026-12-21",
           "note": "說 2018 年和 2026 年 12 月的聯準會經濟預測都預估選前一年升息，2019 年實際沒有升息；目前市場預期還會再升息兩次（1 月、3 月）；現在是比 2018 年更糟的版本",
+          "how": "read"
+        },
+        {
+          "videoId": "2PoKzD_fWJQ",
+          "date": "2026-12-21",
+          "note": "說聯準會和市場都預期再升息兩次；2019 年到 4 月確定不會升息後比特幣上漲，春天以前不預期比特幣有明顯力道",
           "how": "read"
         }
       ]
@@ -5691,7 +5732,7 @@
       "assets": [
         "BTC"
       ],
-      "status": "unverified",
+      "status": "active",
       "noCheckReason": "綜合鏈上風險是他網站的指標，本站沒有這個資料",
       "keywords": [
         "bottoming process",
@@ -5721,6 +5762,12 @@
           "videoId": "kPUa6jnTyts",
           "date": "2026-12-15",
           "note": "說鏈上風險未來一個月左右可能再深入 0～0.1 之間，很難知道確切時間",
+          "how": "read"
+        },
+        {
+          "videoId": "2PoKzD_fWJQ",
+          "date": "2026-12-21",
+          "note": "說投降過程第一個想看到的是鏈上風險跌破 0.1，現在約 0.085，已低於 0.1，所以正在投降之中",
           "how": "read"
         }
       ]
@@ -8439,6 +8486,63 @@
         "hawkish-fed",
         "analog-2018"
       ]
+    },
+    {
+      "id": "cmp-2026-12-21-2PoKzD_fWJQ",
+      "date": "2026-12-21",
+      "videoId": "2PoKzD_fWJQ",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "他說短期弱勢還會再持續幾週，也說如果標普跌到 200 週均線附近，比特幣可能進入 3～4 萬美元；但他也說已經明顯軟化「一定還要再創新低」的看法。方向仍偏弱，算部分一致。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "他說比特幣剛跌破實現價格，而且跌破之後會在下面待一段時間。本站資料 12/3 已跌到 52,970 以下（說對了）。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "他說聯準會和市場都預期再升息兩次，春天以前不預期比特幣有明顯力道；沒有提 0.68 倍或 51,780。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "他說這次已經從高點跌了 67%，落在他說的 66%～74%；如果標普跌到 200 週均線附近，比特幣可能進入 3～4 萬美元，37,860 在這個區間內，但這是條件，他沒有說一定會到。本站資料快照後最低 40,864（12/5），從高點約跌 67.6%，還沒碰到 37,860；12/20 日 K 結束價 46,406。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "他說短期弱勢還會再持續幾週，弱勢可能延續到隔年初，也說沒有人知道底在哪裡；沒有給這次見底的日期。到 12/20 為止最低 40,864（12/5），要到 2027/6/30 才能判斷。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "他說春天以前不預期比特幣有明顯的力道，沒有談 82,800。方向一致。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "他說短期最主要的風險是標普接下來兩到四週會不會繼續跌，並比較 2018 年的型態，說接下來可能再有兩根黑的兩週 K；沒有提 VOO 11/20 的低點。方向偏弱，算部分一致。本站資料快照後最低 632.14（12/16），還沒碰到 631.23；12/21 收盤 672.50。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "他說如果標普跌到 200 週均線附近，會是投降的最後一段，但沒有給 20% 的目標。本站資料快照後最低 632.14（12/16），還沒碰到 574.78；12/21 收盤 672.50。",
+          "agreement": "partial"
+        }
+      ],
+      "rulesUsed": [
+        "capitulation-volume",
+        "onchain-bottoming-window",
+        "bear-drawdown",
+        "realized-price",
+        "stocks-lead",
+        "bear-duration",
+        "hawkish-fed"
+      ]
     }
   ],
   "changelog": [
@@ -8920,6 +9024,21 @@
         "presidential-path",
         "hawkish-fed",
         "analog-2018"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "type": "rule",
+      "what": "新影片 2PoKzD_fWJQ（2026-12-21 UTC 上傳「Bitcoin: The Capitulation Process」，他本人講的一般影片）加進 videos；capitulation-volume、onchain-bottoming-window、bear-drawdown、realized-price、stocks-lead、bear-duration、hawkish-fed 各加一筆出處。和快照 v3 的 8 個預測對照：一致 2、部分一致 6、沒提到 0、不一致 0，不用出新快照。",
+      "why": "例行整理新影片。他說已經明顯軟化「一定還要再創新低」的看法，但仍認為短期弱勢會再持續幾週、春天以前不預期明顯力道，方向和快照沒有衝突，也沒有提出相反的價位或期限，所以不出新快照。他說鏈上風險約 0.085，已記進風險指標驗證紀錄（資料日期 2026-12-20）。",
+      "rules": [
+        "capitulation-volume",
+        "onchain-bottoming-window",
+        "bear-drawdown",
+        "realized-price",
+        "stocks-lead",
+        "bear-duration",
+        "hawkish-fed"
       ]
     }
   ]
