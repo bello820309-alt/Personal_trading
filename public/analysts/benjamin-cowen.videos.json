@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-20T18:21:40.628Z",
+ "fetchedAt": "2026-12-21T08:52:56.713Z",
  "videos": [
+  {
+   "id": "__wW99J2KYE",
+   "title": "“It‘s all very similar.”",
+   "published": "2026-12-21T04:58:46.000Z",
+   "short": true
+  },
+  {
+   "id": "M8SuPxnk5Cw",
+   "title": "DXY Faces Resistance",
+   "published": "2026-12-21T03:31:36.000Z"
+  },
   {
    "id": "N9aNyK85_mA",
    "title": "Michael Saylor × Benjamin Cowen: Closing 1-on-1 - ITC Conference 2026",
