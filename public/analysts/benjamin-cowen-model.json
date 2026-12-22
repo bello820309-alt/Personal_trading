@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-22T06:38:00+08:00",
+  "updatedAt": "2026-12-22T22:36:25.061Z",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -584,6 +584,11 @@
       "videoId": "2PoKzD_fWJQ",
       "date": "2026-12-21",
       "title": "Bitcoin: The Capitulation Process"
+    },
+    {
+      "videoId": "XxW1KzUENe4",
+      "date": "2026-12-22",
+      "title": "Bitcoin: An Expression of Excess Liquidity"
     }
   ],
   "rules": [
@@ -1661,6 +1666,12 @@
           "date": "2026-12-21",
           "note": "說比特幣剛跌破實現價格；除了疫情那次，跌破之後會在下面待一段時間，2018 年到隔年 4 月才站回",
           "how": "read"
+        },
+        {
+          "videoId": "XxW1KzUENe4",
+          "date": "2026-12-22",
+          "how": "read",
+          "note": "拿 2019 年對照 2025 年時提到：2019 年同樣沒碰到終端價，之後一樣跌破實現價格（realized price）。"
         }
       ]
     },
@@ -2914,6 +2925,12 @@
           "date": "2026-12-21",
           "note": "說短期最主要的風險是標普 500 接下來兩到四週會不會繼續跌；如果標普跌到 200 週均線附近，比特幣可能進入 3～4 萬美元",
           "how": "read"
+        },
+        {
+          "videoId": "XxW1KzUENe4",
+          "date": "2026-12-22",
+          "how": "read",
+          "note": "說流動性風險要回到低檔需要美股出現危機，但書是若美股危機，比特幣也很可能跟著下跌。"
         }
       ]
     },
@@ -4686,6 +4703,12 @@
           "date": "2026-12-19",
           "note": "說 2019 年和 2023～2025 年的多頭都在比特幣市占上升、社群熱度下降時上漲，而且沒有資金轉進山寨幣",
           "how": "read"
+        },
+        {
+          "videoId": "XxW1KzUENe4",
+          "date": "2026-12-22",
+          "how": "read",
+          "note": "說 2025 年沒有山寨幣輪動，且牛市期間比特幣市占幾乎一路上升，和 2019 年相同。"
         }
       ]
     },
@@ -4896,6 +4919,12 @@
           "date": "2026-12-19",
           "note": "說 2019 年和 2025 年都是冷漠的頂部（社群熱度低），和 2017、2021 年不同；兩者都在量化緊縮結束前兩個月見頂、那一年降息三次",
           "how": "read"
+        },
+        {
+          "videoId": "XxW1KzUENe4",
+          "date": "2026-12-22",
+          "how": "read",
+          "note": "把 2023～2025 年高點比作 2019 年的放大版：都沒碰到鏈上終端價、三次降息、縮表結束前兩個月見頂、無山寨幣輪動。"
         }
       ]
     },
@@ -5579,6 +5608,12 @@
           "date": "2026-12-19",
           "note": "疊上他的 ITC 淨流動性指標，說 2026 年這一段是 2019 年底到 2020 年初那段的放大版",
           "how": "read"
+        },
+        {
+          "videoId": "XxW1KzUENe4",
+          "date": "2026-12-22",
+          "how": "read",
+          "note": "「Bitcoin is an expression of excess liquidity」；展示流動性風險分數（2022 年以來高於 0.75～0.8）與全球淨流動性自 30 兆降到 24.8 兆美元，認為持續 5～10 年跑贏得等流動性風險回到 0。"
         }
       ]
     },
@@ -8543,6 +8578,61 @@
         "bear-duration",
         "hawkish-fed"
       ]
+    },
+    {
+      "id": "v3-XxW1KzUENe4",
+      "snapshot": "v3",
+      "videoId": "XxW1KzUENe4",
+      "date": "2026-12-22",
+      "rulesUsed": [
+        "liquidity",
+        "apathetic-top",
+        "btc-dominance",
+        "stocks-lead",
+        "realized-price"
+      ],
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "這支討論的是比特幣與總體過剩流動性的多年期框架，沒有提到 2027/1/15 前是否跌破 55,149。本站資料 12/3 已跌破（說對了）；12/21 日 K 結束價 44,984。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "片中只在回顧 2019 年時提到當年跌破實現價格，沒有對 2027/1/15 前的實現價格給新判斷。本站資料 12/3 已跌到 52,970（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "沒有提到 9/16 升息日 0.68 倍（約 51,780）。本站資料 12/3 已跌到（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "沒有提到從高點跌 70%（約 37,860）或 2027/1/15 期限。本站資料快照後最低 40,864（12/5），12/21 日 K 結束價 44,984。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "沒有討論 2027/1/15 前見底的時間點。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "沒有提到 5 月高點（約 82,800）或 2027/1/15 前的上檔限制。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "他只在長期結構上說要讓流動性風險降回 0 需要美股出現危機，沒有提到 VOO 在 2026/12/31 前是否跌破 631.24。本站資料 VOO 12/22 收盤 669.94。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "他只在長期結構上提到美股危機的條件，沒有給 2026/12/31 前跌 20%（約 574.78）的預測。本站資料 VOO 12/22 收盤 669.94。",
+          "agreement": "not-mentioned"
+        }
+      ]
     }
   ],
   "changelog": [
@@ -9039,6 +9129,19 @@
         "stocks-lead",
         "bear-duration",
         "hawkish-fed"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "type": "rule",
+      "what": "新影片 XxW1KzUENe4（2026-12-22 UTC 上傳「Bitcoin: An Expression of Excess Liquidity」，他本人講的一般影片）加進 videos；liquidity、apathetic-top、btc-dominance、stocks-lead、realized-price 各加一筆出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 0、沒提到 8、不一致 0，不用出新快照。",
+      "why": "例行整理新影片。全片是總體流動性與多年期框架討論（流動性風險分數、全球淨流動性 24.8 兆美元、2025 對照 2019 沒碰終端價），沒有提出和快照 v3 衝突的比特幣或 VOO 價位或期限，也沒有改變看法。片中沒有報出當下的比特幣價格／鏈上／總風險數值，沒有新增風險紀錄。",
+      "rules": [
+        "liquidity",
+        "apathetic-top",
+        "btc-dominance",
+        "stocks-lead",
+        "realized-price"
       ]
     }
   ]
