@@ -1,8 +1,14 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-22T21:57:15.951Z",
+ "fetchedAt": "2026-12-23T02:19:26.030Z",
  "videos": [
+  {
+   "id": "zNBlcdc7Zxc",
+   "title": "“BTC is an expression of excess liquidity.”",
+   "published": "2026-12-22T22:05:52.000Z",
+   "short": true
+  },
   {
    "id": "XxW1KzUENe4",
    "title": "Bitcoin: An Expression of Excess Liquidity",
