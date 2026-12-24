@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-23T02:19:26.030Z",
+ "fetchedAt": "2026-12-24T21:37:14.901Z",
  "videos": [
+  {
+   "id": "aZK1UcF2liE",
+   "title": "IntoTheCryptoVerse.com use code: “HOLIDAY”",
+   "published": "2026-12-24T20:07:19.000Z",
+   "short": true
+  },
+  {
+   "id": "nV7tjtX9bRE",
+   "title": "Bitcoin: 'Twas The Night Before Christmas",
+   "published": "2026-12-24T19:48:35.000Z"
+  },
   {
    "id": "zNBlcdc7Zxc",
    "title": "“BTC is an expression of excess liquidity.”",
