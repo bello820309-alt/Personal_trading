@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-22T22:36:25.061Z",
+  "updatedAt": "2026-12-24T22:34:18.381Z",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -589,6 +589,11 @@
       "videoId": "XxW1KzUENe4",
       "date": "2026-12-22",
       "title": "Bitcoin: An Expression of Excess Liquidity"
+    },
+    {
+      "videoId": "nV7tjtX9bRE",
+      "date": "2026-12-24",
+      "title": "Bitcoin: 'Twas The Night Before Christmas"
     }
   ],
   "rules": [
@@ -932,6 +937,12 @@
           "date": "2026-12-19",
           "note": "說期中選舉年是空頭年，之後在減半前一年打底；過去幾輪都在期中選舉年下跌",
           "how": "read"
+        },
+        {
+          "videoId": "nV7tjtX9bRE",
+          "date": "2026-12-24",
+          "how": "read",
+          "note": "框出歷史四年週期低點區間為期中選舉年 11/21 至減半前一年 1/14（Q4 後半至 Q1 前半）；比較 2014、2018、2022 聖誕節前後與 2015、2019、2023 年初走勢，並回顧今年夏天低點、Q3 反彈、Q4 走低如期發生"
         }
       ]
     },
@@ -1319,6 +1330,12 @@
           "date": "2026-12-17",
           "note": "說升息循環第一次升息之後，比特幣先跌、盤整、再跌一次，問這次是不是在第二次下跌的中間，但也說不代表之後一定還有一次下跌",
           "how": "read"
+        },
+        {
+          "videoId": "nV7tjtX9bRE",
+          "date": "2026-12-24",
+          "how": "read",
+          "note": "提到第一次升息之後比特幣先上漲再下跌，是歷史上反覆見過的型態"
         }
       ]
     },
@@ -4111,6 +4128,12 @@
           "date": "2026-12-15",
           "note": "說照新聞故事交易比較可能虧錢，讀到新聞時市場早就反映了；比特幣見底時看起來最絕望、見頂時最亢奮",
           "how": "read"
+        },
+        {
+          "videoId": "nV7tjtX9bRE",
+          "date": "2026-12-24",
+          "how": "read",
+          "note": "回顧 2025/11 超級週期與滯後 M2、2026/2 Jane Street、2026/7 ISM 與不升息等見底敘事，說期中選舉年目標是保住本金活下來、別照社群敘事追高殺低"
         }
       ]
     },
@@ -5079,6 +5102,12 @@
           "date": "2026-12-15",
           "note": "說對他有用的做法是比特幣在 0.3 風險以下時定期定額，這次也選這個做法",
           "how": "read"
+        },
+        {
+          "videoId": "nV7tjtX9bRE",
+          "date": "2026-12-24",
+          "how": "read",
+          "note": "重申期中選舉年下半年（夏天、風險低於 0.3 時）開始分批定期定額，預先接受 Q3 反彈後 Q4 會再走低，以避免在 Q3 追高、Q4 恐慌賣出"
         }
       ]
     },
@@ -8633,6 +8662,60 @@
           "agreement": "not-mentioned"
         }
       ]
+    },
+    {
+      "id": "v3-nV7tjtX9bRE",
+      "snapshot": "v3",
+      "videoId": "nV7tjtX9bRE",
+      "date": "2026-12-24",
+      "rulesUsed": [
+        "midterm-lows",
+        "risk-dca",
+        "narrative-follows-price",
+        "first-hike"
+      ],
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "片中回顧今年出現 Q3 反彈、Q4 走低與年底投降，並提到 12/24 約 49,000 美元、剛從低點回升一點，沒有再單獨對 55,149 給新判斷。本站資料 12/3 已跌破 55,149（說對了）；12/23 日 K 結束價 46,999。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "片中沒有提到實現價格或 52,970。本站資料 12/3 已跌到 52,970（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "片中只提到第一次升息後比特幣先漲再跌是歷史常見型態，沒有提到 9/16 升息日 0.68 倍（約 51,780）。本站資料 12/3 已跌到（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "片中沒有提到從高點跌 70%（約 37,860）或具體目標價。本站資料快照後最低 40,864（12/5），12/23 日 K 結束價 46,999。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "明確框出歷史四年週期低點區間為期中選舉年 11/21 至減半前一年 1/14（Q4 後半到 Q1 前半），指出近三次期中選舉年（2014、2018、2022）有兩次在聖誕前已見底、一次（2014）在隔年 1/14 見底，見底過程正落在這個區間內（同時保留但書：沒人能確定精準日期、也不排除落在區間之外）。與快照預測 2027/1/15 前見底方向一致。",
+          "agreement": "agree"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "沒有提到 5 月高點（約 82,800）或 2027/1/15 前的上檔限制；僅指出減半前一年（2015、2019、2023）年初平均起跑偏慢。本站資料快照後最高 60,655（12/2）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "全片只談比特幣，沒有提到美股或 VOO。本站資料 VOO 12/24 收盤 680.68，快照後最低 632.14（12/16）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "全片只談比特幣，沒有提到美股或 VOO。本站資料 VOO 12/24 收盤 680.68，快照後最低 632.14（12/16）。",
+          "agreement": "not-mentioned"
+        }
+      ]
     }
   ],
   "changelog": [
@@ -9142,6 +9225,18 @@
         "btc-dominance",
         "stocks-lead",
         "realized-price"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "rule",
+      "what": "新影片 nV7tjtX9bRE（2026-12-24 UTC 上傳「Bitcoin: 'Twas The Night Before Christmas」，他本人講的一般影片）加進 videos；midterm-lows、risk-dca、narrative-follows-price、first-hike 各加一筆出處。和快照 v3 的 8 個預測對照：一致 1、部分一致 0、沒提到 7、不一致 0，不用出新快照。",
+      "why": "例行整理新影片。他回顧期中選舉年聖誕節前後走勢與 11/21～1/14 歷史見底時間框，與快照 v3 的 2027/1/15 前見底一致，沒有提出衝突的價位或期限，也沒有改變看法。片中提到「夏天風險低於 0.3 時開始分批」屬規則回顧而非當下數值，沒有新增風險紀錄。",
+      "rules": [
+        "midterm-lows",
+        "risk-dca",
+        "narrative-follows-price",
+        "first-hike"
       ]
     }
   ]
