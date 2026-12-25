@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-24T22:34:18.381Z",
+  "updatedAt": "2026-12-26T01:58:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -594,6 +594,11 @@
       "videoId": "nV7tjtX9bRE",
       "date": "2026-12-24",
       "title": "Bitcoin: 'Twas The Night Before Christmas"
+    },
+    {
+      "videoId": "Y9GgouRfpk0",
+      "date": "2026-12-25",
+      "title": "Bitcoin: The Ghost of Christmas Past"
     }
   ],
   "rules": [
@@ -943,6 +948,12 @@
           "date": "2026-12-24",
           "how": "read",
           "note": "框出歷史四年週期低點區間為期中選舉年 11/21 至減半前一年 1/14（Q4 後半至 Q1 前半）；比較 2014、2018、2022 聖誕節前後與 2015、2019、2023 年初走勢，並回顧今年夏天低點、Q3 反彈、Q4 走低如期發生"
+        },
+        {
+          "videoId": "Y9GgouRfpk0",
+          "date": "2026-12-25",
+          "note": "比較 2014、2018、2022 三個期中選舉年聖誕節之後的走勢：兩次低點已在聖誕節前出現，2014 年之後創下新低；說四年週期低點預期在第四季後半或第一季前半（約 11 月中到 2 月中）",
+          "how": "read"
         }
       ]
     },
@@ -1994,6 +2005,12 @@
           "date": "2026-12-21",
           "note": "說今年他認為這次空頭會跌 66%～74%，現在已經跌了 67%，進入這個範圍，但不代表不能再跌",
           "how": "read"
+        },
+        {
+          "videoId": "Y9GgouRfpk0",
+          "date": "2026-12-25",
+          "note": "說今年他認為會從高點跌 66%～74%，目前已跌約 67%；範圍是從過去空頭跌幅 94%、87%、84%、77% 和 2019 年約 71% 推出來的",
+          "how": "read"
         }
       ]
     },
@@ -2098,6 +2115,12 @@
           "videoId": "2PoKzD_fWJQ",
           "date": "2026-12-21",
           "note": "說從高點到高點算，這一輪已經超過過去幾輪見底的時間點；2013～2015 年那次空頭也比較長",
+          "how": "read"
+        },
+        {
+          "videoId": "Y9GgouRfpk0",
+          "date": "2026-12-25",
+          "note": "說 2018、2022 年空頭大約一年，2013～2015 年接近 59～60 週（算進 2015 年 8 月低點約 90 週）；這次如果目前低點是底部，大約 60 週",
           "how": "read"
         }
       ]
@@ -8716,6 +8739,59 @@
           "agreement": "not-mentioned"
         }
       ]
+    },
+    {
+      "id": "v3-Y9GgouRfpk0",
+      "date": "2026-12-25",
+      "videoId": "Y9GgouRfpk0",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "他說到了期中選舉年的聖誕節前後，不適合再那麼堅定看空，但價格可能再往下，過去三次期中選舉年有一次在聖誕節之後創下新低；沒有提 55,149。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "沒提實現價格或 52,970。本站資料 12/3 已跌到 52,970 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "沒提升息後的跌幅或 51,780。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "他說今年他認為會從高點跌 66%～74%，目前已跌約 67%，並說跌 74% 大約是 3.2～3.3 萬美元；37,860 在這個範圍內，但他沒有說一定會到 70%。本站資料快照後最低 40,864（12/5），從高點約跌 67.6%，還沒碰到 37,860；12/24 日 K 結束價 49,187。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "他說四年週期低點預期在第四季後半或第一季前半，大約 11 月中到 2 月中；過去三個期中選舉年有兩次低點在聖誕節前出現，2014 年在聖誕節之後創下新低。區間包含 1/15 之後，所以算部分一致。到 12/24 為止最低 40,864（12/5），要到 2027/6/30 才能判斷。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "沒談會不會漲回 5 月高點 82,800。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "全片只談比特幣，沒有提到美股或 VOO。本站資料快照後最低 632.14（12/16），還沒碰到 631.23；12/24 收盤 680.68。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "全片只談比特幣，沒有提到美股或 VOO。本站資料快照後最低 632.14（12/16），還沒碰到 574.78；12/24 收盤 680.68。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "midterm-lows",
+        "bear-drawdown",
+        "bear-duration"
+      ]
     }
   ],
   "changelog": [
@@ -9237,6 +9313,17 @@
         "risk-dca",
         "narrative-follows-price",
         "first-hike"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "type": "rule",
+      "what": "新影片 Y9GgouRfpk0（2026-12-25 UTC 上傳「Bitcoin: The Ghost of Christmas Past」，他本人講的一般影片，12/24 錄影）加進 videos；midterm-lows、bear-drawdown、bear-duration 各加一筆出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 2、沒提到 6、不一致 0，不用出新快照。",
+      "why": "例行整理新影片。他說期中選舉年聖誕節前後不適合再那麼堅定看空，但仍保留再往下的可能，並把四年週期低點的預期時間放在 11 月中到 2 月中，沒有提出和快照 v3 衝突的價位，也沒有改變看法，所以不出新快照。片中沒有報出當下的風險指標數值，沒有新增風險紀錄。",
+      "rules": [
+        "midterm-lows",
+        "bear-drawdown",
+        "bear-duration"
       ]
     }
   ]
