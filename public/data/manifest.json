@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T07:39:08.102Z",
+  "generatedAt": "2026-12-25T13:44:52.741Z",
   "assets": [
     {
       "id": "0050",
       "symbol": "0050.TW",
       "status": "ok",
-      "updatedAt": "2026-12-24T11:28:15.963Z",
+      "updatedAt": "2026-12-25T13:44:52.741Z",
       "lastDate": "2026-12-24",
       "bars": 3150
     },
