@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "analyst": "benjamin-cowen",
-  "updatedAt": "2026-12-26T01:58:00+08:00",
+  "updatedAt": "2026-12-28T11:51:00+08:00",
   "about": "用 Benjamin Cowen 影片裡的分析方法推論後續走勢，之後每支新影片都和推論對照，找出歧異、修正方法庫。方法庫是他用的工具和規則，不是他的結論；推論快照是我們用這些規則推出來的，寫好之後不再修改。這是研究用的模型，不是投資建議。",
   "videos": [
     {
@@ -599,6 +599,11 @@
       "videoId": "Y9GgouRfpk0",
       "date": "2026-12-25",
       "title": "Bitcoin: The Ghost of Christmas Past"
+    },
+    {
+      "videoId": "ZmyRiN7nago",
+      "date": "2026-12-27",
+      "title": "Bitcoin: The Lost Decade"
     }
   ],
   "rules": [
@@ -953,6 +958,12 @@
           "videoId": "Y9GgouRfpk0",
           "date": "2026-12-25",
           "note": "比較 2014、2018、2022 三個期中選舉年聖誕節之後的走勢：兩次低點已在聖誕節前出現，2014 年之後創下新低；說四年週期低點預期在第四季後半或第一季前半（約 11 月中到 2 月中）",
+          "how": "read"
+        },
+        {
+          "videoId": "ZmyRiN7nago",
+          "date": "2026-12-27",
+          "note": "說不知道底在哪裡，想像接下來一兩個月內出現四年週期低點；也說 1970 年代股市也有大約四年一次的低點",
           "how": "read"
         }
       ]
@@ -2971,6 +2982,12 @@
           "date": "2026-12-22",
           "how": "read",
           "note": "說流動性風險要回到低檔需要美股出現危機，但書是若美股危機，比特幣也很可能跟著下跌。"
+        },
+        {
+          "videoId": "ZmyRiN7nago",
+          "date": "2026-12-27",
+          "note": "用標普 500 在 1960～1980 年代的失落的十年說明，並說比特幣對標普 500 的比值回到 2020 年 12 月的水準",
+          "how": "read"
         }
       ]
     },
@@ -3561,6 +3578,12 @@
           "date": "2026-12-01",
           "note": "SpaceX、Anthropic 上市前約 50 天 ETF 流向先走平再往下；明年 OpenAI 上市可能再吸走資金，是比特幣可能第三年落後標普的原因之一",
           "how": "read"
+        },
+        {
+          "videoId": "ZmyRiN7nago",
+          "date": "2026-12-27",
+          "note": "想像 2027 年 8、9 月往下時，提到可能和 OpenAI 上市有關，也可能是股市下跌",
+          "how": "read"
         }
       ]
     },
@@ -3990,6 +4013,12 @@
           "videoId": "7Y5evXvChrM",
           "date": "2026-12-04",
           "note": "說長天期殖利率結構上會往上，但之前會先形成較高的低點；短期預期殖利率回落、不會再高太多",
+          "how": "read"
+        },
+        {
+          "videoId": "ZmyRiN7nago",
+          "date": "2026-12-27",
+          "note": "說長天期殖利率偏高，上升時對比特幣這類長期、投機性資產傷害最大",
           "how": "read"
         }
       ]
@@ -4971,6 +5000,12 @@
           "date": "2026-12-22",
           "how": "read",
           "note": "把 2023～2025 年高點比作 2019 年的放大版：都沒碰到鏈上終端價、三次降息、縮表結束前兩個月見頂、無山寨幣輪動。"
+        },
+        {
+          "videoId": "ZmyRiN7nago",
+          "date": "2026-12-27",
+          "note": "說現在是 2019 年那次的放大版，量化緊縮持續更久；兩次比特幣都在量化緊縮結束前不久見頂",
+          "how": "read"
         }
       ]
     },
@@ -5666,6 +5701,12 @@
           "date": "2026-12-22",
           "how": "read",
           "note": "「Bitcoin is an expression of excess liquidity」；展示流動性風險分數（2022 年以來高於 0.75～0.8）與全球淨流動性自 30 兆降到 24.8 兆美元，認為持續 5～10 年跑贏得等流動性風險回到 0。"
+        },
+        {
+          "videoId": "ZmyRiN7nago",
+          "date": "2026-12-27",
+          "note": "說比特幣是超額流動性的表現，流動性風險從 2022 年起一直偏高，所以比特幣六年來表現落後；上一次類似的是 2006～2008 年",
+          "how": "read"
         }
       ]
     },
@@ -8792,6 +8833,62 @@
         "bear-drawdown",
         "bear-duration"
       ]
+    },
+    {
+      "id": "v3-ZmyRiN7nago",
+      "date": "2026-12-27",
+      "videoId": "ZmyRiN7nago",
+      "snapshot": "v3",
+      "items": [
+        {
+          "predictionId": "btc-lower-low",
+          "hisView": "他說不知道底在哪裡，低點可能已經出現，也可能還沒有；如果還沒有，還可能再往下一些，甚至到 3 萬多美元。沒有提 55,149。本站資料 12/3 最低 50,785 已跌破 55,149（說對了）。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-realized",
+          "hisView": "沒提實現價格或 52,970。本站資料 12/3 已跌到 52,970 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-first-hike-avg",
+          "hisView": "沒提升息後的跌幅或 51,780。本站資料 12/3 已跌到 51,780 以下（說對了）。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "btc-drawdown-70",
+          "hisView": "他說低點可能還沒出現，甚至可能到 3 萬多美元，後面也提到 3～4 萬美元；37,860 在這個範圍內，但他說這是想像的路徑，沒有說一定會到。本站資料快照後最低 40,864（12/5），還沒碰到 37,860；12/26 日 K 結束價 49,298。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-low-by-jan",
+          "hisView": "他想像四年週期低點在接下來一兩個月內出現（最晚），也說低點可能已經出現；沒有給確定的日期。到 12/26 為止最低 40,864（12/5），要到 2027/6/30 才能判斷。",
+          "agreement": "partial"
+        },
+        {
+          "predictionId": "btc-below-may-high",
+          "hisView": "他想像 2027 年夏天的局部高點也許回到 6 萬美元左右或更高，也說之後可能再創新高，但沒有談 1/15 前會不會漲回 82,800。本站資料快照後最高 60,655（12/2），還沒碰到 82,800。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-lower-low",
+          "hisView": "他談的是標普 500 的歷史失落的十年和比特幣對標普的比值，沒有談 VOO 接下來的價位。本站資料快照後最低 632.14（12/16），還沒碰到 631.23；12/24 收盤 680.68。",
+          "agreement": "not-mentioned"
+        },
+        {
+          "predictionId": "voo-20pct",
+          "hisView": "沒談美股跌幅 20% 或 574.78。本站資料快照後最低 632.14（12/16），還沒碰到 574.78；12/24 收盤 680.68。",
+          "agreement": "not-mentioned"
+        }
+      ],
+      "rulesUsed": [
+        "liquidity",
+        "apathetic-top",
+        "stocks-lead",
+        "yields-dollar",
+        "midterm-lows",
+        "ipo-liquidity"
+      ]
     }
   ],
   "changelog": [
@@ -9324,6 +9421,20 @@
         "midterm-lows",
         "bear-drawdown",
         "bear-duration"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "type": "rule",
+      "what": "新影片 ZmyRiN7nago（2026-12-27 UTC 上傳「Bitcoin: The Lost Decade」，他本人講的一般影片）加進 videos；liquidity、apathetic-top、stocks-lead、yields-dollar、midterm-lows、ipo-liquidity 各加一筆出處。和快照 v3 的 8 個預測對照：一致 0、部分一致 3、沒提到 5、不一致 0，不用出新快照。",
+      "why": "例行整理新影片。他談失落的十年的意思和原因，說不知道底在哪裡、低點可能已經出現也可能還沒有，沒有提出和快照 v3 衝突的價位或期限，也沒有改變看法，所以不出新快照。片中沒有報出當下的風險指標數值，沒有新增風險紀錄。",
+      "rules": [
+        "liquidity",
+        "apathetic-top",
+        "stocks-lead",
+        "yields-dollar",
+        "midterm-lows",
+        "ipo-liquidity"
       ]
     }
   ]
