@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-28T01:04:52.778Z",
+ "fetchedAt": "2026-12-28T21:35:02.832Z",
  "videos": [
+  {
+   "id": "ae21P6siE-Q",
+   "title": "“The bottom formation process.”",
+   "published": "2026-12-28T21:17:40.000Z",
+   "short": true
+  },
+  {
+   "id": "z_O4cqnNHv0",
+   "title": "Bitcoin: Dubious Speculation",
+   "published": "2026-12-28T20:48:58.000Z"
+  },
   {
    "id": "RiqzUhFbVNU",
    "title": "“That leaves room… for an ATH.”",
