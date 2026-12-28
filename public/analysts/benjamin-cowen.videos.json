@@ -1,8 +1,19 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-25T19:50:17.244Z",
+ "fetchedAt": "2026-12-28T01:04:52.778Z",
  "videos": [
+  {
+   "id": "RiqzUhFbVNU",
+   "title": "“That leaves room… for an ATH.”",
+   "published": "2026-12-28T00:21:08.000Z",
+   "short": true
+  },
+  {
+   "id": "ZmyRiN7nago",
+   "title": "Bitcoin: The Lost Decade",
+   "published": "2026-12-27T23:09:22.000Z"
+  },
   {
    "id": "hek1zzwkNRw",
    "title": "IntoTheCryptoVerse.com use code: “HOLIDAY”",
