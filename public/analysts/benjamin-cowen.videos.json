@@ -1,8 +1,14 @@
 {
  "schemaVersion": 1,
  "channelId": "UCRvqjQPSeaWn-uEx-w0XOIg",
- "fetchedAt": "2026-12-31T18:44:35.999Z",
+ "fetchedAt": "2026-12-31T21:40:30.967Z",
  "videos": [
+  {
+   "id": "uJ1rZjHVu7Q",
+   "title": "“What if plays out like it always does?”",
+   "published": "2026-12-31T18:28:22.000Z",
+   "short": true
+  },
   {
    "id": "5nAuqP-6smA",
    "title": "Reflections on 2026",
