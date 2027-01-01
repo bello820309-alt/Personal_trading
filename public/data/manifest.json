@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T00:34:14.916Z",
+  "generatedAt": "2027-01-01T08:17:42.346Z",
   "assets": [
     {
       "id": "0050",
@@ -14,7 +14,7 @@
       "id": "VOO",
       "symbol": "VOO",
       "status": "ok",
-      "updatedAt": "2027-01-01T00:34:14.916Z",
+      "updatedAt": "2027-01-01T08:17:42.346Z",
       "lastDate": "2026-12-31",
       "bars": 4103
     },
@@ -22,9 +22,9 @@
       "id": "BTC",
       "symbol": "BTC-USD",
       "status": "ok",
-      "updatedAt": "2026-12-31T07:40:27.100Z",
-      "lastDate": "2026-12-30",
-      "bars": 4488
+      "updatedAt": "2027-01-01T08:17:42.346Z",
+      "lastDate": "2026-12-31",
+      "bars": 4489
     }
   ]
 }
